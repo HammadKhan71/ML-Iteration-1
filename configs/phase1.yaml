@@ -1,0 +1,26 @@
+# Initial experiment protocol. Confirm/update after dataset provenance audit.
+random_seed: 42
+test_size: 0.20
+cross_validation:
+  folds: 5
+  shuffle: true
+
+features:
+  - N
+  - P
+  - K
+  - temperature
+  - humidity
+  - ph
+  - rainfall
+target: label
+
+egnb:
+  standardize: true
+  var_smoothing: 1.0e-8
+
+random_forest:
+  n_estimators: 100
+  criterion: gini
+
+# Parameters absent from the paper will be explicitly recorded as library defaults.
