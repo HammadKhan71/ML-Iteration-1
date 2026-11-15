@@ -3,7 +3,7 @@
 **Course:** Machine Learning (CS / AI)  
 **Instructor:** Mr. Ahmed Raza  
 **Department of Computer Science**  
-**Group:** [Group Number]  
+**Group:** 75  
 **Group Members:**
 - **Hammad Ullah Khan** (Roll No: 24i-2539)
 - **Hunain Shahid** (Roll No: 24i-0127)

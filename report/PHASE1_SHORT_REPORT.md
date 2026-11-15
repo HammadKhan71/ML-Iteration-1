@@ -8,7 +8,7 @@
 - **Hammad Ullah Khan** (Roll No: 24i-2539)
 - **Hunain Shahid** (Roll No: 24i-0127)
 
-**Group:** [Group Number]  
+**Group:** 75  
 **Submission Date:** November 15, 2026  
 **Project GitHub Repository:** [https://github.com/HammadKhan71/ML-Iteration-1](https://github.com/HammadKhan71/ML-Iteration-1)  
 
