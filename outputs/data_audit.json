@@ -1,0 +1,136 @@
+{
+  "audit_timestamp_utc": "2026-11-15T13:44:04.993463+00:00",
+  "source_file": "Crop_recommendation.csv",
+  "sha256": "54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e",
+  "shape": {
+    "rows": 2200,
+    "columns": 8
+  },
+  "columns": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall",
+    "label"
+  ],
+  "row_count_matches_paper": true,
+  "row_count_note": "Row count matches paper (2200)",
+  "null_counts": {
+    "N": 0,
+    "P": 0,
+    "K": 0,
+    "temperature": 0,
+    "humidity": 0,
+    "ph": 0,
+    "rainfall": 0,
+    "label": 0
+  },
+  "total_nulls": 0,
+  "duplicate_rows": 0,
+  "class_counts": {
+    "rice": 100,
+    "maize": 100,
+    "chickpea": 100,
+    "kidneybeans": 100,
+    "pigeonpeas": 100,
+    "mothbeans": 100,
+    "mungbean": 100,
+    "blackgram": 100,
+    "lentil": 100,
+    "pomegranate": 100,
+    "banana": 100,
+    "mango": 100,
+    "grapes": 100,
+    "watermelon": 100,
+    "muskmelon": 100,
+    "apple": 100,
+    "orange": 100,
+    "papaya": 100,
+    "coconut": 100,
+    "cotton": 100,
+    "jute": 100,
+    "coffee": 100
+  },
+  "num_classes": 22,
+  "num_classes_matches_paper": true,
+  "balanced_classes": true,
+  "feature_statistics": {
+    "N": {
+      "mean": 50.551818181818184,
+      "std": 36.9173338337566,
+      "min": 0.0,
+      "p25": 21.0,
+      "p50": 37.0,
+      "p75": 84.25,
+      "max": 140.0
+    },
+    "P": {
+      "mean": 53.36272727272727,
+      "std": 32.98588273858715,
+      "min": 5.0,
+      "p25": 28.0,
+      "p50": 51.0,
+      "p75": 68.0,
+      "max": 145.0
+    },
+    "K": {
+      "mean": 48.14909090909091,
+      "std": 50.64793054666013,
+      "min": 5.0,
+      "p25": 20.0,
+      "p50": 32.0,
+      "p75": 49.0,
+      "max": 205.0
+    },
+    "temperature": {
+      "mean": 25.616243851779544,
+      "std": 5.063748599958843,
+      "min": 8.825674745,
+      "p25": 22.7693746325,
+      "p50": 25.5986932,
+      "p75": 28.5616539325,
+      "max": 43.67549305
+    },
+    "humidity": {
+      "mean": 71.48177921778637,
+      "std": 22.263811589761083,
+      "min": 14.25803981,
+      "p25": 60.2619528025,
+      "p50": 80.473145665,
+      "p75": 89.948770755,
+      "max": 99.98187601
+    },
+    "ph": {
+      "mean": 6.469480065256364,
+      "std": 0.7739376880298733,
+      "min": 3.504752314,
+      "p25": 5.97169279925,
+      "p50": 6.42504527,
+      "p75": 6.923642621250002,
+      "max": 9.93509073
+    },
+    "rainfall": {
+      "mean": 103.46365541576817,
+      "std": 54.95838852487813,
+      "min": 20.21126747,
+      "p25": 64.55168599999999,
+      "p50": 94.86762427,
+      "p75": 124.2675078,
+      "max": 298.5601175
+    }
+  },
+  "out_of_range_values": {},
+  "dtypes": {
+    "N": "int64",
+    "P": "int64",
+    "K": "int64",
+    "temperature": "float64",
+    "humidity": "float64",
+    "ph": "float64",
+    "rainfall": "float64",
+    "label": "object"
+  }
+}

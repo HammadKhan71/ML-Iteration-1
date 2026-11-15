@@ -1,0 +1,21 @@
+model,metric,paper_value,our_value,diff_pp,beats_paper,note
+EGNB,accuracy,99.55,99.5455,-0.0045,False,macro avg; paper averaging convention unspecified
+EGNB,precision,99.56,99.5868,0.0268,True,macro avg; paper averaging convention unspecified
+EGNB,recall,99.55,99.5455,-0.0045,False,macro avg; paper averaging convention unspecified
+EGNB,f1,99.54,99.5443,0.0043,True,macro avg; paper averaging convention unspecified
+RandomForest,accuracy,99.32,99.5455,0.2255,True,macro avg; paper averaging convention unspecified
+RandomForest,precision,,99.5671,,,macro avg; paper averaging convention unspecified
+RandomForest,recall,,99.5455,,,macro avg; paper averaging convention unspecified
+RandomForest,f1,,99.5452,,,macro avg; paper averaging convention unspecified
+Bagging,accuracy,99.09,98.8636,-0.2264,False,macro avg; paper averaging convention unspecified
+Bagging,precision,99.12,98.895,-0.225,False,macro avg; paper averaging convention unspecified
+Bagging,recall,99.09,98.8636,-0.2264,False,macro avg; paper averaging convention unspecified
+Bagging,f1,99.09,98.8629,-0.2271,False,macro avg; paper averaging convention unspecified
+GradientBoosting,accuracy,98.18,98.8636,0.6836,True,macro avg; paper averaging convention unspecified
+GradientBoosting,precision,,98.9742,,,macro avg; paper averaging convention unspecified
+GradientBoosting,recall,,98.8636,,,macro avg; paper averaging convention unspecified
+GradientBoosting,f1,98.19,98.8723,0.6823,True,macro avg; paper averaging convention unspecified
+DecisionTree,accuracy,,97.9545,,,macro avg; paper averaging convention unspecified
+DecisionTree,precision,,98.0598,,,macro avg; paper averaging convention unspecified
+DecisionTree,recall,,97.9545,,,macro avg; paper averaging convention unspecified
+DecisionTree,f1,,97.9423,,,macro avg; paper averaging convention unspecified

@@ -1,6 +1,16 @@
-﻿# Reproduction Report: IoT-Driven Smart Crop Recommendation System
+﻿# Phase 1 Reproduction Report: An IoT-Driven Machine Learning System for Real-Time Smart Crop Recommendation
 
-**Course Project — Phase 1: Base Research Paper Reproduction**
+**Course:** Machine Learning (CS / AI)  
+**Instructor:** Mr. Ahmed Raza  
+**Department of Computer Science**  
+
+**Group Members:**
+- **Hammad Ullah Khan** (Roll No: 24i-2539)
+- **Hunain Shahid** (Roll No: 24i-0127)
+
+**Group:** [Group Number]  
+**Submission Date:** November 15, 2026  
+**Project GitHub Repository:** [https://github.com/HammadKhan71/ML-Iteration-1](https://github.com/HammadKhan71/ML-Iteration-1)  
 
 ---
 
@@ -11,8 +21,7 @@
 * **Publication Venue:** *Discover Artificial Intelligence*, Vol. 6, Article 194 (Published 2026)
 * **Publisher:** Springer Nature
 * **DOI:** [10.1007/s44163-026-00896-y](https://doi.org/10.1007/s44163-026-00896-y)
-* **Repository Link:** [https://github.com/HammadKhan71/ML-Iteration-1](https://github.com/HammadKhan71/ML-Iteration-1)
-* **Dataset Source:** [Atharva Ingle Crop Recommendation Dataset (Kaggle)](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset)
+* **Canonical Dataset:** [Atharva Ingle Crop Recommendation Dataset (Kaggle)](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset)
 
 ---
 

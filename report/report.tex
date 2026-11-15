@@ -48,7 +48,7 @@
 % --- Title & Metadata ---
 \title{\textbf{Phase 1 Reproduction Report: An IoT-Driven Machine Learning System for Real-Time Smart Crop Recommendation}}
 \author{\textbf{Hammad Ullah Khan} (24i-2539) \quad \& \quad \textbf{Hunain Shahid} (24i-0127) \\
-\normalsize Course: Machine Learning \quad | \quad Instructor: Mr.~Ahmed Raza \\
+\normalsize Group: [Group Number] \quad | \quad Course: Machine Learning \quad | \quad Instructor: Mr.~Ahmed Raza \\
 \normalsize Department of Computer Science \\
 \normalsize Base Article: Sawant et al. (2026), \textit{Discover Artificial Intelligence}, Springer Nature \\
 \normalsize Project Repository: \url{https://github.com/HammadKhan71/ML-Iteration-1}}
@@ -100,7 +100,7 @@ The system described by Sawant et al. encompasses a cyber-physical architecture 
     \begin{itemize}
         \item \textit{Capacitive Soil Moisture Sensor v1.0:} Provides analog soil moisture measurement via voltage readings ($3.3\text{--}5\,\text{V}$).
         \item \textit{DS18B20 Digital Temperature Sensor:} Waterproof digital probe measuring $-55\,^\circ\text{C}$ to $+125\,^\circ\text{C}$ with $\pm 0.5\,^\circ\text{C}$ accuracy via a 1-Wire bus with a $4.7\,\text{k}\Omega$ pull-up resistor.
-        \item \textit{Soil NPK Sensor:} Multi-element photometric probe detecting nitrogen ($N$), phosphorus ($P$), and potassium ($K$) content in soil ($0\text{--}1999\,\text{mg/kg}$) via RS485 / UART transmission.
+        \item \textit{Soil NPK Sensor:} Multi-element photometric probe detecting nitrogen ($N$), phosphorus ($P$), and potassium ($K$) content in soil ($0\text{--}1999\,\text{mg/kg}$) via RS485/UART transmission.
     \end{itemize}
     \item \textbf{Wireless Communication via Enhanced ShockBurst (ESB):} Readings are packaged into binary frames and transmitted by an \textbf{nRF24L01+} transceiver operating on the $2.4\,\text{GHz}$ ISM band. The ESB protocol executes cyclic redundancy checks (CRC), auto-acknowledgments (Auto-ACK), and low-power packet retransmission without host CPU intervention.
     \item \textbf{Gateway Processing Node:} A paired nRF24L01+ receiver passes incoming frames over SPI to an \textbf{ESP32 (NodeMCU)} dual-core microcontroller, which parses the telemetry into structured JSON payloads and transmits them via Wi-Fi (802.11 b/g/n) to the \textbf{Blynk IoT Cloud Server}.
@@ -279,7 +279,7 @@ Figure~\ref{fig:four_metrics_bar} displays the comprehensive 4-metric bar chart 
 \label{fig:four_metrics_bar}
 \end{figure}
 
-\subsection{Per-Crop Heatmap & Error Analysis}
+\subsection{Per-Crop Heatmap \& Error Analysis}
 Figure~\ref{fig:crop_heatmap} shows the Seaborn heatmap comparing the F1-score for all 22 crop classes across all five models.
 
 \begin{figure}[H]
