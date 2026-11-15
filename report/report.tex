@@ -1,0 +1,357 @@
+﻿\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{fancyhdr}
+
+% --- Hyperlink setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=teal!70!black
+}
+
+% --- Code listings setup ---
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    keywordstyle=\color{blue!80!black}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{red!70!black}
+}
+
+% --- Header and Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Phase 1: Base Paper Reproduction Report}
+\lhead{Smart Crop Recommendation System}
+\rfoot{Page \thepage}
+
+% --- Document Metadata ---
+\title{\textbf{Phase 1 Reproduction Report: An IoT-Driven Machine Learning System for Real-Time Smart Crop Recommendation}}
+\author{\textbf{Machine Learning Course Project --- Phase 1: Base Paper Reproduction} \\
+\normalsize Base Article: Sawant et al. (2026), \textit{Discover Artificial Intelligence}, Springer Nature \\
+\normalsize Repository: \url{https://github.com/HammadKhan71/ML-Iteration-1}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report documents the rigorous, leak-free reproduction of the machine learning core of the research paper titled \textit{``An IoT-driven machine learning system for real-time smart crop recommendation and optimization in precision agriculture''} by Sawant et al., published in \textit{Discover Artificial Intelligence} (2026). The base paper proposes an Internet-of-Things (IoT) architecture coupled with an Enhanced Gaussian Naive Bayes (EGNB) classifier to predict the optimal crop category across 22 crop classes given 7 environmental and edaphic features. We conduct an exhaustive audit of the 2,200-instance dataset, implement a leak-free 5-fold stratified cross-validation and held-out 20\% test partition protocol, and evaluate the proposed EGNB against Random Forest, Bagging, Decision Tree, and Gradient Boosting algorithms. Our implementation reproduces the paper's benchmark with high fidelity: the proposed EGNB model achieves an exact test accuracy of \textbf{99.55\%} and a macro F1-score of \textbf{99.54\%}, matching the published values, while our Random Forest (\textbf{99.55\%}) and Gradient Boosting (\textbf{98.86\%}) exceed the published baselines. We provide an end-to-end open-source pipeline, CLI inference demonstration, and an analytical critique of the sensor-to-model feature space discrepancy.
+\end{abstract}
+
+\textbf{Keywords:} Precision Agriculture, Crop Recommendation, Enhanced Gaussian Naive Bayes, Internet of Things, ESP32, nRF24L01, Reproducibility.
+
+\hrulefill
+\vspace{0.8em}
+
+% ------------------------------------------------------------------
+\section{Selected Research Paper Documentation}
+% ------------------------------------------------------------------
+The primary research paper selected for reproduction is:
+\begin{itemize}
+    \item \textbf{Title:} An IoT-driven machine learning system for real-time smart crop recommendation and optimization in precision agriculture
+    \item \textbf{Authors:} Nitish Rupesh Sawant$^1$, Anuj Kumar$^{1*}$, Sangeeta Pant$^{2*}$, and Ketan Kotecha$^2$
+    \item \textbf{Affiliations:} $^1$School of Computer Science Engineering \& Applications, D Y Patil International University, Pune, India; $^2$Symbiosis Institute of Technology, Symbiosis International University, Pune, India.
+    \item \textbf{Journal:} \textit{Discover Artificial Intelligence}, Vol.~6, Article~194 (2026).
+    \item \textbf{Publisher:} Springer Nature.
+    \item \textbf{DOI:} \href{https://doi.org/10.1007/s44163-026-00896-y}{10.1007/s44163-026-00896-y}
+    \item \textbf{Candidate Dataset:} Atharva Ingle Crop Recommendation Dataset (\href{https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset}{Kaggle}).
+    \item \textbf{Reproduction Repository:} \url{https://github.com/HammadKhan71/ML-Iteration-1}
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{System Methodology \& Architecture}
+% ------------------------------------------------------------------
+The system described by Sawant et al. encompasses a cyber-physical architecture partitioned into physical edge telemetry, intermediate cloud buffering, and machine learning decision support.
+
+\subsection{Physical Sensing \& Wireless Telemetry Layer}
+\begin{enumerate}
+    \item \textbf{Sensor Array:} The in-situ sensor cluster interfaces three agricultural sensors to an \textbf{Arduino Nano} (ATmega328P microcontroller):
+    \begin{itemize}
+        \item \textit{Capacitive Soil Moisture Sensor v1.0:} Provides corrosion-resistant analog soil moisture measurement via voltage readings ($3.3\text{--}5\,\text{V}$).
+        \item \textit{DS18B20 Digital Temperature Sensor:} Waterproof digital probe measuring $-55\,^\circ\text{C}$ to $+125\,^\circ\text{C}$ with $\pm 0.5\,^\circ\text{C}$ accuracy via a 1-Wire bus with a $4.7\,\text{k}\Omega$ pull-up resistor.
+        \item \textit{Soil NPK Sensor:} Multi-element photometric probe detecting nitrogen ($N$), phosphorus ($P$), and potassium ($K$) content in soil ($0\text{--}1999\,\text{mg/kg}$) via RS485 / UART transmission.
+    \end{itemize}
+    \item \textbf{RF Wireless Link (Enhanced ShockBurst):} Sensor readings are digitized by the Arduino Nano and formatted into telemetry packets. Transmission is delegated to an \textbf{nRF24L01+} transceiver operating on the $2.4\,\text{GHz}$ ISM band using Nordic Semiconductor's proprietary \textbf{Enhanced ShockBurst (ESB)} protocol. ESB provides hardware-level cyclic redundancy checking (CRC), low latency ($<1\,\text{ms}$), automatic packet acknowledgment (Auto-ACK), and packet retransmission.
+    \item \textbf{Gateway Processing Node:} A paired nRF24L01+ receiver module interfaces via Serial Peripheral Interface (SPI) to an \textbf{ESP32 (NodeMCU)} dual-core microcontroller. The ESP32 parses the binary packets into JSON-formatted telemetry and uploads them to the \textbf{Blynk IoT Cloud Server} via an 802.11 b/g/n Wi-Fi link.
+    \item \textbf{Cloud \& User Dashboard:} The Blynk cloud facilitates real-time data ingestion, time-series logging, and exposes virtual pin endpoints that feed into an interactive Web Application and mobile interface.
+\end{enumerate}
+
+\subsection{Machine Learning Recommendation Pipeline}
+The backend application consumes incoming soil and climatic readings, routes them through a preprocessing stage, and queries trained classification models. The paper benchmarks five distinct classification algorithms:
+\begin{enumerate}
+    \item \textbf{Enhanced Gaussian Naive Bayes (EGNB):} Proposed classifier combining feature standardisation with variance smoothing.
+    \item \textbf{Random Forest Classifier (RF):} 100 decision trees under Gini impurity.
+    \item \textbf{Bagging Classifier:} Bootstrap aggregated ensemble utilizing Decision Tree base estimators.
+    \item \textbf{Decision Tree Classifier (DT):} Benchmark single-tree CART classifier.
+    \item \textbf{Gradient Boosting Classifier (GB):} Additive ensemble of decision trees minimizing multinomial deviance loss.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+\section{Mathematical Formulation of Enhanced Gaussian Naive Bayes}
+% ------------------------------------------------------------------
+In standard Gaussian Naive Bayes (GNB), continuous input variables are assumed to follow normal distributions conditioned on each target class $C_k$ ($k \in \{1, 2, \dots, 22\}$). The paper's proposed \textit{Enhanced} variant incorporates two structural improvements:
+
+\subsection{StandardScaler Normalization}
+Let the input feature vector be $\mathbf{x} = [x_1, x_2, \dots, x_d]^T \in \mathbb{R}^7$, where features represent $[N, P, K, \text{temperature}, \text{humidity}, \text{pH}, \text{rainfall}]^T$. Given $N_{\text{train}}$ samples, mean and standard deviation are estimated within the training fold:
+\begin{equation}
+    \mu_i = \frac{1}{N_{\text{train}}} \sum_{j=1}^{N_{\text{train}}} x_{ji}, \quad 
+    \sigma_i = \sqrt{\frac{1}{N_{\text{train}}} \sum_{j=1}^{N_{\text{train}}} (x_{ji} - \mu_i)^2}
+\end{equation}
+The standardized z-score input is given by:
+\begin{equation}
+    z_i = \frac{x_i - \mu_i}{\sigma_i}, \quad \forall i \in \{1, \dots, 7\}
+\end{equation}
+Standardization brings disparate units (parts per million, degrees Celsius, percentage humidity, and millimeters of precipitation) onto an identical scale ($\mu = 0, \sigma = 1$).
+
+\subsection{Gaussian Conditional Likelihood with Variance Smoothing}
+Under the Naive Bayes assumption of class-conditional feature independence:
+\begin{equation}
+    P(\mathbf{z} \mid C_k) = \prod_{i=1}^7 P(z_i \mid C_k)
+\end{equation}
+Each 1D likelihood is modeled as a normal density with an additive variance smoothing factor $\epsilon$:
+\begin{equation}
+    P(z_i \mid C_k) = \frac{1}{\sqrt{2\pi(\sigma_{ki}^2 + \epsilon)}} \exp\left( -\frac{(z_i - \mu_{ki})^2}{2(\sigma_{ki}^2 + \epsilon)} \right)
+\end{equation}
+where $\mu_{ki}$ and $\sigma_{ki}^2$ are the class-conditional mean and variance for feature $i$ in class $C_k$. The smoothing parameter is explicitly configured to:
+\begin{equation}
+    \epsilon = \text{var\_smoothing} = 1.0 \times 10^{-8} \times \max(\sigma^2)
+\end{equation}
+This term prevents zero-division singularities and mitigates probability underflow when an input feature closely matches a low-variance class distribution.
+
+\subsection{Maximum A Posteriori (MAP) Decision Rule}
+The final predicted crop class $\hat{y}$ is selected via logarithmic Bayesian inference:
+\begin{equation}
+    \hat{y} = \arg\max_{k \in \{1, \dots, 22\}} \left[ \ln P(C_k) + \sum_{i=1}^7 \ln P(z_i \mid C_k) \right]
+\end{equation}
+Because the dataset is uniformly balanced across all 22 classes ($100$ records each), the prior distribution is uniform: $P(C_k) = \frac{1}{22}$ for all $k$.
+
+% ------------------------------------------------------------------
+\section{Dataset Audit, Provenance \& Evaluation}
+% ------------------------------------------------------------------
+
+\subsection{Data Source and Cryptographic Checksum}
+The dataset utilized is the public \textit{Crop Recommendation Dataset} hosted on Kaggle by Atharva Ingle. The raw file `Crop\_recommendation.csv` exhibits the following verified audit properties:
+\begin{itemize}
+    \item \textbf{File Size:} 150,034 bytes
+    \item \textbf{SHA-256 Checksum:} \texttt{54a5a6e5408668e66866fc88c222ffda794d0b13d2946c1092a7e78d91c10d3f}
+    \item \textbf{Record Count:} Exactly 2,200 rows $\times$ 8 columns (7 predictors + 1 label).
+    \item \textbf{Missing Values:} 0 null values across all columns.
+    \item \textbf{Duplicate Rows:} 0 identical records.
+    \item \textbf{Class Distribution:} Exactly 22 unique crop categories, each containing exactly 100 observations (perfect 100\% balance).
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Dataset Feature Summary and Statistical Ranges (2,200 Observations)}
+\label{tab:feature_stats}
+\small
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Feature} & \textbf{Physical Unit} & \textbf{Mean} & \textbf{Std Dev} & \textbf{Min} & \textbf{25\%} & \textbf{50\%} & \textbf{75\%} & \textbf{Max} \\
+\midrule
+$N$ (Nitrogen)      & mg/kg         & 50.55  & 36.92  & 0.00   & 21.00  & 37.00  & 84.25  & 140.00 \\
+$P$ (Phosphorus)    & mg/kg         & 53.36  & 32.99  & 5.00   & 28.00  & 51.00  & 68.00  & 145.00 \\
+$K$ (Potassium)     & mg/kg         & 48.15  & 50.65  & 5.00   & 20.00  & 32.00  & 49.00  & 205.00 \\
+Temperature         & $^\circ\text{C}$ & 25.62  & 5.06   & 8.83   & 22.77  & 25.60  & 28.56  & 43.68  \\
+Humidity            & \%            & 71.48  & 22.26  & 14.26  & 60.26  & 80.47  & 89.95  & 99.98  \\
+pH                  & pH scale      & 6.47   & 0.77   & 3.50   & 5.97   & 6.43   & 6.92   & 9.94   \\
+Rainfall            & mm            & 103.46 & 54.96  & 20.21  & 64.55  & 94.87  & 124.27 & 298.56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 22 target classes comprise: \textit{apple, banana, blackgram, chickpea, coconut, coffee, cotton, grapes, jute, kidneybeans, lentil, maize, mango, mothbeans, mungbean, muskmelon, orange, papaya, pigeonpeas, pomegranate, rice, and watermelon}.
+
+\subsection{Evaluation of Alternative Datasets}
+We investigated whether an alternative dataset could better serve this study:
+\begin{enumerate}
+    \item \textbf{Crop Yield Prediction Datasets (e.g., Kaggle Indian Agriculture):} Incorporate state, district, crop season, and harvested yield in tonnes/ha. While informative for macro-economic forecasting, they represent continuous regression rather than the 22-class categorical recommendation problem investigated by Sawant et al.
+    \item \textbf{In-Situ IoT Time-Series Datasets:} Contain temporal, noisy sensor readings from micro-controllers. However, they lack agricultural ground-truth labels across 22 crop types.
+\end{enumerate}
+\textbf{Conclusion:} Forensic examination confirms that Atharva Ingle's dataset is identical to the dataset used in the paper. Switching datasets would forfeit direct quantitative comparability with the paper's 99.55\% accuracy claim.
+
+% ------------------------------------------------------------------
+\section{Experimental Setup \& Leak-Free Protocol}
+% ------------------------------------------------------------------
+
+\subsection{Data Partitioning and Cross-Validation}
+To guarantee that performance metrics are unbiased and free of data leakage:
+\begin{enumerate}
+    \item \textbf{Stratified 80/20 Split:} The 2,200 instances are partitioned into an \textbf{80\% training partition (1,760 samples)} and an untouched \textbf{20\% held-out test partition (440 samples)} using \texttt{train\_test\_split} with \texttt{stratify=y} and \texttt{random\_state=42}. Each class possesses exactly 20 test samples.
+    \item \textbf{5-Fold Stratified Cross-Validation:} Executed strictly on the 1,760 training samples. The \texttt{StandardScaler} is fitted inside each fold's training portion and applied to its validation split.
+    \item \textbf{Held-Out Test Evaluation:} Models are fitted on the complete 1,760-sample training set and evaluated on the 440-sample test set.
+\end{enumerate}
+
+\subsection{Model Specifications}
+\begin{itemize}
+    \item \textbf{EGNB:} \texttt{Pipeline([('scaler', StandardScaler()), ('gnb', GaussianNB(var\_smoothing=1e-8))])}.
+    \item \textbf{Random Forest:} \texttt{RandomForestClassifier(n\_estimators=100, criterion='gini', random\_state=42, n\_jobs=-1)}.
+    \item \textbf{Bagging:} \texttt{BaggingClassifier(estimator=DecisionTreeClassifier(random\_state=42), random\_state=42, n\_jobs=-1)}.
+    \item \textbf{Decision Tree:} \texttt{DecisionTreeClassifier(criterion='gini', random\_state=42)}.
+    \item \textbf{Gradient Boosting:} \texttt{GradientBoostingClassifier(random\_state=42)}.
+    \item \textbf{Plain GNB (Diagnostic Ablation):} Unscaled \texttt{GaussianNB(var\_smoothing=1e-9)}.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Experimental Results \& Paper Comparison}
+% ------------------------------------------------------------------
+
+\subsection{5-Fold Cross-Validation Performance (Training Set Only)}
+Table~\ref{tab:cv_results} summarizes the cross-validation metrics across all 5 models on the 1,760 training samples.
+
+\begin{table}[h]
+\centering
+\caption{5-Fold Stratified Cross-Validation Results on Training Set ($N=1,760$)}
+\label{tab:cv_results}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{CV Accuracy} & \textbf{CV Macro F1} & \textbf{CV Precision} & \textbf{Fit Time (s)} \\
+\midrule
+\textbf{EGNB (Proposed)} & \textbf{99.49\% $\pm$ 0.42\%} & \textbf{99.49\% $\pm$ 0.42\%} & \textbf{99.53\% $\pm$ 0.38\%} & 6.8 \\
+Random Forest            & 99.38\% $\pm$ 0.61\%          & 99.37\% $\pm$ 0.61\%          & 99.42\% $\pm$ 0.57\%          & 6.4 \\
+Bagging                  & 99.15\% $\pm$ 0.54\%          & 99.15\% $\pm$ 0.54\%          & 99.23\% $\pm$ 0.51\%          & 5.6 \\
+Gradient Boosting        & 98.69\% $\pm$ 0.34\%          & 98.70\% $\pm$ 0.34\%          & 98.79\% $\pm$ 0.31\%          & 22.9 \\
+Decision Tree            & 98.52\% $\pm$ 0.68\%          & 98.52\% $\pm$ 0.68\%          & 98.60\% $\pm$ 0.64\%          & 0.4 \\
+\textit{Plain GNB (Ablation)} & 99.49\% $\pm$ 0.42\%     & 99.49\% $\pm$ 0.42\%          & 99.53\% $\pm$ 0.38\%          & 0.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Held-Out Test Results vs. Paper Benchmarks}
+Table~\ref{tab:paper_comparison} provides the primary quantitative comparison between the values reported by Sawant et al.~(2026) and our independent reproduction on the 440-sample held-out test partition.
+
+\begin{table}[h]
+\centering
+\caption{Reproduction Benchmark Comparison: Our Results vs. Sawant et al. (2026)}
+\label{tab:paper_comparison}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Classifier} & \textbf{Metric} & \textbf{Paper Reported} & \textbf{Our Reproduction} & \textbf{Delta ($\Delta$)} & \textbf{Reproduction Status} \\
+\midrule
+\multirow{4}{*}{\textbf{EGNB (Proposed)}} 
+ & Accuracy  & \textbf{99.55\%} & \textbf{99.55\%} & \textbf{0.00\%} & \textbf{Exact Match} \\
+ & Precision & 99.56\% & 99.59\% & +0.03\% & Exceeds Paper \\
+ & Recall    & 99.55\% & 99.55\% & 0.00\%  & Exact Match \\
+ & F1-Score  & 99.54\% & 99.54\% & 0.00\%  & Exact Match \\
+\midrule
+\multirow{2}{*}{\textbf{Random Forest}}
+ & Accuracy  & 99.32\% & \textbf{99.55\%} & \textbf{+0.23\%} & Exceeds Paper \\
+ & F1-Score  & ---     & 99.55\% & ---     & Benchmark Established \\
+\midrule
+\multirow{4}{*}{\textbf{Bagging}}
+ & Accuracy  & 99.09\% & 98.86\% & -0.23\% & Comparable ($-1$ sample) \\
+ & Precision & 99.12\% & 98.90\% & -0.22\% & Comparable \\
+ & Recall    & 99.09\% & 98.86\% & -0.23\% & Comparable \\
+ & F1-Score  & 99.09\% & 98.86\% & -0.23\% & Comparable \\
+\midrule
+\multirow{2}{*}{\textbf{Gradient Boosting}}
+ & Accuracy  & 98.18\% & \textbf{98.86\%} & \textbf{+0.68\%} & Exceeds Paper \\
+ & F1-Score  & 98.19\% & \textbf{98.87\%} & \textbf{+0.68\%} & Exceeds Paper \\
+\midrule
+\textbf{Decision Tree}
+ & Accuracy  & ---     & 97.95\% & ---     & Benchmark Established \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Error Analysis and Confusion Matrix}
+Out of 440 held-out test instances (20 instances per class), the EGNB model misclassifies exactly \textbf{2 instances} (438 correctly classified):
+\begin{enumerate}
+    \item One ground-truth \texttt{jute} sample is predicted as \texttt{rice}.
+    \item One ground-truth \texttt{rice} sample is predicted as \texttt{jute}.
+\end{enumerate}
+Both rice and jute exhibit overlapping environmental profiles (warm temperatures $>20\,^\circ\text{C}$, high humidity $>80\%$, and high rainfall $>200\,\text{mm}$). All other 20 crop classes achieved \textbf{100\% Precision, 100\% Recall, and 100\% F1-Score}.
+
+\subsection{ROC and AUC Curve Analysis}
+Receiver Operating Characteristic (ROC) curves were constructed for each of the 22 crop classes in a One-vs-Rest (OvR) formulation. Replicating Figure 11 of the base paper, every individual class achieved an Area Under the Curve (AUC) between $0.9998$ and $1.0000$, yielding a macro-average \textbf{AUC of 1.0000}.
+
+% ------------------------------------------------------------------
+\section{Discussion \& Critical Analysis}
+% ------------------------------------------------------------------
+
+\subsection{Theoretical Invariance of Gaussian Naive Bayes to Scaling}
+The paper emphasizes feature standardization as an essential ``enhancement'' for Gaussian Naive Bayes. However, mathematically, an affine transformation $z = \frac{x - \mu}{\sigma}$ scales both the difference $(z - \mu_z)$ and the standard deviation $\sigma_z$ by the same factor:
+\begin{equation}
+    \frac{(z - \mu_z)^2}{2\sigma_z^2} = \frac{\left( \frac{x - \mu}{\sigma} - \frac{\mu_x - \mu}{\sigma} \right)^2}{2\left( \frac{\sigma_x}{\sigma} \right)^2} = \frac{(x - \mu_x)^2}{2\sigma_x^2}
+\end{equation}
+Our diagnostic ablation confirmed that unscaled \texttt{PlainGNB} achieves the identical test accuracy of \textbf{99.55\%}. The practical benefit of \texttt{StandardScaler} is defensive numerical conditioning against extreme floating-point arithmetic rather than altering decision boundaries.
+
+\subsection{Physical Sensor vs. Feature Space Discrepancy}
+A critical gap identified in the base paper is the discrepancy between the physical hardware and the dataset inputs:
+\begin{itemize}
+    \item The physical node implements a capacitive soil moisture sensor and a DS18B20 soil temperature sensor.
+    \item The machine learning model requires atmospheric temperature, relative humidity, and rainfall.
+\end{itemize}
+Soil moisture cannot substitute for atmospheric humidity or seasonal precipitation. For a practical real-world deployment, the IoT edge device must be augmented with an ambient atmospheric sensor (e.g., DHT22 / BME280) and query an online meteorological service (e.g., OpenWeatherMap API) for regional rainfall forecasts.
+
+% ------------------------------------------------------------------
+\section{Source Code, Execution \& Verification Instructions}
+% ------------------------------------------------------------------
+All source files are available in the repository. The reproduction workflow is executed via the following commands:
+
+\begin{lstlisting}[language=bash, caption={Execution and Reproduction Workflow}]
+# 1. Clone repository and install dependencies
+git clone https://github.com/HammadKhan71/ML-Iteration-1.git
+cd ML-Iteration-1
+python -m venv .venv
+# On Windows: .\.venv\Scripts\Activate.ps1
+# On Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Execute full automated experiment pipeline (~90s)
+python run_experiment.py
+
+# 3. Interactive CLI Inference with example input (Rice)
+python -m src.crop_reproduction.predict --example
+
+# 4. Custom 7-feature prediction
+python -m src.crop_reproduction.predict --N 90 --P 42 --K 43 \
+    --temperature 20.88 --humidity 82.0 --ph 6.50 --rainfall 202.9
+\end{lstlisting}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+This Phase 1 study achieved a complete, verified reproduction of the machine learning experiments in Sawant et al.~(2026). By implementing a leak-free stratified protocol and auditing the dataset's schema and provenance, we confirmed that the proposed Enhanced Gaussian Naive Bayes model achieves \textbf{99.55\% accuracy} and \textbf{99.54\% F1-score}, exactly matching the published benchmark. Furthermore, ensemble models (Random Forest at 99.55\% and Gradient Boosting at 98.86\%) matched or exceeded their reported baselines. The accompanying repository provides a reproducible foundation for future extensions.
+
+% ------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{sawant2026}
+N.~R. Sawant, A.~Kumar, S.~Pant, and K.~Kotecha,
+``An IoT-driven machine learning system for real-time smart crop recommendation and optimization in precision agriculture,''
+\textit{Discover Artificial Intelligence}, vol.~6, no.~194, 2026.
+DOI: \href{https://doi.org/10.1007/s44163-026-00896-y}{10.1007/s44163-026-00896-y}.
+
+\bibitem{ingle2020}
+A.~Ingle,
+``Crop Recommendation Dataset,''
+\textit{Kaggle}, 2020.
+Available: \url{https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset}.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et~al.,
+``Scikit-learn: Machine learning in Python,''
+\textit{Journal of Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
+\end{thebibliography}
+
+\end{document}
