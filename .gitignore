@@ -45,5 +45,9 @@ Thumbs.db
 .ipynb_checkpoints/
 *.ipynb
 
+# Archive files
+*.zip
+*.tar.gz
+
 # Temp scripts
 write_sources.py
