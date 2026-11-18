@@ -2,14 +2,14 @@
 
 **Course:** Machine Learning (CS / AI)  
 **Instructor:** Mr. Ahmed Raza  
-**Department of Computer Science**  
+**Department:** AI and DS  
 
 **Group Members:**
 - **Hammad Ullah Khan** (Roll No: 24i-2539)
 - **Hunain Shahid** (Roll No: 24i-0127)
 
 **Group:** 75  
-**Submission Date:** November 15, 2026  
+**Submission Date:** November 18, 2026  
 **Project GitHub Repository:** [https://github.com/HammadKhan71/ML-Iteration-1](https://github.com/HammadKhan71/ML-Iteration-1)  
 
 ---

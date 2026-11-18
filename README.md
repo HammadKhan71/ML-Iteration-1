@@ -2,7 +2,7 @@
 
 **Course:** Machine Learning (CS / AI)  
 **Instructor:** Mr. Ahmed Raza  
-**Department of Computer Science**  
+**Department:** AI and DS  
 **Group:** 75  
 **Group Members:**
 - **Hammad Ullah Khan** (Roll No: 24i-2539)
@@ -87,6 +87,7 @@ Decision Tree (Gini), Gradient Boosting.
 |   +-- predictions.csv
 +-- models/                    # Saved joblib model artifacts
 +-- report/                    # Submission documentation
+    +-- ML_Phase1_Reproduction_Report_Group75.pdf # Final compiled 13-page report
     +-- report.tex             # Complete LaTeX conference/short report
     +-- PHASE1_SHORT_REPORT.md # Markdown short report
     +-- figures/               # 15 high-res Matplotlib/Seaborn figures & architecture diagrams
