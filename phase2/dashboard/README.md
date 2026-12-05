@@ -11,15 +11,10 @@ Double-click `dist/TERRA.exe`. It extracts its embedded runtime, starts a server
 From the repository root:
 
 ```powershell
-
 python -m pip install -r phase2/dashboard/requirements.txt
-
 python -m phase2.manuscript.build
-
 python -m phase2.dashboard.prepare
-
 python phase2/dashboard/launcher.py
-
 ```
 
 The existing fitted model, provisional thresholds and frozen final results must be present. Missing artifact errors identify the absent file; restore the original Phase 2 results rather than refitting or recalibrating from final-test outcomes. `prepare` checks the final freeze and exports **only fitting and development raw records** for the executable. Raw final calibration/test records are not packaged.
@@ -29,11 +24,8 @@ The existing fitted model, provisional thresholds and frozen final results must 
 From `phase2/dashboard/frontend/` with Node/npm and Bun installed:
 
 ```powershell
-
 npm ci --offline --ignore-scripts --no-audit --no-fund
-
 bun run build
-
 ```
 
 React 19.2.8, React DOM 19.2.8, scheduler 0.27.0 and Three.js 0.180.0 are vendored as official npm tarballs. `package-lock.json` records SHA-512 integrity and the tarballs retain their MIT license files. The session could not reach the registry; the packages were recovered from the user's existing npm cache and validated by npm's recorded integrity. No runtime CDN, font or external asset request is needed. Bun 1.4.2 built the delivered frontend; Node 24.14.0 was available.
@@ -43,9 +35,7 @@ React 19.2.8, React DOM 19.2.8, scheduler 0.27.0 and Three.js 0.180.0 are vendor
 After frontend/manuscript generation, from the repository root:
 
 ```powershell
-
 python -m phase2.dashboard.package --full
-
 ```
 
 The single `.exe` includes static frontend files, Python numerical dependencies, the original fitted model, frozen tables/figures, provisional thresholds, permitted development/fitting exports, research replays and manuscript PDF. A manifest checks embedded artifact hashes. Build tools are not needed on the destination PC. Keep the source tree for rebuilding and the original final freeze for full research provenance.
@@ -55,17 +45,11 @@ The single `.exe` includes static frontend files, Python numerical dependencies,
 ## Navigation
 
 | Section | Data and behavior |
-
 | --- | --- |
-
 | Overview | Measured headline results; procedural Three.js field; research caveats |
-
 | Project Walkthrough | Nine-stage guided project story, equations, crop classes, methods, metrics and reproducibility reference shelf |
-
 | Crop Explorer | Unified classification and uncertainty view, quick presets, optional model comparison and expandable technical controls |
-
 | Measurement Lab | A0-A8, three cost schedules, declared budgets, physical noise, 100-outcome utilities and step playback |
-
 | Results | Frozen Tables A-C, configuration filtering, JSON export, measured frontier and manuscript |
 
 Technical audit is available inside Results and the app menu; it is no longer a separate main tab. The glass navigation sits across the top, with no sidebar. The top-right controls provide animations, help, audit and shutdown.
@@ -77,11 +61,8 @@ Recorded Prompt 07 traces can be played step-by-step and regenerated using the e
 ## Verification
 
 ```powershell
-
 python -m pytest phase2/tests -q --junitxml=phase2/dashboard/artifacts/test_results.xml
-
-git diff --exit-code -- README.md configs src outputs report requirements.txt run_experiment.py
-
+git diff --exit-code -- configs src outputs report requirements.txt run_experiment.py
 ```
 
 All prior 131 research tests and 15 new presentation integration tests passed (146 total). New tests cover development-only IDs, actual posterior normalization, all targets, all-missing behavior, deterministic/budgeted acquisition, bundle/zero budget, original trace regeneration, artifact integrity, API request/schema guards, allowlisted result files and the reduced-motion frontend. HTTP endpoint functions and guards are checked in process; the restricted shell environment cannot open localhost sockets, so the executable was additionally launched through native Windows. All five main sections, the Three.js field, live inference/acquisition, deterministic replay, embedded integrity and shutdown were verified in Edge.
@@ -97,9 +78,7 @@ The frontend entry loads App, which composes navigation and page components. Das
 After changing the frontend, rebuild it before packaging. For presentation-only updates that retain the same Python dependencies:
 
 ```powershell
-
 python -m phase2.dashboard.package --source phase2/dashboard/dist/TERRA.exe --output phase2/dashboard/dist/TERRA-new.exe
-
 ```
 
 The refresh verifies updated archive entries and backend modules while preserving compressed dependencies. Run the new executable with --self-test before replacing an existing release. Use --full after changing Python dependencies or the launcher. Both modes verify the original research freeze and regenerate the permitted presentation bundle. The build/ directory is disposable; vendored packages, fitted models, threshold artifacts, measured results and manuscript are required and retained.
@@ -119,3 +98,5 @@ python -m phase2.dashboard.package --source phase2/dashboard/dist/TERRA.exe --ou
 The refresh verifies updated archive entries and backend modules while preserving compressed dependencies. Run the new executable with --self-test before replacing a release. Use --full after changing dependencies or the launcher. Both modes verify the original research freeze and prepare the permitted presentation bundle. build/ is disposable; vendored packages, models, threshold artifacts, measured results and manuscript are retained.
 
 See artifacts/refactor_verification.json for cleanup and verification. React server rendering checks cover every page, navigation and the walkthrough; effects and WebGL are excluded. Earlier browser verification remains historical evidence for the navigation design.
+
+The repository [main README](../../README.md) contains the current project overview and results. Phase instruction prompts and redundant acceptance/readme summaries were removed after completion; scientific protocols, implementation history, manuscript source and measured findings are retained.
