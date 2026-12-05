@@ -12,7 +12,7 @@ Updated 2026-12-05. Update this file after every implementation prompt. Follow [
 | 06 Reliability | Complete | E5 exploratory development reliability study; acquisition safeguards documented |
 | 07 Acquisition | Complete | All policies and limited pilot verified; candidate freeze ready for Prompt 08 |
 | 08 Final evaluation | Running | Development preflight passed; frozen E1â€“E7 calibration/testing authorized |
-| 09 Dashboard/report | Planned | Present verified artifacts and limitations |
+| 09 Dashboard/report | Complete | React/Three.js dashboard, portable Windows executable, eight-page manuscript and verification complete |
 
 ## Prompt 01 implementation
 
@@ -262,3 +262,34 @@ Outputs: results/final/ contains Tables A/B/C CSV and manuscript Markdown, 15 me
 Limitations: fixed stratified class quotas, historical benchmark test inspection, repeated synthetic corruption, model-based Gaussian measurement prediction, synthetic costs and conditional rather than calibration-resampled uncertainty. Sparse Mondrian groups retain conservative full-label fallback. A provisional singleton may stop for no-positive cardinality utility before confidence; final terminal calibration can enlarge it. Empty sets remain abstentions, not rewards. A9 is isolated privileged reference, not a deployable policy or coverage guarantee. Standard conformal claims require appropriate exchangeability and do not guarantee each farm/exact mask or arbitrary distribution shift. No unresolved execution blockers; the statistical endpoint naming caveat must accompany manuscript use.
 
 Prompt08 is complete; all three contributions have now undergone final integrated benchmark evaluation. Proceeding to dashboard/report requires Prompt09, which has not begun.
+
+## Prompt 09 — completed dashboard, manuscript and Windows handoff
+
+Completed all15 acceptance checks. The user explicitly requested a React/Three.js dashboard and an executable instead of the original Streamlit implementation. This presentation-only override did not change any frozen numerical research code or final-study decisions. All work is under phase2/; Phase1 tracked implementation and outputs remain unchanged. Frozen source/model/data verification still matches all67 original inputs. No final experiments or final threshold calibration were rerun.
+
+Created dashboard/ with a React19.2.8 frontend, Three.js0.180.0 procedural instanced crop terrain, probability/set transitions, acquisition playback, responsive layout, reduced-motion control and WebGL fallback. The six sections are Overview, Robustness Lab, Conformal Center, Acquisition Simulator, Experiments and Model Audit. The FastAPI service imports the actual trained M4/M7/M8 models and existing corruption/conformal/acquisition calculations. Ordinary live policies A0-A8 use only public observation states; A9 remains isolated from ordinary live interfaces. Four conformal targets are available; acquisition retains90/95 targets, three cost schedules, declared budgets and100 candidate outcomes.
+
+Live inference uses only242 development records. Clean-development conformal calibration mismatch under arbitrary controls is explicitly labeled. Acquisition uses the saved provisional weather-plus-soil mixture and common0.8 confidence stopping; all-missing initial masks are flagged as a sensitivity. Empty sets remain abstentions and carry loss23; final thresholds do not influence live policy choices. Tables A-C, result-family/scenario filters, JSON exports, measured frontiers, ablations and audit metadata are read from frozen artifacts. Eight original Prompt07 research traces regenerate exactly, with runtime-only fields excluded from comparison.
+
+Created manuscript/build.py, the eight-page two-column Crop_Research_Manuscript.pdf and editable Markdown, README, rendered page previews and verification metadata. All pages were visually inspected; mathematical-page detail was reviewed and bounds checks found no text outside the page. Tables A-D are generated directly from measured CSVs, and plots reuse frozen measured figures. Base-paper and related-work references were checked against the local source PDF and official paper pages. H1-H3 remain mixed: covariance alone is inconsistent, M8 improves noisy classification/set efficiency, and A8 is lower-cost but less accurate than entropy. Historical Phase1 test inspection, fixed stratification, repeated conditions, synthetic costs/noise, conditional rather than calibration-resampled intervals, empty sets and the legacy correctness-p-value naming issue remain disclosed. Satellite integration is future work.
+
+The Windows one-file executable is dashboard/dist/TERRA-Dashboard.exe. It embeds Python dependencies, frontend assets, actual model, measured presentation artifacts, provisional thresholds, permitted fitting/development exports, saved research replays and the PDF. It does not package raw final calibration/test records. Native Windows launch opened Edge successfully; all six sections, the Three.js scene, live shared-corruption model inference, live acquisition, exact noisy_A8 replay,89-asset embedded audit and server shutdown were verified. The final rebuilt executable additionally passed its --self-test with exit0. The final checksum and byte count are in dashboard/artifacts/completion.json.
+
+Verification commands (from repository root unless noted):
+
+```powershell
+python -m phase2.manuscript.build
+python -m phase2.dashboard.prepare
+python -m pytest phase2/tests -q --junitxml=phase2/dashboard/artifacts/test_results.xml
+python -m PyInstaller phase2/dashboard/Terra.spec --noconfirm --distpath phase2/dashboard/dist --workpath phase2/dashboard/build
+# From phase2/dashboard/frontend:
+npm ci --offline --ignore-scripts --no-audit --no-fund
+bun run build
+# Final executable self-test was invoked with Start-Process -WindowStyle Hidden -Wait:
+# phase2/dashboard/dist/TERRA-Dashboard.exe --self-test
+git diff --exit-code -- README.md configs src outputs report requirements.txt run_experiment.py
+```
+
+All146 tests passed (all previous131 plus15 presentation integration tests), with one benign joblib logical-core fallback warning. The clean offline npm reinstall passed using four vendored official npm tarballs and their recorded SHA512 integrities. Four MIT notices are embedded in the frontend bundle. Exact direct Python package versions are in dashboard/requirements-lock.txt; build/runtime provenance, source hashes, claims, replay and browser checks are under dashboard/artifacts/. README and DEMO_GUIDE document startup, shutdown, source builds and the demonstration flow.
+
+The shell execution environment blocked localhost transport with WinError10013; HTTP endpoint functions/schema/guards were tested in process, and the complete packaged app was verified separately through native Windows and Edge. Native launch resolved the transport-verification limitation. Missing optional-module packaging warnings did not prevent bundled inference/replay/audit. No unresolved execution blockers. Code signing and venue-specific author/affiliation formatting are not claimed; confirm those before an external submission. Prompt09 and all nine implementation stages are complete.

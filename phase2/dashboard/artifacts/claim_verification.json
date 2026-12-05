@@ -1,0 +1,23 @@
+{
+  "M8_noisy_macro_f1": 0.9213356394134208,
+  "M8_global_coverage": 0.9572632575757576,
+  "M8_global_mean_set_size": 2.4766098484848484,
+  "M8_vs_M4_set_size_reduction_percent": 28.02831203784478,
+  "A8_accuracy": 0.9,
+  "A6_accuracy": 0.9613636363636364,
+  "A1_accuracy": 0.8507575757575757,
+  "A8_mean_cost": 0.3537878787878787,
+  "A6_mean_cost": 1.085606060606061,
+  "A8_minus_A1_accuracy_pp": 4.924242424242431,
+  "A8_minus_A6_accuracy_pp": -6.13636363636364,
+  "source_tables": [
+    "Table_A_robust_classification.csv",
+    "Table_B_conformal_reliability.csv",
+    "Table_C_adaptive_acquisition.csv"
+  ],
+  "unique_test_records": 440,
+  "final_calibration_records": 528,
+  "repeated_seeds_not_independent_farms": true,
+  "historical_Phase1_test_inspection_disclosed": true,
+  "no_post_test_policy_changes": true
+}

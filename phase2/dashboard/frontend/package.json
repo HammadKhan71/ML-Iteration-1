@@ -1,0 +1,15 @@
+{
+  "name": "terra-research-observatory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.mjs"
+  },
+  "dependencies": {
+    "react": "file:vendor/react-19.2.8.tgz",
+    "react-dom": "file:vendor/react-dom-19.2.8.tgz",
+    "three": "file:vendor/three-0.180.0.tgz",
+    "scheduler": "file:vendor/scheduler-0.27.0.tgz"
+  }
+}

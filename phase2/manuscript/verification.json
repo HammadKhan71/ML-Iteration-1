@@ -1,0 +1,21 @@
+{
+  "pages": 8,
+  "minimum_six_pages_passed": true,
+  "tables_generated_directly_from_frozen_csv": true,
+  "all_pages_rendered": true,
+  "page_character_counts": [
+    5162,
+    4760,
+    4560,
+    5464,
+    3284,
+    3563,
+    5093,
+    5016
+  ],
+  "no_numeric_or_policy_source_changed": true,
+  "reference_sources_checked": "Official paper pages and local base-paper PDF",
+  "visual_review": "All eight pages reviewed as rendered contact sheet; detailed mathematical page inspected at 1.5x",
+  "no_text_outside_page_bounds": true,
+  "no_sparse_overflow_pages": true
+}

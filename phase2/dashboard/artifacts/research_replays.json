@@ -1,0 +1,4218 @@
+{
+  "clean_A0": {
+    "metadata": {
+      "row_id": 1506,
+      "scenario": "clean",
+      "model": "M8_noise_aware",
+      "method": "global",
+      "target": 0.9,
+      "cost_schedule": "A",
+      "budget": 0,
+      "initial_mask_name": "weather",
+      "role": "pilot",
+      "physical_spec": {
+        "initial_noise": 0.0,
+        "future_noise": 0.0,
+        "temperature_shift": 0.0
+      },
+      "source_record_role": "development",
+      "variant": "primary"
+    },
+    "policy": "A0",
+    "seed": 6402293949957913987,
+    "steps": [
+      {
+        "step": 0,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.5659528334889857,
+            4.4272941737607414e-08,
+            1.7526360731468626e-43,
+            0.0,
+            1.371504590037741e-06,
+            5.058347021079415e-12,
+            2.2350360041245917e-06,
+            1.4718989443676515e-57,
+            3.011908149162606e-08,
+            2.4800103509602773e-209,
+            1.0349088328568538e-54,
+            1.7499490968009773e-09,
+            1.0260687993876534e-60,
+            2.5257218282021982e-15,
+            3.2734405078712663e-29,
+            7.807820425804916e-251,
+            0.11451725059048724,
+            0.002362700170644537,
+            1.546295257335681e-07,
+            0.3171633784327294,
+            7.3494317513674915e-25,
+            2.3038001813730917e-30
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.059240775906815646
+        },
+        "candidates": [],
+        "action": null,
+        "stop_reason": "full_unaffordable",
+        "decision_seconds": 0.004658199999539647,
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            0.5659528334889857,
+            4.4272941737607414e-08,
+            1.7526360731468626e-43,
+            0.0,
+            1.371504590037741e-06,
+            5.058347021079415e-12,
+            2.2350360041245917e-06,
+            1.4718989443676515e-57,
+            3.011908149162606e-08,
+            2.4800103509602773e-209,
+            1.0349088328568538e-54,
+            1.7499490968009773e-09,
+            1.0260687993876534e-60,
+            2.5257218282021982e-15,
+            3.2734405078712663e-29,
+            7.807820425804916e-251,
+            0.11451725059048724,
+            0.002362700170644537,
+            1.546295257335681e-07,
+            0.3171633784327294,
+            7.3494317513674915e-25,
+            2.3038001813730917e-30
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.059240775906815646
+        }
+      }
+    ],
+    "threshold_id": "M8_noise_aware_global_90_clean",
+    "privileged": false,
+    "initial_state": {
+      "observed_values": [
+        null,
+        null,
+        null,
+        22.48403042,
+        93.40819246,
+        null,
+        105.5473627
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "future_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining_budget": 0.0,
+      "purchased_features": [],
+      "available_actions": [
+        {
+          "action": "K",
+          "features": [
+            "K"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "N",
+          "features": [
+            "N"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "P",
+          "features": [
+            "P"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "ph",
+          "features": [
+            "ph"
+          ],
+          "cost": 1.0
+        }
+      ]
+    },
+    "initial_prediction": {
+      "probabilities": [
+        0.5659528334889857,
+        4.4272941737607414e-08,
+        1.7526360731468626e-43,
+        0.0,
+        1.371504590037741e-06,
+        5.058347021079415e-12,
+        2.2350360041245917e-06,
+        1.4718989443676515e-57,
+        3.011908149162606e-08,
+        2.4800103509602773e-209,
+        1.0349088328568538e-54,
+        1.7499490968009773e-09,
+        1.0260687993876534e-60,
+        2.5257218282021982e-15,
+        3.2734405078712663e-29,
+        7.807820425804916e-251,
+        0.11451725059048724,
+        0.002362700170644537,
+        1.546295257335681e-07,
+        0.3171633784327294,
+        7.3494317513674915e-25,
+        2.3038001813730917e-30
+      ],
+      "set": [],
+      "size": 0,
+      "guarded_loss": 23.0,
+      "entropy_loss": 4.091042453358316,
+      "threshold": 0.059240775906815646
+    },
+    "stop_reason": "full_unaffordable",
+    "terminal_prediction": "apple",
+    "terminal_set": [],
+    "terminal_probabilities": [
+      0.5659528334889857,
+      4.4272941737607414e-08,
+      1.7526360731468626e-43,
+      0.0,
+      1.371504590037741e-06,
+      5.058347021079415e-12,
+      2.2350360041245917e-06,
+      1.4718989443676515e-57,
+      3.011908149162606e-08,
+      2.4800103509602773e-209,
+      1.0349088328568538e-54,
+      1.7499490968009773e-09,
+      1.0260687993876534e-60,
+      2.5257218282021982e-15,
+      3.2734405078712663e-29,
+      7.807820425804916e-251,
+      0.11451725059048724,
+      0.002362700170644537,
+      1.546295257335681e-07,
+      0.3171633784327294,
+      7.3494317513674915e-25,
+      2.3038001813730917e-30
+    ],
+    "terminal_mask": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true
+    ],
+    "cost": 0.0,
+    "purchased_measurements": 0,
+    "abstain": true
+  },
+  "clean_A1": {
+    "metadata": {
+      "row_id": 1506,
+      "scenario": "clean",
+      "model": "M8_noise_aware",
+      "method": "global",
+      "target": 0.9,
+      "cost_schedule": "A",
+      "budget": 0,
+      "initial_mask_name": "weather",
+      "role": "pilot",
+      "physical_spec": {
+        "initial_noise": 0.0,
+        "future_noise": 0.0,
+        "temperature_shift": 0.0
+      },
+      "source_record_role": "development",
+      "variant": "primary"
+    },
+    "policy": "A1",
+    "seed": 6402293949957913987,
+    "steps": [
+      {
+        "step": 0,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.5659528334889857,
+            4.4272941737607414e-08,
+            1.7526360731468626e-43,
+            0.0,
+            1.371504590037741e-06,
+            5.058347021079415e-12,
+            2.2350360041245917e-06,
+            1.4718989443676515e-57,
+            3.011908149162606e-08,
+            2.4800103509602773e-209,
+            1.0349088328568538e-54,
+            1.7499490968009773e-09,
+            1.0260687993876534e-60,
+            2.5257218282021982e-15,
+            3.2734405078712663e-29,
+            7.807820425804916e-251,
+            0.11451725059048724,
+            0.002362700170644537,
+            1.546295257335681e-07,
+            0.3171633784327294,
+            7.3494317513674915e-25,
+            2.3038001813730917e-30
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.059240775906815646
+        },
+        "candidates": [],
+        "action": null,
+        "stop_reason": "no_acquisition",
+        "decision_seconds": 0.002148399995348882,
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            0.5659528334889857,
+            4.4272941737607414e-08,
+            1.7526360731468626e-43,
+            0.0,
+            1.371504590037741e-06,
+            5.058347021079415e-12,
+            2.2350360041245917e-06,
+            1.4718989443676515e-57,
+            3.011908149162606e-08,
+            2.4800103509602773e-209,
+            1.0349088328568538e-54,
+            1.7499490968009773e-09,
+            1.0260687993876534e-60,
+            2.5257218282021982e-15,
+            3.2734405078712663e-29,
+            7.807820425804916e-251,
+            0.11451725059048724,
+            0.002362700170644537,
+            1.546295257335681e-07,
+            0.3171633784327294,
+            7.3494317513674915e-25,
+            2.3038001813730917e-30
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.059240775906815646
+        }
+      }
+    ],
+    "threshold_id": "M8_noise_aware_global_90_clean",
+    "privileged": false,
+    "initial_state": {
+      "observed_values": [
+        null,
+        null,
+        null,
+        22.48403042,
+        93.40819246,
+        null,
+        105.5473627
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "future_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining_budget": 0.0,
+      "purchased_features": [],
+      "available_actions": [
+        {
+          "action": "K",
+          "features": [
+            "K"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "N",
+          "features": [
+            "N"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "P",
+          "features": [
+            "P"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "ph",
+          "features": [
+            "ph"
+          ],
+          "cost": 1.0
+        }
+      ]
+    },
+    "initial_prediction": {
+      "probabilities": [
+        0.5659528334889857,
+        4.4272941737607414e-08,
+        1.7526360731468626e-43,
+        0.0,
+        1.371504590037741e-06,
+        5.058347021079415e-12,
+        2.2350360041245917e-06,
+        1.4718989443676515e-57,
+        3.011908149162606e-08,
+        2.4800103509602773e-209,
+        1.0349088328568538e-54,
+        1.7499490968009773e-09,
+        1.0260687993876534e-60,
+        2.5257218282021982e-15,
+        3.2734405078712663e-29,
+        7.807820425804916e-251,
+        0.11451725059048724,
+        0.002362700170644537,
+        1.546295257335681e-07,
+        0.3171633784327294,
+        7.3494317513674915e-25,
+        2.3038001813730917e-30
+      ],
+      "set": [],
+      "size": 0,
+      "guarded_loss": 23.0,
+      "entropy_loss": 4.091042453358316,
+      "threshold": 0.059240775906815646
+    },
+    "stop_reason": "no_acquisition",
+    "terminal_prediction": "apple",
+    "terminal_set": [],
+    "terminal_probabilities": [
+      0.5659528334889857,
+      4.4272941737607414e-08,
+      1.7526360731468626e-43,
+      0.0,
+      1.371504590037741e-06,
+      5.058347021079415e-12,
+      2.2350360041245917e-06,
+      1.4718989443676515e-57,
+      3.011908149162606e-08,
+      2.4800103509602773e-209,
+      1.0349088328568538e-54,
+      1.7499490968009773e-09,
+      1.0260687993876534e-60,
+      2.5257218282021982e-15,
+      3.2734405078712663e-29,
+      7.807820425804916e-251,
+      0.11451725059048724,
+      0.002362700170644537,
+      1.546295257335681e-07,
+      0.3171633784327294,
+      7.3494317513674915e-25,
+      2.3038001813730917e-30
+    ],
+    "terminal_mask": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true
+    ],
+    "cost": 0.0,
+    "purchased_measurements": 0,
+    "abstain": true
+  },
+  "clean_A6": {
+    "metadata": {
+      "row_id": 1506,
+      "scenario": "clean",
+      "model": "M8_noise_aware",
+      "method": "global",
+      "target": 0.9,
+      "cost_schedule": "A",
+      "budget": 1,
+      "initial_mask_name": "weather",
+      "role": "pilot",
+      "physical_spec": {
+        "initial_noise": 0.0,
+        "future_noise": 0.0,
+        "temperature_shift": 0.0
+      },
+      "source_record_role": "development",
+      "variant": "primary"
+    },
+    "policy": "A6",
+    "seed": 6402293949957913987,
+    "steps": [
+      {
+        "step": 0,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 1.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.5659528334889857,
+            4.4272941737607414e-08,
+            1.7526360731468626e-43,
+            0.0,
+            1.371504590037741e-06,
+            5.058347021079415e-12,
+            2.2350360041245917e-06,
+            1.4718989443676515e-57,
+            3.011908149162606e-08,
+            2.4800103509602773e-209,
+            1.0349088328568538e-54,
+            1.7499490968009773e-09,
+            1.0260687993876534e-60,
+            2.5257218282021982e-15,
+            3.2734405078712663e-29,
+            7.807820425804916e-251,
+            0.11451725059048724,
+            0.002362700170644537,
+            1.546295257335681e-07,
+            0.3171633784327294,
+            7.3494317513674915e-25,
+            2.3038001813730917e-30
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.059240775906815646
+        },
+        "candidates": [
+          {
+            "action": "K",
+            "features": [
+              "K"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 1.22,
+            "expected_entropy_loss": 0.043276402493888304,
+            "set_reduction": 21.78,
+            "entropy_reduction": 4.0477660508644275,
+            "A8_utility": 21.78,
+            "A7_utility": 21.78,
+            "A6_utility": 4.0477660508644275,
+            "future_empty_rate": 0.01,
+            "threshold_after": 0.059240775906815646,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "N",
+            "features": [
+              "N"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 23.0,
+            "expected_entropy_loss": 4.091042453358316,
+            "set_reduction": 0.0,
+            "entropy_reduction": 0.0,
+            "A8_utility": 0.0,
+            "A7_utility": 0.0,
+            "A6_utility": 0.0,
+            "future_empty_rate": 1.0,
+            "threshold_after": 0.059240775906815646,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "P",
+            "features": [
+              "P"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 10.02,
+            "expected_entropy_loss": 1.6773274058770167,
+            "set_reduction": 12.98,
+            "entropy_reduction": 2.4137150474812996,
+            "A8_utility": 12.98,
+            "A7_utility": 12.98,
+            "A6_utility": 2.4137150474812996,
+            "future_empty_rate": 0.41,
+            "threshold_after": 0.059240775906815646,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "ph",
+            "features": [
+              "ph"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 22.56,
+            "expected_entropy_loss": 4.010281257848209,
+            "set_reduction": 0.4400000000000013,
+            "entropy_reduction": 0.08076119551010663,
+            "A8_utility": 0.4400000000000013,
+            "A7_utility": 0.4400000000000013,
+            "A6_utility": 0.08076119551010663,
+            "future_empty_rate": 0.98,
+            "threshold_after": 0.059240775906815646,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          }
+        ],
+        "action": "K",
+        "stop_reason": null,
+        "decision_seconds": 0.0549375999980839,
+        "purchase": {
+          "action": "K",
+          "new_features": [
+            "K"
+          ],
+          "revealed": {
+            "K": 205.0
+          },
+          "cost": 1.0,
+          "cumulative_cost": 1.0,
+          "remaining_budget": 0.0
+        },
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            205.0,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.078483157155973e-57,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 1.4146657131114404e-55,
+          "threshold": 0.059240775906815646
+        },
+        "threshold_changed": false,
+        "observation_count_transition": [
+          3,
+          4
+        ]
+      },
+      {
+        "step": 1,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            205.0,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.078483157155973e-57,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 1.4146657131114404e-55,
+          "threshold": 0.059240775906815646
+        },
+        "candidates": [],
+        "action": null,
+        "stop_reason": "budget_exhausted",
+        "decision_seconds": 0.0015558000013697892,
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            205.0,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.078483157155973e-57,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 1.4146657131114404e-55,
+          "threshold": 0.059240775906815646
+        }
+      }
+    ],
+    "threshold_id": "M8_noise_aware_global_90_clean",
+    "privileged": false,
+    "initial_state": {
+      "observed_values": [
+        null,
+        null,
+        null,
+        22.48403042,
+        93.40819246,
+        null,
+        105.5473627
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "future_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining_budget": 1.0,
+      "purchased_features": [],
+      "available_actions": [
+        {
+          "action": "K",
+          "features": [
+            "K"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "N",
+          "features": [
+            "N"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "P",
+          "features": [
+            "P"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "ph",
+          "features": [
+            "ph"
+          ],
+          "cost": 1.0
+        }
+      ]
+    },
+    "initial_prediction": {
+      "probabilities": [
+        0.5659528334889857,
+        4.4272941737607414e-08,
+        1.7526360731468626e-43,
+        0.0,
+        1.371504590037741e-06,
+        5.058347021079415e-12,
+        2.2350360041245917e-06,
+        1.4718989443676515e-57,
+        3.011908149162606e-08,
+        2.4800103509602773e-209,
+        1.0349088328568538e-54,
+        1.7499490968009773e-09,
+        1.0260687993876534e-60,
+        2.5257218282021982e-15,
+        3.2734405078712663e-29,
+        7.807820425804916e-251,
+        0.11451725059048724,
+        0.002362700170644537,
+        1.546295257335681e-07,
+        0.3171633784327294,
+        7.3494317513674915e-25,
+        2.3038001813730917e-30
+      ],
+      "set": [],
+      "size": 0,
+      "guarded_loss": 23.0,
+      "entropy_loss": 4.091042453358316,
+      "threshold": 0.059240775906815646
+    },
+    "stop_reason": "budget_exhausted",
+    "terminal_prediction": "apple",
+    "terminal_set": [
+      "apple"
+    ],
+    "terminal_probabilities": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.078483157155973e-57,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "terminal_mask": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "cost": 1.0,
+    "purchased_measurements": 1,
+    "abstain": false
+  },
+  "clean_A8": {
+    "metadata": {
+      "row_id": 1506,
+      "scenario": "clean",
+      "model": "M8_noise_aware",
+      "method": "global",
+      "target": 0.9,
+      "cost_schedule": "A",
+      "budget": 1,
+      "initial_mask_name": "weather",
+      "role": "pilot",
+      "physical_spec": {
+        "initial_noise": 0.0,
+        "future_noise": 0.0,
+        "temperature_shift": 0.0
+      },
+      "source_record_role": "development",
+      "variant": "primary"
+    },
+    "policy": "A8",
+    "seed": 6402293949957913987,
+    "steps": [
+      {
+        "step": 0,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 1.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.5659528334889857,
+            4.4272941737607414e-08,
+            1.7526360731468626e-43,
+            0.0,
+            1.371504590037741e-06,
+            5.058347021079415e-12,
+            2.2350360041245917e-06,
+            1.4718989443676515e-57,
+            3.011908149162606e-08,
+            2.4800103509602773e-209,
+            1.0349088328568538e-54,
+            1.7499490968009773e-09,
+            1.0260687993876534e-60,
+            2.5257218282021982e-15,
+            3.2734405078712663e-29,
+            7.807820425804916e-251,
+            0.11451725059048724,
+            0.002362700170644537,
+            1.546295257335681e-07,
+            0.3171633784327294,
+            7.3494317513674915e-25,
+            2.3038001813730917e-30
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.059240775906815646
+        },
+        "candidates": [
+          {
+            "action": "K",
+            "features": [
+              "K"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 1.22,
+            "expected_entropy_loss": 0.043276402493888304,
+            "set_reduction": 21.78,
+            "entropy_reduction": 4.0477660508644275,
+            "A8_utility": 21.78,
+            "A7_utility": 21.78,
+            "A6_utility": 4.0477660508644275,
+            "future_empty_rate": 0.01,
+            "threshold_after": 0.059240775906815646,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "N",
+            "features": [
+              "N"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 23.0,
+            "expected_entropy_loss": 4.091042453358316,
+            "set_reduction": 0.0,
+            "entropy_reduction": 0.0,
+            "A8_utility": 0.0,
+            "A7_utility": 0.0,
+            "A6_utility": 0.0,
+            "future_empty_rate": 1.0,
+            "threshold_after": 0.059240775906815646,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "P",
+            "features": [
+              "P"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 10.02,
+            "expected_entropy_loss": 1.6773274058770167,
+            "set_reduction": 12.98,
+            "entropy_reduction": 2.4137150474812996,
+            "A8_utility": 12.98,
+            "A7_utility": 12.98,
+            "A6_utility": 2.4137150474812996,
+            "future_empty_rate": 0.41,
+            "threshold_after": 0.059240775906815646,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "ph",
+            "features": [
+              "ph"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 22.56,
+            "expected_entropy_loss": 4.010281257848209,
+            "set_reduction": 0.4400000000000013,
+            "entropy_reduction": 0.08076119551010663,
+            "A8_utility": 0.4400000000000013,
+            "A7_utility": 0.4400000000000013,
+            "A6_utility": 0.08076119551010663,
+            "future_empty_rate": 0.98,
+            "threshold_after": 0.059240775906815646,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          }
+        ],
+        "action": "K",
+        "stop_reason": null,
+        "decision_seconds": 0.001368200006254483,
+        "purchase": {
+          "action": "K",
+          "new_features": [
+            "K"
+          ],
+          "revealed": {
+            "K": 205.0
+          },
+          "cost": 1.0,
+          "cumulative_cost": 1.0,
+          "remaining_budget": 0.0
+        },
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            205.0,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.078483157155973e-57,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 1.4146657131114404e-55,
+          "threshold": 0.059240775906815646
+        },
+        "threshold_changed": false,
+        "observation_count_transition": [
+          3,
+          4
+        ]
+      },
+      {
+        "step": 1,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            205.0,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.078483157155973e-57,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 1.4146657131114404e-55,
+          "threshold": 0.059240775906815646
+        },
+        "candidates": [],
+        "action": null,
+        "stop_reason": "budget_exhausted",
+        "decision_seconds": 0.001615299996046815,
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            205.0,
+            22.48403042,
+            93.40819246,
+            null,
+            105.5473627
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "future_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.078483157155973e-57,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 1.4146657131114404e-55,
+          "threshold": 0.059240775906815646
+        }
+      }
+    ],
+    "threshold_id": "M8_noise_aware_global_90_clean",
+    "privileged": false,
+    "initial_state": {
+      "observed_values": [
+        null,
+        null,
+        null,
+        22.48403042,
+        93.40819246,
+        null,
+        105.5473627
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "future_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining_budget": 1.0,
+      "purchased_features": [],
+      "available_actions": [
+        {
+          "action": "K",
+          "features": [
+            "K"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "N",
+          "features": [
+            "N"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "P",
+          "features": [
+            "P"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "ph",
+          "features": [
+            "ph"
+          ],
+          "cost": 1.0
+        }
+      ]
+    },
+    "initial_prediction": {
+      "probabilities": [
+        0.5659528334889857,
+        4.4272941737607414e-08,
+        1.7526360731468626e-43,
+        0.0,
+        1.371504590037741e-06,
+        5.058347021079415e-12,
+        2.2350360041245917e-06,
+        1.4718989443676515e-57,
+        3.011908149162606e-08,
+        2.4800103509602773e-209,
+        1.0349088328568538e-54,
+        1.7499490968009773e-09,
+        1.0260687993876534e-60,
+        2.5257218282021982e-15,
+        3.2734405078712663e-29,
+        7.807820425804916e-251,
+        0.11451725059048724,
+        0.002362700170644537,
+        1.546295257335681e-07,
+        0.3171633784327294,
+        7.3494317513674915e-25,
+        2.3038001813730917e-30
+      ],
+      "set": [],
+      "size": 0,
+      "guarded_loss": 23.0,
+      "entropy_loss": 4.091042453358316,
+      "threshold": 0.059240775906815646
+    },
+    "stop_reason": "budget_exhausted",
+    "terminal_prediction": "apple",
+    "terminal_set": [
+      "apple"
+    ],
+    "terminal_probabilities": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.078483157155973e-57,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "terminal_mask": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "cost": 1.0,
+    "purchased_measurements": 1,
+    "abstain": false
+  },
+  "noisy_A0": {
+    "metadata": {
+      "row_id": 1506,
+      "scenario": "noisy",
+      "model": "M8_noise_aware",
+      "method": "global",
+      "target": 0.9,
+      "cost_schedule": "A",
+      "budget": 0,
+      "initial_mask_name": "weather",
+      "role": "pilot",
+      "physical_spec": {
+        "initial_noise": 0.1,
+        "future_noise": 0.1,
+        "temperature_shift": 0.0
+      },
+      "source_record_role": "development",
+      "variant": "primary"
+    },
+    "policy": "A0",
+    "seed": 12778767945694715429,
+    "steps": [
+      {
+        "step": 0,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.5660581061962564,
+            7.414375176762607e-07,
+            1.9409352546737125e-25,
+            1.8903178484320554e-177,
+            2.7007400292927075e-05,
+            2.211619383673288e-11,
+            3.1196787507418296e-05,
+            1.3203676154124849e-14,
+            1.8155181333680247e-07,
+            1.3750803105396369e-118,
+            8.096480307362302e-32,
+            9.964243512476387e-09,
+            1.0075953767046989e-41,
+            1.9110553115109916e-13,
+            1.226075682981245e-18,
+            1.443361030519424e-44,
+            0.12368923242336417,
+            0.004186283300807762,
+            4.8114463647155e-07,
+            0.3060067597694244,
+            1.8000418351295004e-12,
+            1.533955856648251e-14
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.3923122751093573
+        },
+        "candidates": [],
+        "action": null,
+        "stop_reason": "full_unaffordable",
+        "decision_seconds": 0.001509900001110509,
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            0.5660581061962564,
+            7.414375176762607e-07,
+            1.9409352546737125e-25,
+            1.8903178484320554e-177,
+            2.7007400292927075e-05,
+            2.211619383673288e-11,
+            3.1196787507418296e-05,
+            1.3203676154124849e-14,
+            1.8155181333680247e-07,
+            1.3750803105396369e-118,
+            8.096480307362302e-32,
+            9.964243512476387e-09,
+            1.0075953767046989e-41,
+            1.9110553115109916e-13,
+            1.226075682981245e-18,
+            1.443361030519424e-44,
+            0.12368923242336417,
+            0.004186283300807762,
+            4.8114463647155e-07,
+            0.3060067597694244,
+            1.8000418351295004e-12,
+            1.533955856648251e-14
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.3923122751093573
+        }
+      }
+    ],
+    "threshold_id": "M8_noise_aware_global_90_noisy",
+    "privileged": false,
+    "initial_state": {
+      "observed_values": [
+        null,
+        null,
+        null,
+        22.563704767055103,
+        96.649069786916,
+        null,
+        102.73080238791798
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.25403599550039396,
+        4.999447707169599,
+        0.0,
+        30.964986392894225
+      ],
+      "future_variance": [
+        13.567321955653602,
+        10.689679198455737,
+        25.666768197648885,
+        0.25403599550039396,
+        4.999447707169599,
+        0.005972291123072974,
+        30.964986392894225
+      ],
+      "remaining_budget": 0.0,
+      "purchased_features": [],
+      "available_actions": [
+        {
+          "action": "K",
+          "features": [
+            "K"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "N",
+          "features": [
+            "N"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "P",
+          "features": [
+            "P"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "ph",
+          "features": [
+            "ph"
+          ],
+          "cost": 1.0
+        }
+      ]
+    },
+    "initial_prediction": {
+      "probabilities": [
+        0.5660581061962564,
+        7.414375176762607e-07,
+        1.9409352546737125e-25,
+        1.8903178484320554e-177,
+        2.7007400292927075e-05,
+        2.211619383673288e-11,
+        3.1196787507418296e-05,
+        1.3203676154124849e-14,
+        1.8155181333680247e-07,
+        1.3750803105396369e-118,
+        8.096480307362302e-32,
+        9.964243512476387e-09,
+        1.0075953767046989e-41,
+        1.9110553115109916e-13,
+        1.226075682981245e-18,
+        1.443361030519424e-44,
+        0.12368923242336417,
+        0.004186283300807762,
+        4.8114463647155e-07,
+        0.3060067597694244,
+        1.8000418351295004e-12,
+        1.533955856648251e-14
+      ],
+      "set": [],
+      "size": 0,
+      "guarded_loss": 23.0,
+      "entropy_loss": 4.091042453358316,
+      "threshold": 0.3923122751093573
+    },
+    "stop_reason": "full_unaffordable",
+    "terminal_prediction": "apple",
+    "terminal_set": [],
+    "terminal_probabilities": [
+      0.5660581061962564,
+      7.414375176762607e-07,
+      1.9409352546737125e-25,
+      1.8903178484320554e-177,
+      2.7007400292927075e-05,
+      2.211619383673288e-11,
+      3.1196787507418296e-05,
+      1.3203676154124849e-14,
+      1.8155181333680247e-07,
+      1.3750803105396369e-118,
+      8.096480307362302e-32,
+      9.964243512476387e-09,
+      1.0075953767046989e-41,
+      1.9110553115109916e-13,
+      1.226075682981245e-18,
+      1.443361030519424e-44,
+      0.12368923242336417,
+      0.004186283300807762,
+      4.8114463647155e-07,
+      0.3060067597694244,
+      1.8000418351295004e-12,
+      1.533955856648251e-14
+    ],
+    "terminal_mask": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true
+    ],
+    "cost": 0.0,
+    "purchased_measurements": 0,
+    "abstain": true
+  },
+  "noisy_A1": {
+    "metadata": {
+      "row_id": 1506,
+      "scenario": "noisy",
+      "model": "M8_noise_aware",
+      "method": "global",
+      "target": 0.9,
+      "cost_schedule": "A",
+      "budget": 0,
+      "initial_mask_name": "weather",
+      "role": "pilot",
+      "physical_spec": {
+        "initial_noise": 0.1,
+        "future_noise": 0.1,
+        "temperature_shift": 0.0
+      },
+      "source_record_role": "development",
+      "variant": "primary"
+    },
+    "policy": "A1",
+    "seed": 12778767945694715429,
+    "steps": [
+      {
+        "step": 0,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.5660581061962564,
+            7.414375176762607e-07,
+            1.9409352546737125e-25,
+            1.8903178484320554e-177,
+            2.7007400292927075e-05,
+            2.211619383673288e-11,
+            3.1196787507418296e-05,
+            1.3203676154124849e-14,
+            1.8155181333680247e-07,
+            1.3750803105396369e-118,
+            8.096480307362302e-32,
+            9.964243512476387e-09,
+            1.0075953767046989e-41,
+            1.9110553115109916e-13,
+            1.226075682981245e-18,
+            1.443361030519424e-44,
+            0.12368923242336417,
+            0.004186283300807762,
+            4.8114463647155e-07,
+            0.3060067597694244,
+            1.8000418351295004e-12,
+            1.533955856648251e-14
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.3923122751093573
+        },
+        "candidates": [],
+        "action": null,
+        "stop_reason": "no_acquisition",
+        "decision_seconds": 0.0013045000014244579,
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            0.5660581061962564,
+            7.414375176762607e-07,
+            1.9409352546737125e-25,
+            1.8903178484320554e-177,
+            2.7007400292927075e-05,
+            2.211619383673288e-11,
+            3.1196787507418296e-05,
+            1.3203676154124849e-14,
+            1.8155181333680247e-07,
+            1.3750803105396369e-118,
+            8.096480307362302e-32,
+            9.964243512476387e-09,
+            1.0075953767046989e-41,
+            1.9110553115109916e-13,
+            1.226075682981245e-18,
+            1.443361030519424e-44,
+            0.12368923242336417,
+            0.004186283300807762,
+            4.8114463647155e-07,
+            0.3060067597694244,
+            1.8000418351295004e-12,
+            1.533955856648251e-14
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.3923122751093573
+        }
+      }
+    ],
+    "threshold_id": "M8_noise_aware_global_90_noisy",
+    "privileged": false,
+    "initial_state": {
+      "observed_values": [
+        null,
+        null,
+        null,
+        22.563704767055103,
+        96.649069786916,
+        null,
+        102.73080238791798
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.25403599550039396,
+        4.999447707169599,
+        0.0,
+        30.964986392894225
+      ],
+      "future_variance": [
+        13.567321955653602,
+        10.689679198455737,
+        25.666768197648885,
+        0.25403599550039396,
+        4.999447707169599,
+        0.005972291123072974,
+        30.964986392894225
+      ],
+      "remaining_budget": 0.0,
+      "purchased_features": [],
+      "available_actions": [
+        {
+          "action": "K",
+          "features": [
+            "K"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "N",
+          "features": [
+            "N"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "P",
+          "features": [
+            "P"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "ph",
+          "features": [
+            "ph"
+          ],
+          "cost": 1.0
+        }
+      ]
+    },
+    "initial_prediction": {
+      "probabilities": [
+        0.5660581061962564,
+        7.414375176762607e-07,
+        1.9409352546737125e-25,
+        1.8903178484320554e-177,
+        2.7007400292927075e-05,
+        2.211619383673288e-11,
+        3.1196787507418296e-05,
+        1.3203676154124849e-14,
+        1.8155181333680247e-07,
+        1.3750803105396369e-118,
+        8.096480307362302e-32,
+        9.964243512476387e-09,
+        1.0075953767046989e-41,
+        1.9110553115109916e-13,
+        1.226075682981245e-18,
+        1.443361030519424e-44,
+        0.12368923242336417,
+        0.004186283300807762,
+        4.8114463647155e-07,
+        0.3060067597694244,
+        1.8000418351295004e-12,
+        1.533955856648251e-14
+      ],
+      "set": [],
+      "size": 0,
+      "guarded_loss": 23.0,
+      "entropy_loss": 4.091042453358316,
+      "threshold": 0.3923122751093573
+    },
+    "stop_reason": "no_acquisition",
+    "terminal_prediction": "apple",
+    "terminal_set": [],
+    "terminal_probabilities": [
+      0.5660581061962564,
+      7.414375176762607e-07,
+      1.9409352546737125e-25,
+      1.8903178484320554e-177,
+      2.7007400292927075e-05,
+      2.211619383673288e-11,
+      3.1196787507418296e-05,
+      1.3203676154124849e-14,
+      1.8155181333680247e-07,
+      1.3750803105396369e-118,
+      8.096480307362302e-32,
+      9.964243512476387e-09,
+      1.0075953767046989e-41,
+      1.9110553115109916e-13,
+      1.226075682981245e-18,
+      1.443361030519424e-44,
+      0.12368923242336417,
+      0.004186283300807762,
+      4.8114463647155e-07,
+      0.3060067597694244,
+      1.8000418351295004e-12,
+      1.533955856648251e-14
+    ],
+    "terminal_mask": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true
+    ],
+    "cost": 0.0,
+    "purchased_measurements": 0,
+    "abstain": true
+  },
+  "noisy_A6": {
+    "metadata": {
+      "row_id": 1506,
+      "scenario": "noisy",
+      "model": "M8_noise_aware",
+      "method": "global",
+      "target": 0.9,
+      "cost_schedule": "A",
+      "budget": 1,
+      "initial_mask_name": "weather",
+      "role": "pilot",
+      "physical_spec": {
+        "initial_noise": 0.1,
+        "future_noise": 0.1,
+        "temperature_shift": 0.0
+      },
+      "source_record_role": "development",
+      "variant": "primary"
+    },
+    "policy": "A6",
+    "seed": 12778767945694715429,
+    "steps": [
+      {
+        "step": 0,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 1.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.5660581061962564,
+            7.414375176762607e-07,
+            1.9409352546737125e-25,
+            1.8903178484320554e-177,
+            2.7007400292927075e-05,
+            2.211619383673288e-11,
+            3.1196787507418296e-05,
+            1.3203676154124849e-14,
+            1.8155181333680247e-07,
+            1.3750803105396369e-118,
+            8.096480307362302e-32,
+            9.964243512476387e-09,
+            1.0075953767046989e-41,
+            1.9110553115109916e-13,
+            1.226075682981245e-18,
+            1.443361030519424e-44,
+            0.12368923242336417,
+            0.004186283300807762,
+            4.8114463647155e-07,
+            0.3060067597694244,
+            1.8000418351295004e-12,
+            1.533955856648251e-14
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.3923122751093573
+        },
+        "candidates": [
+          {
+            "action": "K",
+            "features": [
+              "K"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 1.0,
+            "expected_entropy_loss": 0.017182690181130483,
+            "set_reduction": 22.0,
+            "entropy_reduction": 4.073859763177186,
+            "A8_utility": 22.0,
+            "A7_utility": 22.0,
+            "A6_utility": 4.073859763177186,
+            "future_empty_rate": 0.0,
+            "threshold_after": 0.3923122751093573,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "N",
+            "features": [
+              "N"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 21.68,
+            "expected_entropy_loss": 3.903811657956552,
+            "set_reduction": 1.3200000000000003,
+            "entropy_reduction": 0.18723079540176402,
+            "A8_utility": 1.3200000000000003,
+            "A7_utility": 1.3200000000000003,
+            "A6_utility": 0.18723079540176402,
+            "future_empty_rate": 0.94,
+            "threshold_after": 0.3923122751093573,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "P",
+            "features": [
+              "P"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 2.32,
+            "expected_entropy_loss": 0.43412555847979567,
+            "set_reduction": 20.68,
+            "entropy_reduction": 3.6569168948785205,
+            "A8_utility": 20.68,
+            "A7_utility": 20.68,
+            "A6_utility": 3.6569168948785205,
+            "future_empty_rate": 0.06,
+            "threshold_after": 0.3923122751093573,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "ph",
+            "features": [
+              "ph"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 6.06,
+            "expected_entropy_loss": 1.3790939888432976,
+            "set_reduction": 16.94,
+            "entropy_reduction": 2.7119484645150185,
+            "A8_utility": 16.94,
+            "A7_utility": 16.94,
+            "A6_utility": 2.7119484645150185,
+            "future_empty_rate": 0.23,
+            "threshold_after": 0.3923122751093573,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          }
+        ],
+        "action": "K",
+        "stop_reason": null,
+        "decision_seconds": 0.04649929999868618,
+        "purchase": {
+          "action": "K",
+          "new_features": [
+            "K"
+          ],
+          "revealed": {
+            "K": 202.80054557578723
+          },
+          "cost": 1.0,
+          "cumulative_cost": 1.0,
+          "remaining_budget": 0.0
+        },
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            202.80054557578723,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            0.9999999999999778,
+            8.142862134681718e-141,
+            4.3395585163498275e-234,
+            3.314776885553421e-263,
+            1.0734949384630635e-200,
+            6.155824477012364e-189,
+            1.0545620412443493e-211,
+            2.2140235285797755e-14,
+            1.3165258731717019e-166,
+            0.0,
+            1.3000400629537717e-260,
+            3.822641546381534e-215,
+            1.320042991705495e-222,
+            9.911533460625726e-230,
+            1.1799713129696625e-228,
+            1.5003691346636378e-192,
+            1.1503085554214504e-237,
+            7.158923379710545e-143,
+            7.423754374820507e-218,
+            9.662589743104649e-166,
+            2.9402258729278894e-177,
+            3.264800970341361e-149
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 7.183240078714262e-13,
+          "threshold": 0.3923122751093573
+        },
+        "threshold_changed": false,
+        "observation_count_transition": [
+          3,
+          4
+        ]
+      },
+      {
+        "step": 1,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            202.80054557578723,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.9999999999999778,
+            8.142862134681718e-141,
+            4.3395585163498275e-234,
+            3.314776885553421e-263,
+            1.0734949384630635e-200,
+            6.155824477012364e-189,
+            1.0545620412443493e-211,
+            2.2140235285797755e-14,
+            1.3165258731717019e-166,
+            0.0,
+            1.3000400629537717e-260,
+            3.822641546381534e-215,
+            1.320042991705495e-222,
+            9.911533460625726e-230,
+            1.1799713129696625e-228,
+            1.5003691346636378e-192,
+            1.1503085554214504e-237,
+            7.158923379710545e-143,
+            7.423754374820507e-218,
+            9.662589743104649e-166,
+            2.9402258729278894e-177,
+            3.264800970341361e-149
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 7.183240078714262e-13,
+          "threshold": 0.3923122751093573
+        },
+        "candidates": [],
+        "action": null,
+        "stop_reason": "budget_exhausted",
+        "decision_seconds": 0.0013974000030430034,
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            202.80054557578723,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            0.9999999999999778,
+            8.142862134681718e-141,
+            4.3395585163498275e-234,
+            3.314776885553421e-263,
+            1.0734949384630635e-200,
+            6.155824477012364e-189,
+            1.0545620412443493e-211,
+            2.2140235285797755e-14,
+            1.3165258731717019e-166,
+            0.0,
+            1.3000400629537717e-260,
+            3.822641546381534e-215,
+            1.320042991705495e-222,
+            9.911533460625726e-230,
+            1.1799713129696625e-228,
+            1.5003691346636378e-192,
+            1.1503085554214504e-237,
+            7.158923379710545e-143,
+            7.423754374820507e-218,
+            9.662589743104649e-166,
+            2.9402258729278894e-177,
+            3.264800970341361e-149
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 7.183240078714262e-13,
+          "threshold": 0.3923122751093573
+        }
+      }
+    ],
+    "threshold_id": "M8_noise_aware_global_90_noisy",
+    "privileged": false,
+    "initial_state": {
+      "observed_values": [
+        null,
+        null,
+        null,
+        22.563704767055103,
+        96.649069786916,
+        null,
+        102.73080238791798
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.25403599550039396,
+        4.999447707169599,
+        0.0,
+        30.964986392894225
+      ],
+      "future_variance": [
+        13.567321955653602,
+        10.689679198455737,
+        25.666768197648885,
+        0.25403599550039396,
+        4.999447707169599,
+        0.005972291123072974,
+        30.964986392894225
+      ],
+      "remaining_budget": 1.0,
+      "purchased_features": [],
+      "available_actions": [
+        {
+          "action": "K",
+          "features": [
+            "K"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "N",
+          "features": [
+            "N"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "P",
+          "features": [
+            "P"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "ph",
+          "features": [
+            "ph"
+          ],
+          "cost": 1.0
+        }
+      ]
+    },
+    "initial_prediction": {
+      "probabilities": [
+        0.5660581061962564,
+        7.414375176762607e-07,
+        1.9409352546737125e-25,
+        1.8903178484320554e-177,
+        2.7007400292927075e-05,
+        2.211619383673288e-11,
+        3.1196787507418296e-05,
+        1.3203676154124849e-14,
+        1.8155181333680247e-07,
+        1.3750803105396369e-118,
+        8.096480307362302e-32,
+        9.964243512476387e-09,
+        1.0075953767046989e-41,
+        1.9110553115109916e-13,
+        1.226075682981245e-18,
+        1.443361030519424e-44,
+        0.12368923242336417,
+        0.004186283300807762,
+        4.8114463647155e-07,
+        0.3060067597694244,
+        1.8000418351295004e-12,
+        1.533955856648251e-14
+      ],
+      "set": [],
+      "size": 0,
+      "guarded_loss": 23.0,
+      "entropy_loss": 4.091042453358316,
+      "threshold": 0.3923122751093573
+    },
+    "stop_reason": "budget_exhausted",
+    "terminal_prediction": "apple",
+    "terminal_set": [
+      "apple"
+    ],
+    "terminal_probabilities": [
+      0.9999999999999778,
+      8.142862134681718e-141,
+      4.3395585163498275e-234,
+      3.314776885553421e-263,
+      1.0734949384630635e-200,
+      6.155824477012364e-189,
+      1.0545620412443493e-211,
+      2.2140235285797755e-14,
+      1.3165258731717019e-166,
+      0.0,
+      1.3000400629537717e-260,
+      3.822641546381534e-215,
+      1.320042991705495e-222,
+      9.911533460625726e-230,
+      1.1799713129696625e-228,
+      1.5003691346636378e-192,
+      1.1503085554214504e-237,
+      7.158923379710545e-143,
+      7.423754374820507e-218,
+      9.662589743104649e-166,
+      2.9402258729278894e-177,
+      3.264800970341361e-149
+    ],
+    "terminal_mask": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "cost": 1.0,
+    "purchased_measurements": 1,
+    "abstain": false
+  },
+  "noisy_A8": {
+    "metadata": {
+      "row_id": 1506,
+      "scenario": "noisy",
+      "model": "M8_noise_aware",
+      "method": "global",
+      "target": 0.9,
+      "cost_schedule": "A",
+      "budget": 1,
+      "initial_mask_name": "weather",
+      "role": "pilot",
+      "physical_spec": {
+        "initial_noise": 0.1,
+        "future_noise": 0.1,
+        "temperature_shift": 0.0
+      },
+      "source_record_role": "development",
+      "variant": "primary"
+    },
+    "policy": "A8",
+    "seed": 12778767945694715429,
+    "steps": [
+      {
+        "step": 0,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            null,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            0.0,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 1.0,
+          "purchased_features": [],
+          "available_actions": [
+            {
+              "action": "K",
+              "features": [
+                "K"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.5660581061962564,
+            7.414375176762607e-07,
+            1.9409352546737125e-25,
+            1.8903178484320554e-177,
+            2.7007400292927075e-05,
+            2.211619383673288e-11,
+            3.1196787507418296e-05,
+            1.3203676154124849e-14,
+            1.8155181333680247e-07,
+            1.3750803105396369e-118,
+            8.096480307362302e-32,
+            9.964243512476387e-09,
+            1.0075953767046989e-41,
+            1.9110553115109916e-13,
+            1.226075682981245e-18,
+            1.443361030519424e-44,
+            0.12368923242336417,
+            0.004186283300807762,
+            4.8114463647155e-07,
+            0.3060067597694244,
+            1.8000418351295004e-12,
+            1.533955856648251e-14
+          ],
+          "set": [],
+          "size": 0,
+          "guarded_loss": 23.0,
+          "entropy_loss": 4.091042453358316,
+          "threshold": 0.3923122751093573
+        },
+        "candidates": [
+          {
+            "action": "K",
+            "features": [
+              "K"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 1.0,
+            "expected_entropy_loss": 0.017182690181130483,
+            "set_reduction": 22.0,
+            "entropy_reduction": 4.073859763177186,
+            "A8_utility": 22.0,
+            "A7_utility": 22.0,
+            "A6_utility": 4.073859763177186,
+            "future_empty_rate": 0.0,
+            "threshold_after": 0.3923122751093573,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "N",
+            "features": [
+              "N"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 21.68,
+            "expected_entropy_loss": 3.903811657956552,
+            "set_reduction": 1.3200000000000003,
+            "entropy_reduction": 0.18723079540176402,
+            "A8_utility": 1.3200000000000003,
+            "A7_utility": 1.3200000000000003,
+            "A6_utility": 0.18723079540176402,
+            "future_empty_rate": 0.94,
+            "threshold_after": 0.3923122751093573,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "P",
+            "features": [
+              "P"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 2.32,
+            "expected_entropy_loss": 0.43412555847979567,
+            "set_reduction": 20.68,
+            "entropy_reduction": 3.6569168948785205,
+            "A8_utility": 20.68,
+            "A7_utility": 20.68,
+            "A6_utility": 3.6569168948785205,
+            "future_empty_rate": 0.06,
+            "threshold_after": 0.3923122751093573,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          },
+          {
+            "action": "ph",
+            "features": [
+              "ph"
+            ],
+            "cost": 1.0,
+            "expected_guarded_loss": 6.06,
+            "expected_entropy_loss": 1.3790939888432976,
+            "set_reduction": 16.94,
+            "entropy_reduction": 2.7119484645150185,
+            "A8_utility": 16.94,
+            "A7_utility": 16.94,
+            "A6_utility": 2.7119484645150185,
+            "future_empty_rate": 0.23,
+            "threshold_after": 0.3923122751093573,
+            "threshold_changed": false,
+            "observation_count_transition": [
+              3,
+              4
+            ]
+          }
+        ],
+        "action": "K",
+        "stop_reason": null,
+        "decision_seconds": 0.002168700004403945,
+        "purchase": {
+          "action": "K",
+          "new_features": [
+            "K"
+          ],
+          "revealed": {
+            "K": 202.80054557578723
+          },
+          "cost": 1.0,
+          "cumulative_cost": 1.0,
+          "remaining_budget": 0.0
+        },
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            202.80054557578723,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            0.9999999999999778,
+            8.142862134681718e-141,
+            4.3395585163498275e-234,
+            3.314776885553421e-263,
+            1.0734949384630635e-200,
+            6.155824477012364e-189,
+            1.0545620412443493e-211,
+            2.2140235285797755e-14,
+            1.3165258731717019e-166,
+            0.0,
+            1.3000400629537717e-260,
+            3.822641546381534e-215,
+            1.320042991705495e-222,
+            9.911533460625726e-230,
+            1.1799713129696625e-228,
+            1.5003691346636378e-192,
+            1.1503085554214504e-237,
+            7.158923379710545e-143,
+            7.423754374820507e-218,
+            9.662589743104649e-166,
+            2.9402258729278894e-177,
+            3.264800970341361e-149
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 7.183240078714262e-13,
+          "threshold": 0.3923122751093573
+        },
+        "threshold_changed": false,
+        "observation_count_transition": [
+          3,
+          4
+        ]
+      },
+      {
+        "step": 1,
+        "state": {
+          "observed_values": [
+            null,
+            null,
+            202.80054557578723,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "current": {
+          "probabilities": [
+            0.9999999999999778,
+            8.142862134681718e-141,
+            4.3395585163498275e-234,
+            3.314776885553421e-263,
+            1.0734949384630635e-200,
+            6.155824477012364e-189,
+            1.0545620412443493e-211,
+            2.2140235285797755e-14,
+            1.3165258731717019e-166,
+            0.0,
+            1.3000400629537717e-260,
+            3.822641546381534e-215,
+            1.320042991705495e-222,
+            9.911533460625726e-230,
+            1.1799713129696625e-228,
+            1.5003691346636378e-192,
+            1.1503085554214504e-237,
+            7.158923379710545e-143,
+            7.423754374820507e-218,
+            9.662589743104649e-166,
+            2.9402258729278894e-177,
+            3.264800970341361e-149
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 7.183240078714262e-13,
+          "threshold": 0.3923122751093573
+        },
+        "candidates": [],
+        "action": null,
+        "stop_reason": "budget_exhausted",
+        "decision_seconds": 0.002041500003542751,
+        "updated_state": {
+          "observed_values": [
+            null,
+            null,
+            202.80054557578723,
+            22.563704767055103,
+            96.649069786916,
+            null,
+            102.73080238791798
+          ],
+          "mask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "observed_variance": [
+            0.0,
+            0.0,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.0,
+            30.964986392894225
+          ],
+          "future_variance": [
+            13.567321955653602,
+            10.689679198455737,
+            25.666768197648885,
+            0.25403599550039396,
+            4.999447707169599,
+            0.005972291123072974,
+            30.964986392894225
+          ],
+          "remaining_budget": 0.0,
+          "purchased_features": [
+            "K"
+          ],
+          "available_actions": [
+            {
+              "action": "N",
+              "features": [
+                "N"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "P",
+              "features": [
+                "P"
+              ],
+              "cost": 1.0
+            },
+            {
+              "action": "ph",
+              "features": [
+                "ph"
+              ],
+              "cost": 1.0
+            }
+          ]
+        },
+        "updated_prediction": {
+          "probabilities": [
+            0.9999999999999778,
+            8.142862134681718e-141,
+            4.3395585163498275e-234,
+            3.314776885553421e-263,
+            1.0734949384630635e-200,
+            6.155824477012364e-189,
+            1.0545620412443493e-211,
+            2.2140235285797755e-14,
+            1.3165258731717019e-166,
+            0.0,
+            1.3000400629537717e-260,
+            3.822641546381534e-215,
+            1.320042991705495e-222,
+            9.911533460625726e-230,
+            1.1799713129696625e-228,
+            1.5003691346636378e-192,
+            1.1503085554214504e-237,
+            7.158923379710545e-143,
+            7.423754374820507e-218,
+            9.662589743104649e-166,
+            2.9402258729278894e-177,
+            3.264800970341361e-149
+          ],
+          "set": [
+            "apple"
+          ],
+          "size": 1,
+          "guarded_loss": 1.0,
+          "entropy_loss": 7.183240078714262e-13,
+          "threshold": 0.3923122751093573
+        }
+      }
+    ],
+    "threshold_id": "M8_noise_aware_global_90_noisy",
+    "privileged": false,
+    "initial_state": {
+      "observed_values": [
+        null,
+        null,
+        null,
+        22.563704767055103,
+        96.649069786916,
+        null,
+        102.73080238791798
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed_variance": [
+        0.0,
+        0.0,
+        0.0,
+        0.25403599550039396,
+        4.999447707169599,
+        0.0,
+        30.964986392894225
+      ],
+      "future_variance": [
+        13.567321955653602,
+        10.689679198455737,
+        25.666768197648885,
+        0.25403599550039396,
+        4.999447707169599,
+        0.005972291123072974,
+        30.964986392894225
+      ],
+      "remaining_budget": 1.0,
+      "purchased_features": [],
+      "available_actions": [
+        {
+          "action": "K",
+          "features": [
+            "K"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "N",
+          "features": [
+            "N"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "P",
+          "features": [
+            "P"
+          ],
+          "cost": 1.0
+        },
+        {
+          "action": "ph",
+          "features": [
+            "ph"
+          ],
+          "cost": 1.0
+        }
+      ]
+    },
+    "initial_prediction": {
+      "probabilities": [
+        0.5660581061962564,
+        7.414375176762607e-07,
+        1.9409352546737125e-25,
+        1.8903178484320554e-177,
+        2.7007400292927075e-05,
+        2.211619383673288e-11,
+        3.1196787507418296e-05,
+        1.3203676154124849e-14,
+        1.8155181333680247e-07,
+        1.3750803105396369e-118,
+        8.096480307362302e-32,
+        9.964243512476387e-09,
+        1.0075953767046989e-41,
+        1.9110553115109916e-13,
+        1.226075682981245e-18,
+        1.443361030519424e-44,
+        0.12368923242336417,
+        0.004186283300807762,
+        4.8114463647155e-07,
+        0.3060067597694244,
+        1.8000418351295004e-12,
+        1.533955856648251e-14
+      ],
+      "set": [],
+      "size": 0,
+      "guarded_loss": 23.0,
+      "entropy_loss": 4.091042453358316,
+      "threshold": 0.3923122751093573
+    },
+    "stop_reason": "budget_exhausted",
+    "terminal_prediction": "apple",
+    "terminal_set": [
+      "apple"
+    ],
+    "terminal_probabilities": [
+      0.9999999999999778,
+      8.142862134681718e-141,
+      4.3395585163498275e-234,
+      3.314776885553421e-263,
+      1.0734949384630635e-200,
+      6.155824477012364e-189,
+      1.0545620412443493e-211,
+      2.2140235285797755e-14,
+      1.3165258731717019e-166,
+      0.0,
+      1.3000400629537717e-260,
+      3.822641546381534e-215,
+      1.320042991705495e-222,
+      9.911533460625726e-230,
+      1.1799713129696625e-228,
+      1.5003691346636378e-192,
+      1.1503085554214504e-237,
+      7.158923379710545e-143,
+      7.423754374820507e-218,
+      9.662589743104649e-166,
+      2.9402258729278894e-177,
+      3.264800970341361e-149
+    ],
+    "terminal_mask": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "cost": 1.0,
+    "purchased_measurements": 1,
+    "abstain": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "clean_A0": {
+    "matches": true,
+    "canonical_sha256": "58e12b5fdb895562676e84e21042f89fe209e12f23f50e51fce37414609dd500"
+  },
+  "clean_A1": {
+    "matches": true,
+    "canonical_sha256": "8ffe64e318182e0819ee37afe1c1e28fc79b222f42e78924ef289d275673e493"
+  },
+  "clean_A6": {
+    "matches": true,
+    "canonical_sha256": "c0c8c0c606e1fecd42f998e9cc55db3349b4ce2f1a91b9333d1cc68725b8359e"
+  },
+  "clean_A8": {
+    "matches": true,
+    "canonical_sha256": "5fea7de3a0daa06cdb48c57ad467bb17c2b620b18e74bfa895ccbeab33065f7a"
+  },
+  "noisy_A0": {
+    "matches": true,
+    "canonical_sha256": "e3febfe898f27c4cbf39668922d9dc290281402b1b833ad35f5b272138f1b0a6"
+  },
+  "noisy_A1": {
+    "matches": true,
+    "canonical_sha256": "61df52f2a6f7c91fcc1eb8ea09517b0548ff3a2f64a86574c624f89b00c89be7"
+  },
+  "noisy_A6": {
+    "matches": true,
+    "canonical_sha256": "782b403be096ba7695f18ece54798b0cbc6a6bac26c0aa4792a62dbea4f9ad42"
+  },
+  "noisy_A8": {
+    "matches": true,
+    "canonical_sha256": "89f40715dccdf7a767b8f87d6461a8ff35099361724fd30f248fe6a40eeda217"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "phase2/dashboard/backend/app.py": "5884d650a0b0f8180dc297d05986fc2d9b1c2711de01442d766bdb264989d9db",
+  "phase2/dashboard/backend/service.py": "93c68523721a958aa0fb33a6c85bc0fb73a560ec4b5eb799babdcb0f1856ec57",
+  "phase2/dashboard/backend/__init__.py": "93a7571ab47bc8f9eb1428e62acce0d7a09fb84238bad6ae2d1f9a129f808fa2",
+  "phase2/dashboard/frontend/src/Field.jsx": "05a111587d42419f89a68562cb54a69a21cef8bdd9d1df500f20980302bf5167",
+  "phase2/dashboard/frontend/src/main.css": "5dd56d807458a1fc7b948819f6b8a6b254710118683466d06f376c48a09e3d7f",
+  "phase2/dashboard/frontend/src/main.jsx": "80059d6aec89ad55a8990a8502018794c69dbcc5d719850d3971a861eb78f4be",
+  "phase2/dashboard/frontend/src/Walkthrough.jsx": "e70e39e948cb51843d1bec20719bc3d331de7edb800225fb4e0e49a6f561bbb6"
+}

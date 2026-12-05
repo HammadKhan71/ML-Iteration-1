@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "native_windows_executable_launch": true,
+  "browser": "Microsoft Edge",
+  "all_six_tabs_visited": true,
+  "threejs_field_rendered": true,
+  "live_shared_corruption_model_comparison": true,
+  "provisional_score_table": true,
+  "live_acquisition_episode": true,
+  "noisy_A8_exact_replay_match": true,
+  "frozen_tables_A_B_C_displayed": true,
+  "embedded_89_asset_audit_passed": true,
+  "close_dashboard_stopped_server": true,
+  "final_cosmetic_accessibility_license_rebuild_pending": false,
+  "shell_localhost_socket_restriction": "Native Windows launch succeeded; shell transport check blocked with WinError10013",
+  "final_executable_self_test_passed": true
+}
