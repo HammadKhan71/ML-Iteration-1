@@ -1,7 +1,4 @@
 """Presentation integration: actual models, read-only results, strict live roles."""
-import copy
-import json
-from pathlib import Path
 import numpy as np
 import pytest
 from fastapi import HTTPException
@@ -95,7 +92,7 @@ def test_api_read_only_files_allowlist_and_missing():
 def test_frontend_build_and_reduced_motion():
     root=service.P2/'dashboard/frontend'
     assert (root/'dist/main.js').stat().st_size>100000
-    source=(root/'src/main.jsx').read_text(encoding='utf-8')
+    source='\n'.join(p.read_text(encoding='utf-8') for p in (root/'src').rglob('*.jsx'))
     assert all(tab in source for tab in service.TABS)
     assert 'prefers-reduced-motion' in (root/'src/Field.jsx').read_text()
     assert 'dispose()' in (root/'src/Field.jsx').read_text()

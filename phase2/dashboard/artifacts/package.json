@@ -1,0 +1,12 @@
+{
+  "mode": "refresh",
+  "updated_python_modules": [
+    "phase2.dashboard.backend.app",
+    "phase2.dashboard.backend.service"
+  ],
+  "updated_archive_entries": 3,
+  "removed_obsolete_frontend_entries": [],
+  "output": "C:\\Users\\surface\\Desktop\\ML-Iteration-1\\phase2\\dashboard\\dist\\TERRA.exe",
+  "bytes": 243131757,
+  "sha256": "b132fd837ad51555a6addfe8cb5d52a3eae1f8f3fc6b9cdfc19f02e7bf093c7b"
+}

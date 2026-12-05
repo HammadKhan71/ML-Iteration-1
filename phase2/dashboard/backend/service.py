@@ -16,7 +16,7 @@ from phase2.src.corruption import apply_combined, fit_feature_statistics
 from phase2.src.conformal import ConformalPredictor
 from phase2.src.acquisition import (AcquisitionEngine, MeasurementEnvironment, OrdinaryPolicy,
     StopRules, SOIL, clean_json, run_episode, canonical_trace)
-from phase2.experiments.e07_acquisition import schedule, initial_mask, get_engine, run_one
+from phase2.experiments.e07_acquisition import schedule, initial_mask, run_one
 
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parents[3]))
 P2 = ROOT / 'phase2'

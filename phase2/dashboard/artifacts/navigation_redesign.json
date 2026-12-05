@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "release": "glass_navigation_v2",
+  "binary": "phase2/dashboard/dist/TERRA-Glassy-v2.exe",
+  "binary_bytes": 243806178,
+  "binary_sha256": "20dec9718d90f6c09fc78611fa1f8bf9c077fab9536ac667fdd7c4fae5c46a6e",
+  "sidebar_removed": true,
+  "main_sections": [
+    "Home",
+    "Walkthrough",
+    "Crop Explorer",
+    "Measurement Lab",
+    "Results"
+  ],
+  "walkthrough_stages": 9,
+  "reference_crop_classes": 22,
+  "browser_console_errors_after_fix": 0,
+  "walkthrough_next_step_verified": true,
+  "actual_inference_and_acquisition_verified": true,
+  "frozen_results_preserved": true,
+  "final_executable_self_test_passed": true,
+  "tests_passed": 146,
+  "technical_audit": "Nested inside Results/app menu",
+  "locked_previous_binary_preserved": true
+}

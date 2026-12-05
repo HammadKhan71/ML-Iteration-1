@@ -235,9 +235,55 @@
     "final_executable_self_test_passed": true,
     "offline_npm_ci_passed": true,
     "third_party_MIT_notices_embedded": true,
-    "binary_bytes": 243783992,
-    "binary_sha256": "83ba4e746d27742d17521783862c87191c63e3617c616132f2472d90acd760e7",
-    "executable": "phase2/dashboard/dist/TERRA-Dashboard.exe",
-    "unresolved_blockers": []
+    "binary_bytes": 243131757,
+    "binary_sha256": "b132fd837ad51555a6addfe8cb5d52a3eae1f8f3fc6b9cdfc19f02e7bf093c7b",
+    "executable": "phase2/dashboard/dist/TERRA.exe",
+    "unresolved_blockers": [],
+    "presentation_revision": {
+      "status": "complete",
+      "release": "glass_navigation_v2",
+      "binary": "phase2/dashboard/dist/TERRA-Glassy-v2.exe",
+      "binary_bytes": 243806178,
+      "binary_sha256": "20dec9718d90f6c09fc78611fa1f8bf9c077fab9536ac667fdd7c4fae5c46a6e",
+      "sidebar_removed": true,
+      "main_sections": [
+        "Home",
+        "Walkthrough",
+        "Crop Explorer",
+        "Measurement Lab",
+        "Results"
+      ],
+      "walkthrough_stages": 9,
+      "reference_crop_classes": 22,
+      "browser_console_errors_after_fix": 0,
+      "walkthrough_next_step_verified": true,
+      "actual_inference_and_acquisition_verified": true,
+      "frozen_results_preserved": true,
+      "final_executable_self_test_passed": true,
+      "tests_passed": 146,
+      "technical_audit": "Nested inside Results/app menu",
+      "locked_previous_binary_preserved": true
+    },
+    "refactor_revision": {
+      "status": "complete",
+      "release": "modular_refactor",
+      "executable": "phase2/dashboard/dist/TERRA.exe",
+      "binary_bytes": 243131757,
+      "binary_sha256": "b132fd837ad51555a6addfe8cb5d52a3eae1f8f3fc6b9cdfc19f02e7bf093c7b",
+      "tests_passed": 146,
+      "react_render_checks_passed": 7,
+      "executable_self_test_passed": true,
+      "embedded_artifacts_verified": 88,
+      "frozen_research_inputs_verified": 67,
+      "removed_bytes": 1030960929,
+      "skipped_cleanup": [
+        {
+          "path": "dist/TERRA-Dashboard.exe",
+          "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\surface\\\\Desktop\\\\ML-Iteration-1\\\\phase2\\\\dashboard\\\\dist\\\\TERRA-Dashboard.exe'"
+        }
+      ],
+      "new_interactive_browser_check": false,
+      "details": "artifacts/refactor_verification.json"
+    }
   }
 }

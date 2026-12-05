@@ -1,0 +1,74 @@
+{
+  "status": "complete",
+  "scope": "Dashboard presentation code and superseded generated packaging files; frozen research implementation retained",
+  "removed": [
+    {
+      "path": "build",
+      "bytes": 543260656
+    },
+    {
+      "path": "dist/TERRA-Glassy.exe",
+      "bytes": 243806183
+    },
+    {
+      "path": "dist/TERRA-Glassy-v2.exe",
+      "bytes": 243806178
+    },
+    {
+      "path": "dist/TERRA-self-test.json",
+      "bytes": 2454
+    },
+    {
+      "path": "finish_executable.py",
+      "bytes": 1726
+    },
+    {
+      "path": "refresh_assets.py",
+      "bytes": 2535
+    },
+    {
+      "path": "frontend/render-check.jsx",
+      "bytes": 1790
+    },
+    {
+      "path": "frontend/render-fixture.json",
+      "bytes": 79407
+    },
+    {
+      "path": "frontend/vendor/three",
+      "bytes": 0
+    }
+  ],
+  "skipped": [
+    {
+      "path": "dist/TERRA-Dashboard.exe",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\surface\\\\Desktop\\\\ML-Iteration-1\\\\phase2\\\\dashboard\\\\dist\\\\TERRA-Dashboard.exe'"
+    }
+  ],
+  "removed_bytes": 1030960929,
+  "tests_passed": 146,
+  "tests_failed": 0,
+  "frontend_build_passed": true,
+  "react_render_checks_passed": 7,
+  "render_check_limit": "Server render excludes effects and WebGL; no new interactive browser check",
+  "executable_self_test_exit_code": 0,
+  "embedded_artifacts_verified": 88,
+  "frozen_research_inputs_verified": 67,
+  "phase1_guard_passed": true,
+  "executable": "C:\\Users\\surface\\Desktop\\ML-Iteration-1\\phase2\\dashboard\\dist\\TERRA.exe",
+  "commands": [
+    "bun build.mjs",
+    "bun render-check.jsx (temporary development fixture removed after verification)",
+    "python -m pytest phase2/tests -q --junitxml=phase2/dashboard/artifacts/test_results.xml",
+    "python -m phase2.dashboard.package --source phase2/dashboard/dist/TERRA.exe --output phase2/dashboard/dist/TERRA-new.exe",
+    "TERRA-new.exe --self-test (Start-Process -Wait)",
+    "verify_freeze(phase2/results/final/freeze_manifest.json)",
+    "git diff --exit-code -- README.md configs src outputs report requirements.txt run_experiment.py"
+  ],
+  "retained": "Active node_modules, offline npm tarballs, fitted models, thresholds, research results, manuscripts and provenance",
+  "corrected_during_verification": [
+    "Restored audit refresh API import",
+    "Changed package code verification to structural equality after marshal roundtrip",
+    "Normalized documentation encoding during update"
+  ]
+}

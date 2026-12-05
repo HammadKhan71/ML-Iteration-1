@@ -1,0 +1,34 @@
+{
+  "mode": "React server render; effects and WebGL excluded",
+  "source": "Existing service metadata, measured tables, permitted development inference and saved research replay",
+  "checks": [
+    {
+      "name": "Overview",
+      "rendered_characters": 3973
+    },
+    {
+      "name": "Explorer",
+      "rendered_characters": 22365
+    },
+    {
+      "name": "Acquisition",
+      "rendered_characters": 20134
+    },
+    {
+      "name": "Results",
+      "rendered_characters": 5884
+    },
+    {
+      "name": "Audit",
+      "rendered_characters": 3577
+    },
+    {
+      "name": "Navigation",
+      "rendered_characters": 2212
+    },
+    {
+      "name": "Walkthrough",
+      "rendered_characters": 8804
+    }
+  ]
+}

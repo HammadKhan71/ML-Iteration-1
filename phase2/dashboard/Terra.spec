@@ -15,5 +15,5 @@ a=Analysis([str(root/'phase2/dashboard/launcher.py')],pathex=[str(root)],binarie
  excludes=['torch','tensorflow','IPython','jupyter','notebook','streamlit','PyQt5','PyQt6','PySide6','tkinter','pytest'],
  noarchive=False)
 pyz=PYZ(a.pure)
-exe=EXE(pyz,a.scripts,a.binaries,a.datas,[],name='TERRA-Dashboard',debug=False,
+exe=EXE(pyz,a.scripts,a.binaries,a.datas,[],name='TERRA',debug=False,
  bootloader_ignore_signals=False,strip=False,upx=False,console=False,disable_windowed_traceback=False)

@@ -1,0 +1,555 @@
+.glass-app {
+  display: block;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 5% 0%, #31452a35, transparent 50%), #0e140f;
+  min-height: 100vh;
+}
+.glass-app main {
+  position: relative;
+  z-index: 1;
+}
+.ambient-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.18;
+}
+.orb-one {
+  width: 500px;
+  height: 500px;
+  background: #7c9e56;
+  top: -300px;
+  left: 8%;
+}
+.orb-two {
+  width: 400px;
+  height: 400px;
+  background: #255c52;
+  top: 30%;
+  right: -300px;
+}
+.top-shell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 18px 32px 0;
+  pointer-events: none;
+}
+.glass-topbar {
+  max-width: 1490px;
+  margin: auto;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 14px 22px;
+  border: 1px solid #d5ebbd25;
+  border-top-color: #e3f9cc3a;
+  border-radius: 22px;
+  background: linear-gradient(130deg, #3c4c343d, #1d2a226b 55%, #23352845);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow:
+    0 14px 45px #0003,
+    inset 0 1px 0 #efffdc08;
+  pointer-events: auto;
+}
+.brand-home {
+  border: 0;
+  background: none;
+  color: #e4edd9;
+  text-align: left;
+  flex-shrink: 0;
+  font-size: 21px;
+  letter-spacing: 3px;
+}
+.brand-home .brand-icon {
+  width: 35px;
+  height: 39px;
+  border-radius: 12px 3px 12px 3px;
+  background: #efffd609;
+}
+.brand-home small {
+  font-size: 7px;
+  letter-spacing: 1.7px;
+  color: #a0b297;
+}
+.glass-topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+.glass-topbar .nav {
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  gap: 8px;
+  white-space: nowrap;
+  color: #adbaa4;
+  background: transparent;
+}
+.glass-topbar .nav.active {
+  color: #e4f1ce;
+  background: linear-gradient(135deg, #bce69e1f, #82b57012);
+  border-color: #bedfa437;
+  box-shadow:
+    inset 0 1px 0 #f4ffe316,
+    0 3px 14px #0001;
+}
+.glass-topbar .nav:hover {
+  background: #d9f6c20b;
+  color: #e0edcf;
+}
+.glass-topbar .nav svg {
+  width: 17px;
+  height: 17px;
+}
+.top-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.motion-toggle,
+.app-menu > summary {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #c6e5b320;
+  border-radius: 50%;
+  background: #c4deb508;
+  color: #c7d8b9;
+  display: grid;
+  place-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+.motion-toggle {
+  font-size: 17px;
+}
+.app-menu {
+  position: relative;
+  margin: 0;
+}
+.app-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.app-menu > div {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  min-width: 240px;
+  background: #1c2a20f5;
+  backdrop-filter: blur(25px);
+  border: 1px solid #79976944;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 15px 40px #0008;
+}
+.app-menu .status {
+  margin: 0 0 12px;
+  font-size: 8px;
+}
+.app-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: #cfdfbf;
+  padding: 13px 4px;
+  font-size: 12px;
+  border-top: 1px solid #b7d99d13;
+}
+.app-menu button:hover {
+  color: #edfcd8;
+}
+.context-header {
+  max-width: 1420px;
+  margin: auto;
+  height: 65px;
+  padding: 0 28px;
+  border-bottom: 0;
+}
+.local-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  color: #8da17f;
+}
+.glass-app .content {
+  padding: 8px 28px 0;
+  max-width: 1420px;
+}
+.glass-app .hero {
+  grid-template-columns: 1fr 1.05fr;
+  min-height: 400px;
+  margin: 28px 0 20px;
+}
+.glass-app .hero h1 {
+  font-size: clamp(52px, 4.7vw, 76px);
+  letter-spacing: -3px;
+}
+.glass-app .hero p {
+  font-size: 14px;
+  max-width: 475px;
+}
+.glass-app .hero .field {
+  height: 410px;
+}
+.glass-app .panel {
+  border-radius: 14px;
+  background: linear-gradient(125deg, #21301d4f, #18231965);
+  border-color: #b7d69d1c;
+  box-shadow: inset 0 1px 0 #e4fbd706;
+}
+.glass-app .metrics {
+  border-color: #b7d69d24;
+  border-radius: 14px;
+  background: #20301c3d;
+}
+.glass-app .metric {
+  border-color: #b7d69d20;
+}
+.glass-app .page-title h1 {
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -1.7px;
+}
+.start-here {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 27px;
+  border: 1px solid #d3e8af2a;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #6d8d4322, #244b3610);
+  margin-bottom: 26px;
+}
+.start-here > div {
+  flex: 1;
+}
+.start-here h3 {
+  font-size: 17px;
+  margin: 10px 0 5px;
+}
+.start-here p {
+  font-size: 11px;
+  margin: 0;
+}
+.start-here .text-button {
+  max-width: 135px;
+  line-height: 1.8;
+}
+.glass-app .button {
+  border-radius: 8px;
+  font-size: 12px;
+  padding: 13px 19px;
+}
+.task-guide {
+  display: flex;
+  gap: 0;
+  margin: 0 0 25px;
+  max-width: 850px;
+}
+.task-guide > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #a9b99b;
+  position: relative;
+}
+.task-guide b {
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #9ac67c48;
+  border-radius: 50%;
+  color: #d7edbc;
+  font-weight: 400;
+}
+.mode-switch {
+  display: flex;
+  padding: 4px;
+  background: #101a10;
+  border: 1px solid #6f8b5429;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  grid-column: 1/-1;
+}
+.mode-switch button {
+  flex: 1;
+  border: 0;
+  border-radius: 7px;
+  font-size: 10px;
+  padding: 10px 7px;
+  color: #95a885;
+  background: none;
+}
+.mode-switch button.selected {
+  background: #34472a;
+  color: #e0f0c9;
+  box-shadow: 0 3px 8px #0002;
+}
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.preset-buttons button {
+  background: #28402466;
+  border: 1px solid #7fa16536;
+  color: #b9d59c;
+  font-size: 9px;
+  border-radius: 6px;
+  padding: 8px;
+}
+.preset-buttons button:hover {
+  background: #345328;
+}
+.advanced-settings {
+  padding: 12px 14px;
+  border: 1px solid #72905c28;
+  border-radius: 9px;
+  background: #16211266;
+  margin: 0 0 22px;
+  grid-column: 1/-1;
+}
+.advanced-settings summary {
+  font-size: 11px;
+  color: #92ad80;
+  line-height: 1.6;
+}
+.advanced-settings[open] summary {
+  margin-bottom: 17px;
+}
+.advanced-settings .control:last-of-type {
+  margin-bottom: 0;
+}
+.results-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.results-actions .text-button {
+  white-space: nowrap;
+}
+.detail-spark {
+  font-size: 14px;
+  color: #aac487;
+  margin-top: 2px;
+}
+.glass-app .workbench {
+  grid-template-columns: 290px minmax(0, 1fr);
+}
+.glass-app .feature-switches button {
+  border-radius: 6px;
+}
+.glass-app .control select,
+.glass-app .control input[type="number"] {
+  border-radius: 7px;
+  min-height: 41px;
+}
+.glass-app footer {
+  margin-top: 32px;
+}
+@media (min-width: 1600px) {
+  .glass-app .hero {
+    min-height: 440px;
+  }
+  .glass-app .hero .field {
+    height: 440px;
+  }
+}
+@media (max-width: 1150px) {
+  .top-shell {
+    padding: 14px 20px 0;
+  }
+  .glass-topbar {
+    gap: 15px;
+    padding: 13px 16px;
+    border-radius: 18px;
+  }
+  .glass-topbar .nav {
+    padding: 11px 12px;
+    font-size: 11px;
+  }
+  .glass-topbar .nav svg {
+    display: none;
+  }
+  .brand-home {
+    font-size: 18px;
+  }
+  .brand-home small {
+    font-size: 6px;
+  }
+  .glass-app .content {
+    padding: 8px 26px 0;
+  }
+  .start-here {
+    flex-wrap: wrap;
+  }
+  .start-here > div {
+    flex-basis: 55%;
+  }
+  .glass-app .hero h1 {
+    font-size: 56px;
+  }
+}
+@media (max-width: 800px) {
+  .top-shell {
+    padding: 10px 12px 0;
+  }
+  .glass-topbar {
+    flex-wrap: wrap;
+    padding: 13px 15px;
+    gap: 12px;
+    min-height: 0;
+  }
+  .brand-home .brand-icon {
+    width: 28px;
+    height: 32px;
+  }
+  .brand-home small {
+    display: block;
+    font-size: 6px;
+  }
+  .brand-home {
+    font-size: 17px;
+    gap: 9px;
+  }
+  .glass-topbar nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 3px;
+    overflow: auto;
+    padding-top: 5px;
+    border-top: 1px solid #b4d49416;
+  }
+  .glass-topbar .nav {
+    flex-shrink: 0;
+    padding: 11px 12px;
+    font-size: 11px;
+  }
+  .glass-topbar .nav svg {
+    display: none;
+  }
+  .top-actions {
+    margin-left: auto;
+  }
+  .context-header {
+    height: 53px;
+    padding: 0 22px;
+  }
+  .local-indicator {
+    font-size: 7px;
+  }
+  .glass-app .content {
+    padding: 6px 20px 0;
+  }
+  .glass-app .hero {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+    min-height: 0;
+  }
+  .glass-app .hero .field {
+    height: 300px;
+  }
+  .glass-app .hero h1 {
+    font-size: 58px;
+  }
+  .glass-app .workbench {
+    grid-template-columns: 1fr;
+  }
+  .glass-app .page-title h1 {
+    font-size: 34px;
+  }
+  .task-guide {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .task-guide > span {
+    font-size: 10px;
+    gap: 6px;
+    flex: auto;
+  }
+  .task-guide b {
+    width: 22px;
+    height: 22px;
+  }
+  .start-here {
+    padding: 22px;
+  }
+  .start-here > div {
+    flex-basis: 100%;
+  }
+  .start-here .text-button {
+    max-width: none;
+  }
+  .glass-app .controls {
+    display: block;
+  }
+  .results-actions {
+    margin-top: 18px;
+  }
+  .glass-app .page-title {
+    display: block;
+  }
+  .glass-app .panel-head {
+    gap: 8px;
+  }
+  .glass-app .tag {
+    white-space: normal;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .glass-app .hero p {
+    font-size: 13px;
+  }
+  .motion-toggle,
+  .app-menu > summary {
+    width: 31px;
+    height: 31px;
+  }
+}
+@media (max-width: 440px) {
+  .glass-topbar .nav {
+    font-size: 10px;
+    padding: 10px 9px;
+  }
+  .glass-app .hero h1 {
+    font-size: 47px;
+  }
+  .glass-app .hero .field {
+    height: 260px;
+  }
+  .task-guide > span {
+    flex-basis: 100%;
+    padding-bottom: 6px;
+  }
+  .local-indicator {
+    letter-spacing: 0.5px;
+  }
+  .glass-app .page-title h1 {
+    font-size: 30px;
+  }
+}
+.control-help {
+  margin: 0 0 18px !important;
+  font-size: 10px !important;
+  line-height: 1.8 !important;
+  color: #8fa481 !important;
+}
