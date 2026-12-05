@@ -1,0 +1,6 @@
+data/*.csv
+__pycache__/
+.pytest_cache/
+models/*.joblib
+!results/**/*.csv
+!notebooks/*.ipynb

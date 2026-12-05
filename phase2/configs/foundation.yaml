@@ -1,0 +1,8 @@
+seed: 42
+folds: 5
+fit_rows: 990
+policy_rows: 242
+calibration_rows: 528
+test_rows: 440
+near_duplicate_distance: 0.05
+development_seeds: [42, 43, 44]

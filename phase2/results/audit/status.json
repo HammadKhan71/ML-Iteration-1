@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "reason": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\surface\\\\Desktop\\\\ML-Iteration-1\\\\phase2\\\\data\\\\Crop_recommendation.csv'",
+  "expected_sha256": "54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e",
+  "csv": "C:\\Users\\surface\\Desktop\\ML-Iteration-1\\phase2\\data\\Crop_recommendation.csv"
+}
