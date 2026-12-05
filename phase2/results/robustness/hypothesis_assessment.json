@@ -1,0 +1,32 @@
+[
+  {
+    "hypothesis": "H1a",
+    "comparison": "M4_GNB_marginal vs M2_EGNB_median",
+    "metric": "macro_f1",
+    "mean_directional_effect": 0.24707861533750308,
+    "development_evidence": "supportive",
+    "conditions": 32,
+    "seeds": 10,
+    "limitations": "Exploratory synthetic development evidence; paired bootstrap details are in paired_comparisons.csv."
+  },
+  {
+    "hypothesis": "H1b",
+    "comparison": "M7_full_marginal vs M4_GNB_marginal",
+    "metric": "macro_f1",
+    "mean_directional_effect": 0.0016905167733239205,
+    "development_evidence": "mixed",
+    "conditions": 32,
+    "seeds": 10,
+    "limitations": "Exploratory synthetic development evidence; paired bootstrap details are in paired_comparisons.csv."
+  },
+  {
+    "hypothesis": "H1c",
+    "comparison": "M8_noise_aware vs M7_full_marginal",
+    "metric": "negative_log_likelihood",
+    "mean_directional_effect": 2.1856210200610966,
+    "development_evidence": "supportive",
+    "conditions": 25,
+    "seeds": 10,
+    "limitations": "Exploratory synthetic development evidence; paired bootstrap details are in paired_comparisons.csv."
+  }
+]

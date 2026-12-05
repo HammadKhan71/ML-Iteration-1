@@ -1,0 +1,56 @@
+experiment: E5
+split_seed: 202606
+calibration_rows: 121
+evaluation_rows: 121
+smoke_seeds: [42, 43, 44]
+seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+coverage_targets: [0.8, 0.9, 0.95, 0.99]
+primary_coverage: 0.9
+sensitivity_coverage: 0.95
+min_support: 20
+temperature: clean_fit_only_3fold_oof
+temperature_seed: 202606
+bootstrap_replicates: 1000
+bootstrap_seed: 202606
+bootstrap_unit: original_evaluation_row_across_seeds
+interval_scope: conditional_on_fitted_thresholds_and_fixed_development_split
+nominal_interval: 0.95
+recommendation_rule: exactly_one_label_else_abstain
+comparable_coverage_tolerance: 0.02
+minimum_useful_coverage_gap: -0.02
+models: [M4_GNB_marginal, M7_full_marginal, M8_noise_aware]
+conditions:
+  clean: {kind: clean}
+  MCAR10: {kind: MCAR, rate: 0.1}
+  MCAR30: {kind: MCAR, rate: 0.3}
+  MCAR50: {kind: MCAR, rate: 0.5}
+  MCAR70: {kind: MCAR, rate: 0.7}
+  MAR30: {kind: MAR, rate: 0.3}
+  MAR70: {kind: MAR, rate: 0.7}
+  MNAR30: {kind: MNAR, rate: 0.3}
+  MNAR70: {kind: MNAR, rate: 0.7}
+  weather: {kind: structured, mask: S2_weather_only}
+  weather_ph: {kind: structured, mask: S3_weather_and_ph}
+  npk: {kind: structured, mask: S4_npk_only}
+  no_n: {kind: structured, mask: S5_missing_nitrogen}
+  no_pk: {kind: structured, mask: S6_missing_phosphorus_potassium}
+  soil: {kind: structured, mask: S7_soil_only}
+  none: {kind: structured, mask: S8_no_measurements}
+  noise05: {kind: noise, noise: 0.05}
+  noise20: {kind: noise, noise: 0.2}
+  noise50: {kind: noise, noise: 0.5}
+  combined: {kind: combined, noise: 0.2, rate: 0.3}
+  temp4: {kind: shift, shift: temperature_plus_4C}
+  humidity10: {kind: shift, shift: humidity_minus_10pp}
+  rainfall20: {kind: shift, shift: rainfall_minus_20pct}
+  shifted_combined: {kind: combined, noise: 0.2, rate: 0.3, shift: temperature_plus_4C}
+mismatches:
+  - [clean, MCAR30]
+  - [clean, noise20]
+  - [noise05, noise50]
+  - [MCAR30, MCAR70]
+  - [MCAR30, MNAR30]
+  - [clean, temp4]
+  - [clean, humidity10]
+  - [clean, rainfall20]
+  - [clean, shifted_combined]

@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "threshold_artifacts": 384,
+  "smoke_rows_per_artifact": 88,
+  "final_calibration_or_test_used": false,
+  "serialization_parity": true,
+  "class_order": [
+    "apple",
+    "banana",
+    "blackgram",
+    "chickpea",
+    "coconut",
+    "coffee",
+    "cotton",
+    "grapes",
+    "jute",
+    "kidneybeans",
+    "lentil",
+    "maize",
+    "mango",
+    "mothbeans",
+    "mungbean",
+    "muskmelon",
+    "orange",
+    "papaya",
+    "pigeonpeas",
+    "pomegranate",
+    "rice",
+    "watermelon"
+  ],
+  "scope": "Provisional debugging examples only; Prompt 06 not run",
+  "source_hashes": {
+    "phase2\\src\\conformal.py": "cfe6230853d12c2ff9b2d63ca3acf0b709bc713b7c978990abd916af51af826a",
+    "phase2\\experiments\\e05_conformal.py": "d3a6f3998704fcd06d689b44a3cbbece46bd5f044a913f39888dd4bad1a00a86",
+    "phase2\\data\\splits\\foundation.json": "e5e49fe376e294139a848b55acbe2c450ace959198e606530d1fabba07915009",
+    "phase2\\results\\gaussian\\fitted_models.joblib": "849c0795b499b525824d9d94be065ee8676938311ca8d1a91f738b21e9d85d6b"
+  },
+  "tests_passed": 70
+}

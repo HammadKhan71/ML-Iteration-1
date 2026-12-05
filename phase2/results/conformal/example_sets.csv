@@ -1,0 +1,769 @@
+artifact,row_id,true_label,labels,set_size
+M4_GNB_marginal_clean_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_unscaled_mondrian_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_unscaled_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_temperature_split_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_temperature_split_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_temperature_split_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_temperature_split_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_clean_temperature_mondrian_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_clean_temperature_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_MCAR30_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_MCAR30_temperature_split_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_temperature_split_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_temperature_split_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_temperature_split_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_MCAR30_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_MCAR30_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_MCAR30_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_weather_only_unscaled_split_80,1719,papaya,[],0
+M4_GNB_marginal_weather_only_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_unscaled_mondrian_80,1719,papaya,[],0
+M4_GNB_marginal_weather_only_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_unscaled_split_90,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_unscaled_mondrian_90,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_unscaled_split_95,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_unscaled_mondrian_95,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_unscaled_split_99,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_unscaled_mondrian_99,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_unscaled_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_temperature_split_80,1719,papaya,[],0
+M4_GNB_marginal_weather_only_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_temperature_mondrian_80,1719,papaya,[],0
+M4_GNB_marginal_weather_only_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_temperature_split_90,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_temperature_mondrian_90,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_temperature_split_95,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_temperature_mondrian_95,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_temperature_split_99,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_weather_only_temperature_mondrian_99,1719,papaya,"[""orange"", ""papaya""]",2
+M4_GNB_marginal_weather_only_temperature_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_none_unscaled_split_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_split_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_mondrian_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_mondrian_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_split_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_split_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_mondrian_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_mondrian_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_none_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_noise20_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_unscaled_split_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M4_GNB_marginal_noise20_unscaled_mondrian_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_unscaled_mondrian_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M4_GNB_marginal_noise20_temperature_split_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_temperature_split_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_temperature_split_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_noise20_temperature_split_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_temperature_split_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M4_GNB_marginal_noise20_temperature_mondrian_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_noise20_temperature_mondrian_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M4_GNB_marginal_combined_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_unscaled_split_99,427,pigeonpeas,"[""mothbeans"", ""pigeonpeas""]",2
+M4_GNB_marginal_combined_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_combined_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_combined_temperature_split_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_temperature_split_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_temperature_split_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M4_GNB_marginal_combined_temperature_split_99,1719,papaya,"[""papaya""]",1
+M4_GNB_marginal_combined_temperature_split_99,427,pigeonpeas,"[""mothbeans"", ""pigeonpeas""]",2
+M4_GNB_marginal_combined_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M4_GNB_marginal_combined_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_clean_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_unscaled_mondrian_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_unscaled_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_temperature_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_temperature_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_temperature_split_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_temperature_split_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_clean_temperature_mondrian_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_clean_temperature_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_MCAR30_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_MCAR30_temperature_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_temperature_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_temperature_split_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_temperature_split_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_MCAR30_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_MCAR30_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_MCAR30_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_weather_only_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_weather_only_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_weather_only_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_weather_only_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_weather_only_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_unscaled_split_95,1719,papaya,"[""orange"", ""papaya""]",2
+M7_full_marginal_weather_only_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_unscaled_mondrian_95,1719,papaya,"[""orange"", ""papaya""]",2
+M7_full_marginal_weather_only_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_unscaled_split_99,1719,papaya,"[""orange"", ""papaya""]",2
+M7_full_marginal_weather_only_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_unscaled_mondrian_99,1719,papaya,"[""orange"", ""papaya""]",2
+M7_full_marginal_weather_only_unscaled_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_temperature_split_80,1719,papaya,[],0
+M7_full_marginal_weather_only_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_temperature_mondrian_80,1719,papaya,[],0
+M7_full_marginal_weather_only_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_temperature_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_weather_only_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_weather_only_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_temperature_split_95,1719,papaya,"[""orange"", ""papaya""]",2
+M7_full_marginal_weather_only_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_temperature_mondrian_95,1719,papaya,"[""orange"", ""papaya""]",2
+M7_full_marginal_weather_only_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_temperature_split_99,1719,papaya,"[""orange"", ""papaya""]",2
+M7_full_marginal_weather_only_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_weather_only_temperature_mondrian_99,1719,papaya,"[""orange"", ""papaya""]",2
+M7_full_marginal_weather_only_temperature_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_none_unscaled_split_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_split_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_mondrian_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_mondrian_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_split_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_split_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_mondrian_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_mondrian_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_none_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_noise20_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_unscaled_split_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M7_full_marginal_noise20_unscaled_mondrian_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_unscaled_mondrian_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M7_full_marginal_noise20_temperature_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_temperature_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_temperature_split_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_noise20_temperature_split_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_temperature_split_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M7_full_marginal_noise20_temperature_mondrian_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_noise20_temperature_mondrian_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M7_full_marginal_combined_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_unscaled_mondrian_80,427,pigeonpeas,[],0
+M7_full_marginal_combined_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_unscaled_split_99,427,pigeonpeas,"[""mothbeans"", ""pigeonpeas""]",2
+M7_full_marginal_combined_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_combined_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_combined_temperature_split_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_temperature_mondrian_80,427,pigeonpeas,[],0
+M7_full_marginal_combined_temperature_split_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_temperature_split_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M7_full_marginal_combined_temperature_split_99,1719,papaya,"[""papaya""]",1
+M7_full_marginal_combined_temperature_split_99,427,pigeonpeas,"[""mothbeans"", ""pigeonpeas""]",2
+M7_full_marginal_combined_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M7_full_marginal_combined_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_clean_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_unscaled_mondrian_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_unscaled_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_temperature_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_temperature_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_temperature_split_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_temperature_split_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_clean_temperature_mondrian_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_clean_temperature_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_MCAR30_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_MCAR30_temperature_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_temperature_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_temperature_split_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_temperature_split_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_MCAR30_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_MCAR30_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_MCAR30_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_weather_only_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_weather_only_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_weather_only_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_weather_only_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_weather_only_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_unscaled_split_95,1719,papaya,"[""orange"", ""papaya""]",2
+M8_noise_aware_weather_only_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_unscaled_mondrian_95,1719,papaya,"[""orange"", ""papaya""]",2
+M8_noise_aware_weather_only_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_unscaled_split_99,1719,papaya,"[""orange"", ""papaya""]",2
+M8_noise_aware_weather_only_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_unscaled_mondrian_99,1719,papaya,"[""orange"", ""papaya""]",2
+M8_noise_aware_weather_only_unscaled_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_temperature_split_80,1719,papaya,[],0
+M8_noise_aware_weather_only_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_temperature_mondrian_80,1719,papaya,[],0
+M8_noise_aware_weather_only_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_temperature_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_weather_only_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_weather_only_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_temperature_split_95,1719,papaya,"[""orange"", ""papaya""]",2
+M8_noise_aware_weather_only_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_temperature_mondrian_95,1719,papaya,"[""orange"", ""papaya""]",2
+M8_noise_aware_weather_only_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_temperature_split_99,1719,papaya,"[""orange"", ""papaya""]",2
+M8_noise_aware_weather_only_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_weather_only_temperature_mondrian_99,1719,papaya,"[""orange"", ""papaya""]",2
+M8_noise_aware_weather_only_temperature_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_none_unscaled_split_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_split_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_mondrian_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_mondrian_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_split_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_split_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_mondrian_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_mondrian_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_none_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_noise20_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_unscaled_mondrian_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_unscaled_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_temperature_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_temperature_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_temperature_split_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_temperature_split_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_noise20_temperature_mondrian_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_noise20_temperature_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_combined_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_combined_temperature_split_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_temperature_split_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_temperature_split_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_temperature_split_99,1719,papaya,"[""papaya""]",1
+M8_noise_aware_combined_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M8_noise_aware_combined_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M8_noise_aware_combined_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_clean_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_unscaled_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_unscaled_mondrian_99,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_unscaled_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_temperature_split_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_temperature_split_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_temperature_split_95,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_temperature_split_99,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_temperature_split_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_clean_temperature_mondrian_99,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_clean_temperature_mondrian_99,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_MCAR30_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_MCAR30_unscaled_split_80,427,pigeonpeas,"[""mothbeans"", ""pigeonpeas""]",2
+M2_EGNB_median_MCAR30_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_MCAR30_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_MCAR30_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_MCAR30_unscaled_split_90,427,pigeonpeas,"[""kidneybeans"", ""mango"", ""mothbeans"", ""pigeonpeas""]",4
+M2_EGNB_median_MCAR30_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_MCAR30_unscaled_mondrian_90,427,pigeonpeas,"[""kidneybeans"", ""mothbeans"", ""pigeonpeas""]",3
+M2_EGNB_median_MCAR30_unscaled_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_unscaled_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_unscaled_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_unscaled_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_unscaled_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_unscaled_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_temperature_split_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_MCAR30_temperature_split_80,427,pigeonpeas,"[""kidneybeans"", ""mothbeans"", ""pigeonpeas""]",3
+M2_EGNB_median_MCAR30_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_MCAR30_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_MCAR30_temperature_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_temperature_split_90,427,pigeonpeas,"[""kidneybeans"", ""mango"", ""mothbeans"", ""pigeonpeas""]",4
+M2_EGNB_median_MCAR30_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_MCAR30_temperature_mondrian_90,427,pigeonpeas,"[""kidneybeans"", ""mothbeans"", ""pigeonpeas""]",3
+M2_EGNB_median_MCAR30_temperature_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_temperature_split_95,427,pigeonpeas,"[""kidneybeans"", ""mango"", ""mothbeans"", ""pigeonpeas""]",4
+M2_EGNB_median_MCAR30_temperature_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_temperature_mondrian_95,427,pigeonpeas,"[""kidneybeans"", ""mango"", ""mothbeans"", ""pigeonpeas""]",4
+M2_EGNB_median_MCAR30_temperature_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_temperature_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_MCAR30_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_split_80,1719,papaya,"[""orange"", ""papaya"", ""pigeonpeas""]",3
+M2_EGNB_median_weather_only_unscaled_split_80,427,pigeonpeas,"[""coffee"", ""pigeonpeas""]",2
+M2_EGNB_median_weather_only_unscaled_mondrian_80,1719,papaya,"[""orange"", ""papaya"", ""pigeonpeas""]",3
+M2_EGNB_median_weather_only_unscaled_mondrian_80,427,pigeonpeas,"[""coffee"", ""pigeonpeas""]",2
+M2_EGNB_median_weather_only_unscaled_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_split_80,1719,papaya,"[""maize"", ""mothbeans"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate""]",6
+M2_EGNB_median_weather_only_temperature_split_80,427,pigeonpeas,"[""coffee"", ""kidneybeans"", ""maize"", ""pigeonpeas""]",4
+M2_EGNB_median_weather_only_temperature_mondrian_80,1719,papaya,"[""maize"", ""mothbeans"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate""]",6
+M2_EGNB_median_weather_only_temperature_mondrian_80,427,pigeonpeas,"[""coffee"", ""kidneybeans"", ""maize"", ""pigeonpeas""]",4
+M2_EGNB_median_weather_only_temperature_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_weather_only_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_split_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_split_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_mondrian_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_mondrian_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_split_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_split_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_mondrian_80,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_mondrian_80,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_mondrian_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_mondrian_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_none_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_noise20_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_unscaled_split_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_unscaled_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_unscaled_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_unscaled_split_95,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_unscaled_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_unscaled_mondrian_95,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_unscaled_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_unscaled_split_99,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_unscaled_split_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M2_EGNB_median_noise20_unscaled_mondrian_99,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_unscaled_mondrian_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M2_EGNB_median_noise20_temperature_split_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_temperature_split_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_temperature_split_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_temperature_mondrian_90,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_temperature_split_95,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_temperature_split_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_temperature_mondrian_95,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_temperature_mondrian_95,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_noise20_temperature_split_99,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_temperature_split_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M2_EGNB_median_noise20_temperature_mondrian_99,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_noise20_temperature_mondrian_99,427,pigeonpeas,"[""kidneybeans"", ""pigeonpeas""]",2
+M2_EGNB_median_combined_unscaled_split_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_combined_unscaled_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_combined_unscaled_mondrian_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_combined_unscaled_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_combined_unscaled_split_90,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_split_90,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_mondrian_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_combined_unscaled_mondrian_90,427,pigeonpeas,"[""mango"", ""mothbeans"", ""pigeonpeas""]",3
+M2_EGNB_median_combined_unscaled_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_mondrian_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_unscaled_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_temperature_split_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_combined_temperature_split_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_combined_temperature_mondrian_80,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_combined_temperature_mondrian_80,427,pigeonpeas,"[""pigeonpeas""]",1
+M2_EGNB_median_combined_temperature_split_90,1719,papaya,"[""banana"", ""jute"", ""papaya"", ""pomegranate""]",4
+M2_EGNB_median_combined_temperature_split_90,427,pigeonpeas,"[""kidneybeans"", ""maize"", ""mango"", ""mothbeans"", ""pigeonpeas""]",5
+M2_EGNB_median_combined_temperature_mondrian_90,1719,papaya,"[""papaya""]",1
+M2_EGNB_median_combined_temperature_mondrian_90,427,pigeonpeas,"[""mango"", ""mothbeans"", ""pigeonpeas""]",3
+M2_EGNB_median_combined_temperature_split_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_temperature_split_95,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_temperature_mondrian_95,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_temperature_mondrian_95,427,pigeonpeas,"[""kidneybeans"", ""maize"", ""mango"", ""mothbeans"", ""pigeonpeas""]",5
+M2_EGNB_median_combined_temperature_split_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_temperature_split_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_temperature_mondrian_99,1719,papaya,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22
+M2_EGNB_median_combined_temperature_mondrian_99,427,pigeonpeas,"[""apple"", ""banana"", ""blackgram"", ""chickpea"", ""coconut"", ""coffee"", ""cotton"", ""grapes"", ""jute"", ""kidneybeans"", ""lentil"", ""maize"", ""mango"", ""mothbeans"", ""mungbean"", ""muskmelon"", ""orange"", ""papaya"", ""pigeonpeas"", ""pomegranate"", ""rice"", ""watermelon""]",22

@@ -1,0 +1,25 @@
+{
+  "seed": 202605,
+  "coverage_targets": [
+    0.8,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "primary_coverage": 0.9,
+  "sensitivity_coverage": 0.95,
+  "mondrian_min_support": 20,
+  "development_temperature_rows": 44,
+  "development_threshold_rows": 110,
+  "development_smoke_rows": 88,
+  "stage": "provisional",
+  "scenarios": [
+    "clean",
+    "MCAR30",
+    "weather_only",
+    "none",
+    "noise20",
+    "combined"
+  ],
+  "temperature_scaling": "optional_development_only"
+}

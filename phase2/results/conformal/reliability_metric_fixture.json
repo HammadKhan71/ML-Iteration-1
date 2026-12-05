@@ -1,0 +1,115 @@
+{
+  "count": 4,
+  "covered_count": 2,
+  "coverage": 0.5,
+  "nominal_coverage": 0.9,
+  "coverage_gap": -0.4,
+  "mean_set_size": 1.0,
+  "median_set_size": 1.0,
+  "singleton_count": 2,
+  "singleton_rate": 0.5,
+  "singleton_correct_count": 1,
+  "singleton_accuracy": 0.5,
+  "empty_count": 1,
+  "empty_rate": 0.25,
+  "full_count": 1,
+  "full_rate": 0.25,
+  "abstention_rule": "abstain unless exactly one label",
+  "abstention_count": 2,
+  "abstention_rate": 0.5,
+  "brier_multiclass_sum": 0.37,
+  "nll": 0.5473141019217607,
+  "nll_clip": 1e-15,
+  "ece": 0.4,
+  "ece_bins": [
+    {
+      "bin": 0,
+      "count": 0,
+      "accuracy": null,
+      "confidence": null
+    },
+    {
+      "bin": 1,
+      "count": 0,
+      "accuracy": null,
+      "confidence": null
+    },
+    {
+      "bin": 2,
+      "count": 0,
+      "accuracy": null,
+      "confidence": null
+    },
+    {
+      "bin": 3,
+      "count": 0,
+      "accuracy": null,
+      "confidence": null
+    },
+    {
+      "bin": 4,
+      "count": 0,
+      "accuracy": null,
+      "confidence": null
+    },
+    {
+      "bin": 5,
+      "count": 1,
+      "accuracy": 0.0,
+      "confidence": 0.5
+    },
+    {
+      "bin": 6,
+      "count": 1,
+      "accuracy": 0.0,
+      "confidence": 0.6
+    },
+    {
+      "bin": 7,
+      "count": 1,
+      "accuracy": 1.0,
+      "confidence": 0.7
+    },
+    {
+      "bin": 8,
+      "count": 1,
+      "accuracy": 1.0,
+      "confidence": 0.8
+    },
+    {
+      "bin": 9,
+      "count": 0,
+      "accuracy": null,
+      "confidence": null
+    }
+  ],
+  "per_class": {
+    "a": {
+      "count": 2,
+      "covered_count": 1,
+      "coverage": 0.5
+    },
+    "b": {
+      "count": 2,
+      "covered_count": 1,
+      "coverage": 0.5
+    }
+  },
+  "observation_groups": {
+    "G1": {
+      "count": 0,
+      "covered_count": 0,
+      "coverage": null
+    },
+    "G2": {
+      "count": 0,
+      "covered_count": 0,
+      "coverage": null
+    },
+    "G3": {
+      "count": 4,
+      "covered_count": 2,
+      "coverage": 0.5
+    }
+  }
+}

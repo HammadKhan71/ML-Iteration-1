@@ -96,6 +96,7 @@ class MarginalGaussianClassifier:
             self.covariances_.append(cov)
         self.means_ = np.asarray(self.means_)
         self.covariances_ = np.asarray(self.covariances_)
+        self._factor_cache = {}
         self.n_features_in_ = X.shape[1]
         self.feature_names_in_ = np.asarray(self.feature_names)
         return self
@@ -132,6 +133,8 @@ class MarginalGaussianClassifier:
         return v / np.square(self.scale_)
 
     def predict_log_proba(self, X, observation_mask=None, noise_variance=None):
+        if not hasattr(self, "_factor_cache"):
+            self._factor_cache = {}
         X = self._matrix(X)
         n, d = X.shape
         inferred = ~np.isnan(X)
@@ -155,17 +158,49 @@ class MarginalGaussianClassifier:
                 raise ValueError("Per-sample noise variance must match X")
         Z = (np.where(mask, X, self.scale_mean_) - self.scale_mean_) / self.scale_
         log_joint = np.empty((n, len(self.classes_)))
+        # Group repeated observation/noise patterns: the marginalized covariance
+        # is identical within each group, so factor it once and solve all rows as
+        # a batch. This is algebraically the same exact submatrix likelihood.
+        groups = {}
         for i in range(n):
             observed = np.flatnonzero(mask[i])
             if observed.size == 0:
                 log_joint[i] = self.log_class_prior_
                 continue
+            key = (mask[i].tobytes(), noise[i, observed].tobytes())
+            groups.setdefault(key, (observed, noise[i, observed].copy(), []))[2].append(i)
+        for observed, assumed_variance, indices in groups.values():
+            rows = np.asarray(indices, dtype=int)
+            values = Z[np.ix_(rows, observed)]
             for c in range(len(self.classes_)):
-                cov = self.covariances_[c][np.ix_(observed, observed)].copy()
-                cov[np.diag_indices_from(cov)] += noise[i, observed]
-                log_joint[i, c] = self.log_class_prior_[c] + gaussian_logpdf(
-                    Z[i, observed], self.means_[c, observed], cov, self.jitter
-                )
+                cache_key=(c,observed.tobytes(),assumed_variance.tobytes())
+                factor=self._factor_cache.get(cache_key)
+                if factor is None:
+                    cov = self.covariances_[c][np.ix_(observed, observed)].copy()
+                    cov[np.diag_indices_from(cov)] += assumed_variance
+                    cov = (cov + cov.T) * 0.5
+                    eye = np.eye(observed.size)
+                    scale = max(float(np.max(np.diag(cov))), 1.0)
+                    chol = None
+                    for multiplier in (0.0, 1.0, 10.0, 100.0, 1000.0, 10000.0):
+                        try:
+                            chol = np.linalg.cholesky(cov + eye * (self.jitter * scale * multiplier))
+                            break
+                        except np.linalg.LinAlgError:
+                            continue
+                    if chol is None:
+                        raise np.linalg.LinAlgError("Observed covariance is not positive definite after jitter")
+                    factor=(chol,2.0*np.log(np.diag(chol)).sum())
+                    self._factor_cache[cache_key]=factor
+                chol,logdet=factor
+                residual = values - self.means_[c, observed]
+                solved = np.linalg.solve(chol, residual.T).T
+                with np.errstate(over="ignore", invalid="ignore"):
+                    mahalanobis = np.einsum("ij,ij->i", solved, solved)
+                mahalanobis = np.nan_to_num(mahalanobis, nan=1e300, posinf=1e300, neginf=1e300)
+                mahalanobis = np.minimum(mahalanobis, 1e300)
+                log_joint[rows, c] = (self.log_class_prior_[c] - 0.5 * (
+                    observed.size * np.log(2 * np.pi) + logdet + mahalanobis))
         return log_joint - logsumexp(log_joint, axis=1, keepdims=True)
 
     def predict_proba(self, X, observation_mask=None, noise_variance=None):

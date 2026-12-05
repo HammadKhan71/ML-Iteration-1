@@ -1,0 +1,200 @@
+{
+  "seed_list": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "initial_smoke_seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 202604,
+  "confidence_level": 0.95,
+  "missing_rates": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "missingness_mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "structured_masks": [
+    "S1_all",
+    "S2_weather_only",
+    "S3_weather_and_ph",
+    "S4_npk_only",
+    "S5_missing_nitrogen",
+    "S6_missing_phosphorus_potassium",
+    "S7_soil_only",
+    "S8_no_measurements"
+  ],
+  "noise_multipliers": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "noise_assumption_factors": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "heterogeneous_noise_multiplier": 0.2,
+  "heterogeneous_noise_feature_factors": [
+    0.5,
+    1.5,
+    0.75,
+    1.25,
+    2.0,
+    0.8,
+    1.7
+  ],
+  "combined_missing_noise": [
+    {
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "noise_multiplier": 0.1
+    },
+    {
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "noise_multiplier": 0.2
+    },
+    {
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "noise_multiplier": 0.2
+    }
+  ],
+  "climate_shifts": [
+    "temperature_plus_2C",
+    "temperature_plus_4C",
+    "rainfall_minus_10pct",
+    "rainfall_minus_20pct",
+    "humidity_minus_5pp",
+    "humidity_minus_10pp"
+  ],
+  "combined_climate_shifts": [
+    [
+      "temperature_plus_2C",
+      "humidity_minus_5pp"
+    ],
+    [
+      "rainfall_minus_10pct",
+      "humidity_minus_5pp"
+    ],
+    [
+      "temperature_plus_4C",
+      "rainfall_minus_20pct"
+    ]
+  ],
+  "shrinkage_ablation": [
+    0.0,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "ablation_scenarios": [
+    "MCAR_m30",
+    "MCAR_m70",
+    "MAR_m30",
+    "MNAR_m30",
+    "S2_weather_only",
+    "noise_n20_matched"
+  ],
+  "multiple_comparison_correction": "holm",
+  "resampling_unit": "original_row_id_cluster_across_seeds",
+  "prediction_partitions_allowed": [
+    "policy_development"
+  ],
+  "prediction_partitions_prohibited": [
+    "final_calibration",
+    "locked_test"
+  ],
+  "held_out_feature_range_experiment": "not_included_separate_future_protocol",
+  "resolved_seed_list": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "models_used": [
+    "M1_GNB",
+    "Phase2_EGNB",
+    "M2_EGNB_median",
+    "M3_EGNB_knn",
+    "M5_RF_median",
+    "M6_HGB_median",
+    "M4_GNB_marginal",
+    "M7_full_marginal",
+    "M8_noise_aware"
+  ],
+  "class_order": [
+    "apple",
+    "banana",
+    "blackgram",
+    "chickpea",
+    "coconut",
+    "coffee",
+    "cotton",
+    "grapes",
+    "jute",
+    "kidneybeans",
+    "lentil",
+    "maize",
+    "mango",
+    "mothbeans",
+    "mungbean",
+    "muskmelon",
+    "orange",
+    "papaya",
+    "pigeonpeas",
+    "pomegranate",
+    "rice",
+    "watermelon"
+  ],
+  "feature_order": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "fit_row_count": 990,
+  "development_row_count": 242,
+  "final_calibration_predictions": false,
+  "locked_test_predictions": false,
+  "split_manifest_sha256": "e5e49fe376e294139a848b55acbe2c450ace959198e606530d1fabba07915009",
+  "model_file_sha256": "849c0795b499b525824d9d94be065ee8676938311ca8d1a91f738b21e9d85d6b",
+  "interpretation": "All corruptions/shifts are synthetic; not independently collected farms or validated field/climate shift."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "evaluation_partition": "policy/development only",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "scenario_count_per_seed": 66,
+  "locked_calibration_or_test_predictions": false,
+  "corruptions_are_independent_collected_datasets": false,
+  "M7_minus_M4_E2_mean_macro_f1": 0.0016905167733237692,
+  "M8_minus_M7_E3_mean_macro_f1": 0.08255765229104595,
+  "M8_minus_M7_E3_mean_nll": -2.1856210200610966,
+  "mean_raw_class_abs_offdiag_correlation": 0.11529720991297526,
+  "max_raw_class_abs_offdiag_correlation": 0.4248394763620495,
+  "mean_regularized_class_abs_offdiag_correlation": 0.05764855975476976,
+  "tests_previous_41_regression_suite_expected": true,
+  "M4_minus_M2_E2_mean_macro_f1": 0.2470786153375032
+}

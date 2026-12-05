@@ -1,0 +1,29 @@
+# Prompt 04 protocol is locked before running development comparisons.
+seed_list: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+initial_smoke_seeds: [42, 43, 44]
+bootstrap_replicates: 1000
+bootstrap_seed: 202604
+confidence_level: 0.95
+missing_rates: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+missingness_mechanisms: [MCAR, MAR, MNAR]
+structured_masks: [S1_all, S2_weather_only, S3_weather_and_ph, S4_npk_only, S5_missing_nitrogen, S6_missing_phosphorus_potassium, S7_soil_only, S8_no_measurements]
+noise_multipliers: [0.0, 0.05, 0.10, 0.20, 0.30, 0.50]
+noise_assumption_factors: [0.0, 0.5, 1.0, 2.0]
+heterogeneous_noise_multiplier: 0.20
+heterogeneous_noise_feature_factors: [0.5, 1.5, 0.75, 1.25, 2.0, 0.8, 1.7]
+combined_missing_noise:
+  - {mechanism: MCAR, missing_rate: 0.20, noise_multiplier: 0.10}
+  - {mechanism: MCAR, missing_rate: 0.40, noise_multiplier: 0.20}
+  - {mechanism: MAR, missing_rate: 0.20, noise_multiplier: 0.20}
+climate_shifts: [temperature_plus_2C, temperature_plus_4C, rainfall_minus_10pct, rainfall_minus_20pct, humidity_minus_5pp, humidity_minus_10pp]
+combined_climate_shifts:
+  - [temperature_plus_2C, humidity_minus_5pp]
+  - [rainfall_minus_10pct, humidity_minus_5pp]
+  - [temperature_plus_4C, rainfall_minus_20pct]
+shrinkage_ablation: [0.0, 0.05, 0.10, 0.25, 0.50, 0.75, 1.0]
+ablation_scenarios: [MCAR_m30, MCAR_m70, MAR_m30, MNAR_m30, S2_weather_only, noise_n20_matched]
+multiple_comparison_correction: holm
+resampling_unit: original_row_id_cluster_across_seeds
+prediction_partitions_allowed: [policy_development]
+prediction_partitions_prohibited: [final_calibration, locked_test]
+held_out_feature_range_experiment: not_included_separate_future_protocol

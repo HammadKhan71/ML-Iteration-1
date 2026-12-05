@@ -1,0 +1,38 @@
+{
+  "updated": "2026-12-05",
+  "human_registry": "IMPLEMENTATION_STATUS.md",
+  "stages_complete": [1, 2, 3, 4, 5],
+  "next_stage": 6,
+  "prompt06": {
+    "status": "running",
+    "experiment": "E5",
+    "configuration": "configs/reliability.yaml",
+    "registry": "results/reliability/experiment_registry.json",
+    "calibration_rows": 121,
+    "evaluation_rows": 121,
+    "temperature_partition": "fit_oof",
+    "seeds": [42,43,44,45,46,47,48,49,50,51],
+    "matched_conditions": 24,
+    "mismatches": 9,
+    "final_calibration_used": false,
+    "locked_test_used": false
+  },
+  "prompt05": {
+    "status": "complete",
+    "execution": "local CPU",
+    "test_count": 70,
+    "tests_passed": 70,
+    "dataset_sha256": "54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e",
+    "provisional_threshold_artifacts": 384,
+    "development_roles": {"temperature": 44, "threshold": 110, "smoke": 88},
+    "prediction_set_rows": 33792,
+    "independent_smoke_records": 88,
+    "mondrian_min_support": 20,
+    "final_calibration_used": false,
+    "locked_test_used": false,
+    "final_reliability_established": false,
+    "artifacts": "results/conformal/",
+    "handoff": "CONFORMAL_HANDOFF.md",
+    "limitations": ["Previously examined development records", "Synthetic conditions", "Exchangeability assumptions required", "No arbitrary-shift or individual-farm guarantee"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "synthetic_quantiles": {
+    "0.2": {
+      "rank": 424,
+      "threshold": 0.8011363636363636,
+      "synthetic_rows": 528
+    },
+    "0.1": {
+      "rank": 477,
+      "threshold": 0.9015151515151515,
+      "synthetic_rows": 528
+    },
+    "0.05": {
+      "rank": 503,
+      "threshold": 0.9507575757575758,
+      "synthetic_rows": 528
+    },
+    "0.01": {
+      "rank": 524,
+      "threshold": 0.990530303030303,
+      "synthetic_rows": 528
+    }
+  },
+  "coverage": 0.5,
+  "brier_multiclass_sum": 0.37,
+  "ece": 0.4,
+  "scope": "Analytical fixtures; no final calibration data"
+}
