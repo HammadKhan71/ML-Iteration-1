@@ -8,9 +8,10 @@
     4,
     5,
     6,
-    7
+    7,
+    8
   ],
-  "next_stage": 8,
+  "next_stage": 9,
   "prompt06": {
     "status": "complete",
     "experiment": "E5",
@@ -125,5 +126,79 @@
     "candidate_freeze": "results/acquisition/candidate_freeze.json",
     "verification": "results/acquisition/verification.json"
   },
-  "all_three_contributions_implemented": true
+  "all_three_contributions_implemented": true,
+  "prompt08": {
+    "status": "complete",
+    "configuration": "configs/final.yaml",
+    "user_authorization": "Execute Prompt 08, including final calibration and locked test",
+    "preflight_tests_passed": 131,
+    "near_zero_cost_audit": "results/final/near_zero_cost_development_audit.json",
+    "development_preflight": "results/final/preflight.json",
+    "freeze_manifest": "freeze_manifest.json",
+    "access_log": "results/final/access_log.jsonl",
+    "decisions_frozen_before_reserved_access": true,
+    "classification_reliability_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "acquisition_seeds": [
+      42,
+      43,
+      44
+    ],
+    "planned_acquisition_episodes": 331056,
+    "primary_acquisition_schedule": "B",
+    "Table_C_budget": 11,
+    "final_calibration_records": 528,
+    "locked_test_records": 440,
+    "stage": "Prompt08",
+    "classification_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "unique_test_records": 440,
+    "classification_metric_rows": 5940,
+    "reliability_metric_rows": 7920,
+    "acquisition_summary_rows": 520,
+    "calibration_episodes": 180576,
+    "test_acquisition_episodes": 150480,
+    "acquisition_seconds": 726.8957936999941,
+    "classification_reliability_seconds": 618.9825631999847,
+    "report_seconds": 55.40638420000323,
+    "figures": 15,
+    "tables": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hypothesis_assessments": {
+      "H1": "mixed",
+      "H2": "mixed",
+      "H3": "mixed"
+    },
+    "limitations": "Prior Phase1 test inspection, fixed stratification, repeated conditions, synthetic noise/costs, conditional bootstrap; no per-farm/field/arbitrary-shift guarantee.",
+    "verification": "results/final/verification.json",
+    "manuscript_tables": "results/final/MANUSCRIPT_TABLES_AND_FINDINGS.md",
+    "statistical_endpoint_clarification": "results/final/STATISTICAL_ENDPOINT_NOTES.md",
+    "phase1_unchanged": true,
+    "reserved_data_used_as_authorized": true,
+    "no_post_freeze_policy_revision": true,
+    "tests_passed": 131
+  }
 }

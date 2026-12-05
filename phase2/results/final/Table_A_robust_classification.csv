@@ -1,0 +1,6 @@
+model,clean_f1,missing_input_f1,noisy_input_f1,missing_adapter
+Phase2_EGNB,0.990894856106666,0.568164751577893,0.8170819701123088,fitting-only median imputation
+M2_EGNB_median,0.990894856106666,0.568164751577893,0.8170819701123088,fitting-only median imputation
+M4_GNB_marginal,0.990894856106666,0.8385745517273544,0.8170819701123088,exact Gaussian marginalization
+M7_full_marginal,0.990894856106666,0.8380646399756776,0.8119377205909569,exact Gaussian marginalization
+M8_noise_aware,0.990894856106666,0.8380646399756776,0.9213356394134208,exact Gaussian marginalization

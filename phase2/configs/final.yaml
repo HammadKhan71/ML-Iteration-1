@@ -1,0 +1,45 @@
+experiment: Prompt08_E1_E7
+classification_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+reliability_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+acquisition_seeds: [42, 43, 44]
+cost_sensitivity_seeds: [42]
+primary_cost_schedule: B
+primary_budgets: [0, 1, 4, 7, 11]
+acquisition_conditions: [clean, noisy]
+primary_policies: [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9]
+secondary_costs:
+  A: [0, 2, 4]
+  C: [0, 5, 8]
+secondary_cost_policies: [A1, A5, A6, A8]
+secondary_cost_conditions: [noisy]
+ablation_budget: 7
+ablation_policies: [A8]
+ablation_variants: [M4_global, M7_global, M8_mondrian]
+acquisition_objective_target: 0.9
+terminal_targets: [0.9, 0.95]
+reliability_targets: [0.8, 0.9, 0.95, 0.99]
+terminal_methods: [global, mondrian]
+table_A: clean_once_and_mean_28_positive_missing_conditions_and_5_positive_matched_noise_conditions
+table_B: unscaled_95_percent_equal_weight_24_matched_conditions_10_seeds
+table_C: M8_global_objective_90_terminal_global_95_noisy_B_budget_11_three_seeds
+primary_mc_count: 100
+empty_set_penalty: 23
+confidence_cutoff: 0.8
+singleton_stop: false
+provisional_thresholds: frozen_Prompt07_mixture_artifacts
+temperature_scaling: disabled_predeclared_after_E5
+mondrian_min_support: 20
+bootstrap_replicates: 1000
+bootstrap_seed: 202608
+bootstrap_unit: original_test_row_all_corruption_seeds_together
+interval_scope: conditional_on_final_fitted_thresholds_and_fixed_split
+comparable_coverage_tolerance: 0.02
+accuracy_tolerance: 0.02
+minimum_coverage_gap: -0.02
+correction: Holm_within_declared_contrast_family
+calibration_condition: per_frozen_policy_budget_seed_condition_and_terminal_method
+calibration_procedure: one_terminal_score_per_original_calibration_record_no_seed_pooling
+test_analysis: no_analysis_or_policy_changes_until_all_frozen_runs_complete
+oracle: privileged_reference_no_deployable_coverage_claim
+historical_test_disclosure: Phase1_test_was_previously_inspected
+scope_note: E1_E5_ten_corruption_seeds_E6_E7_three_seeds_primary_B_and_bounded_A_C_cost_sensitivity
