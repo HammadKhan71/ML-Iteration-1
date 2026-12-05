@@ -5,7 +5,7 @@ import pytest
 import yaml
 
 from phase2.experiments import e06_reliability as e
-from phase2.experiments.e06_analysis import cluster_vectors, paired_difference, intervals, conditional_group_intervals
+from phase2.experiments.e06_analysis import cluster_vectors, paired_difference, intervals, conditional_group_intervals, set_type_distribution
 from phase2.src.conformal import TemperatureScaler
 from phase2.src.corruption import FEATURES, fit_feature_statistics, fit_noise_scales
 from phase2.src.gaussian import MarginalGaussianClassifier
@@ -147,3 +147,12 @@ def test_predeclared_config_support_targets_and_seed_grid():
     assert cfg['coverage_targets']==[.8,.9,.95,.99]
     assert len(e.protocol(cfg))==33
     assert cfg['temperature']=='clean_fit_only_3fold_oof'
+
+
+def test_set_distribution_accepts_categorical_artifact_columns():
+    frame=pd.DataFrame({'model':pd.Categorical(['M4_GNB_marginal']*4),
+        'method':pd.Categorical(['global']*4),'set_size':[0,1,2,22]})
+    distribution=set_type_distribution(frame)
+    assert set(distribution.columns)=={'empty','singleton','multi_label','full'}
+    assert distribution.loc['M4 global'].tolist()==[.25]*4
+    assert distribution.sum(axis=1).iloc[0]==1

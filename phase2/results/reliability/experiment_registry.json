@@ -1047,7 +1047,8 @@
     "src\\conformal.py": "cfe6230853d12c2ff9b2d63ca3acf0b709bc713b7c978990abd916af51af826a",
     "src\\gaussian.py": "53974a2a4b67860d4c92251b6fa73b6b87dcfa8095f1f41789e8e86cb98d92f6",
     "src\\corruption.py": "ccfce69704e5adfa54835942a3d33461c6abdd5232e640ab14fe9fa05c691678",
-    "experiments\\e06_reliability.py": "6ce0bd560abcbc0ae8ea6966d9dd47516b8f04229636ee84afb6d3846727724c",
+    "experiments\\e06_reliability.py": "6b99883ac397b4dfe3c36664f9e18e7926ed5c96e98bf814fd654b740eacc891",
+    "experiments\\e06_analysis.py": "c3ebb30a705e43a114bf75817f6d50e5aadbe1e08ea36dba20eb29e7f7b06202",
     "data\\splits\\foundation.json": "e5e49fe376e294139a848b55acbe2c450ace959198e606530d1fabba07915009",
     "results\\gaussian\\fitted_models.joblib": "849c0795b499b525824d9d94be065ee8676938311ca8d1a91f738b21e9d85d6b"
   },
@@ -1057,5 +1058,21 @@
   "temperature_fit_partition": "fit_oof",
   "hardware": "Windows-11-10.0.26300-SP0",
   "assumptions": "Matched corruption procedure only; fixed class quotas do not establish exchangeability. Mismatches have no standard coverage guarantee.",
-  "analysis": "Conditional evaluation-row cluster bootstrap; no calibration-row resampling; descriptive multiple comparisons."
+  "analysis": "Conditional evaluation-row cluster bootstrap; no calibration-row resampling; descriptive multiple comparisons.",
+  "status": "complete",
+  "completion": "completion.json",
+  "verification": "verification.json",
+  "test_count": 79,
+  "commands": [
+    "python -u -m phase2.experiments.e06_reliability --stage smoke",
+    "python -u -m phase2.experiments.e06_reliability --stage full",
+    "python -u -m phase2.experiments.e06_reliability --stage analyze",
+    "python -m pytest phase2/tests -q --junitxml=phase2/results/reliability/test_results.xml"
+  ],
+  "execution_note": "Prediction runs completed; first full-run plotting failed on categorical concatenation. Fixed and reran saved-result analysis successfully.",
+  "final_source_hashes": {
+    "phase2\\experiments\\e06_reliability.py": "6b99883ac397b4dfe3c36664f9e18e7926ed5c96e98bf814fd654b740eacc891",
+    "phase2\\experiments\\e06_analysis.py": "c3ebb30a705e43a114bf75817f6d50e5aadbe1e08ea36dba20eb29e7f7b06202",
+    "phase2\\tests\\test_reliability.py": "850c8ebc80ea65fa56c171193d924c1956b8d48e3274bb6d6baa40176ef425c5"
+  }
 }

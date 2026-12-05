@@ -56,6 +56,13 @@ def conditional_group_intervals(data, group, row_ids, weights):
     return result
 
 
+def set_type_distribution(frame):
+    types=np.select([frame.set_size==0,frame.set_size==1,frame.set_size==22],
+                    ['empty','singleton','full'],default='multi_label')
+    labels=frame.model.astype(str).str[:2]+' '+frame.method.astype(str)
+    return pd.crosstab(labels,types,normalize='index')
+
+
 def paired_difference(a,b,weights):
     # Alignment includes both original record and corruption seed.
     index=['seed','row_id']
@@ -214,6 +221,9 @@ def analyze(out,cfg,classes):
         assessments[1]['measured_effect']['mean_supported_group_range_difference']=float(d.mondrian_minus_global_range.mean()) if len(d) else None
         assessments[1]['measured_effect']['paired_supported_multigroup_conditions']=len(d)
     write_json(out/'hypothesis_assessment.json',assessments)
+    probability=metrics[(metrics.target==.9)&(metrics.method=='global')].groupby(['model','scaling'])[
+        ['nll','brier_multiclass_sum','ece','coverage','mean_set_size']].mean()
+    probability.to_csv(out/'temperature_comparison.csv')
     write_handoff(out,summary,comparisons,matched_overview,assessments,cfg)
     figures(out,summary,comparisons,group_summary,class_summary,metrics,frame,cfg)
     profiles=[json.loads((out/f'profile_seed{s}.json').read_text()) for s in cfg['seeds']]
@@ -241,6 +251,20 @@ def write_handoff(out,summary,comparisons,overview,hypotheses,cfg):
     lines += ['', '## Hypotheses', '']
     for item in hypotheses:
         lines += [f"- {item['hypothesis']}: **{item['assessment']}**. {json.dumps(item['measured_effect'])}"]
+    pairs=pd.read_csv(out/'failure_crop_pairs.csv').head(6)
+    lines += ['', '## Common confusing crop pairs (90%, unscaled)', '',
+              '| Model | Actual crop | Incorrect top crop | Repeated-example count |',
+              '| --- | --- | --- | ---: |']
+    for row in pairs.itertuples():
+        lines.append(f'| {row.model} | {row.true_label} | {row.top_label} | {row.repeated_record_count} |')
+    temp=pd.read_csv(out/'temperature_comparison.csv')
+    lines += ['', '## Probability scaling sensitivity', '',
+              'Equal-weight descriptive averages over the declared matched/mismatched protocol at 90%, global conformal. '
+              'The same evaluation condition can appear under multiple calibration conditions.', '',
+              '| Model | Scaling | NLL | Brier | ECE | Coverage | Mean size |',
+              '| --- | --- | ---: | ---: | ---: | ---: | ---: |']
+    for row in temp.itertuples():
+        lines.append(f'| {row.model} | {row.scaling} | {row.nll:.4f} | {row.brier_multiclass_sum:.4f} | {row.ece:.4f} | {row.coverage:.4f} | {row.mean_set_size:.4f} |')
     lines += ['', '## Uncertainty and assumptions', '',
         'Coverage/size, singleton accuracy, empty/full/abstention intervals and paired method differences use 1,000 '
         'bootstrap draws of original evaluation record IDs, retaining all ten seed outcomes for each ID. '
@@ -379,7 +403,7 @@ def figures(out,s,c,g,classes,metrics,frame,cfg):
     primary_rows=frame[(frame.target==.9)&(frame.scaling=='unscaled')].copy()
     primary_rows['type']=np.select([primary_rows.set_size==0,primary_rows.set_size==1,primary_rows.set_size==22],
                                    ['empty','singleton','full'],default='multi_label')
-    table=pd.crosstab(primary_rows.model.str[:2]+' '+primary_rows.method,primary_rows.type,normalize='index')
+    table=set_type_distribution(primary_rows)
     fig,ax=plt.subplots(figsize=(8,5));table.plot.bar(stacked=True,ax=ax);ax.set_ylabel('Fraction of repeated evaluation examples')
     save(fig,'10_set_type_distribution')
     bins=pd.read_csv(out/'probability_bins_all.csv.gz')

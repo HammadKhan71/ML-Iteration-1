@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "tests_passed": 79,
+  "previous_artifacts_verified": 384,
+  "metric_rows": 15840,
+  "row_outcomes": 1916640,
+  "unique_evaluation_records": 121,
+  "figures": 15,
+  "final_calibration_used": false,
+  "locked_test_used": false,
+  "model_and_split_hashes_match_prompt05": true,
+  "input_row_roles_verified": true,
+  "source_sha256": "54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e",
+  "source_hashes": {
+    "phase2\\experiments\\e06_reliability.py": "6b99883ac397b4dfe3c36664f9e18e7926ed5c96e98bf814fd654b740eacc891",
+    "phase2\\experiments\\e06_analysis.py": "c3ebb30a705e43a114bf75817f6d50e5aadbe1e08ea36dba20eb29e7f7b06202",
+    "phase2\\tests\\test_reliability.py": "850c8ebc80ea65fa56c171193d924c1956b8d48e3274bb6d6baa40176ef425c5"
+  }
+}

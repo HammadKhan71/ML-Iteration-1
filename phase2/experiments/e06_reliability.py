@@ -272,7 +272,7 @@ def main():
     registry={'config':cfg,'protocol':protocol(cfg),'split':split,'dataset_sha256':digest,
         'class_order':classes,'previous_provisional_artifact_hashes':previous,
         'source_hashes':{str(p.relative_to(P2)):sha(p) for p in [P2/'src/conformal.py',P2/'src/gaussian.py',
-            P2/'src/corruption.py',P2/'experiments/e06_reliability.py',P2/'data/splits/foundation.json',
+            P2/'src/corruption.py',P2/'experiments/e06_reliability.py',P2/'experiments/e06_analysis.py',P2/'data/splits/foundation.json',
             P2/'results/gaussian/fitted_models.joblib']},
         'final_calibration_used':False,'locked_test_used':False,'development_reused':True,
         'temperature_fit_partition':'fit_oof','hardware':platform.platform(),

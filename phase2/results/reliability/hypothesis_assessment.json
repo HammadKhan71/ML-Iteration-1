@@ -1,0 +1,237 @@
+[
+  {
+    "hypothesis": "H2a",
+    "assessment": "mixed",
+    "measured_effect": {
+      "matched_configurations": 144,
+      "intervals_containing_nominal": 95,
+      "intervals_entirely_below_nominal": 0,
+      "coverage_range": [
+        0.8512396694214877,
+        1.0
+      ]
+    },
+    "supporting_evidence": [
+      {
+        "scenario": "none__none",
+        "model": "M4_GNB_marginal",
+        "method": "global",
+        "coverage": 1.0,
+        "mean_set_size": 22.0
+      },
+      {
+        "scenario": "none__none",
+        "model": "M4_GNB_marginal",
+        "method": "mondrian",
+        "coverage": 1.0,
+        "mean_set_size": 22.0
+      },
+      {
+        "scenario": "none__none",
+        "model": "M7_full_marginal",
+        "method": "global",
+        "coverage": 1.0,
+        "mean_set_size": 22.0
+      }
+    ],
+    "contradictory_evidence": [
+      {
+        "scenario": "weather__weather",
+        "model": "M4_GNB_marginal",
+        "method": "global",
+        "coverage": 0.8512396694214877,
+        "coverage_lo": 0.7851239669421488,
+        "coverage_hi": 0.9173553719008265
+      },
+      {
+        "scenario": "weather__weather",
+        "model": "M4_GNB_marginal",
+        "method": "mondrian",
+        "coverage": 0.8512396694214877,
+        "coverage_lo": 0.7851239669421488,
+        "coverage_hi": 0.9173553719008265
+      },
+      {
+        "scenario": "weather__weather",
+        "model": "M7_full_marginal",
+        "method": "global",
+        "coverage": 0.8512396694214877,
+        "coverage_lo": 0.7851239669421488,
+        "coverage_hi": 0.9173553719008265
+      }
+    ],
+    "limitations": "Conditional intervals cannot establish marginal validity across calibration samples; full sets can be uninformative.",
+    "intervals": "See coverage_efficiency_summary.csv and paired_comparisons.csv for condition-specific 95% intervals."
+  },
+  {
+    "hypothesis": "H2b",
+    "assessment": "mixed",
+    "measured_effect": {
+      "mean_coverage_difference": 0.036488855497119964,
+      "mean_set_size_difference": 1.1999248685199098,
+      "supported_group_configurations": 198,
+      "mean_supported_group_range_difference": -0.07754577200455906,
+      "paired_supported_multigroup_conditions": 30
+    },
+    "supporting_evidence": [
+      {
+        "scenario": "MCAR30__MCAR70",
+        "model": "M4_GNB_marginal",
+        "coverage_difference": 0.5264462809917355,
+        "mean_set_size_difference": 13.93305785123967
+      },
+      {
+        "scenario": "MCAR30__MCAR70",
+        "model": "M7_full_marginal",
+        "coverage_difference": 0.5239669421487604,
+        "mean_set_size_difference": 13.938016528925619
+      },
+      {
+        "scenario": "MCAR30__MCAR70",
+        "model": "M8_noise_aware",
+        "coverage_difference": 0.5239669421487604,
+        "mean_set_size_difference": 13.938016528925619
+      }
+    ],
+    "contradictory_evidence": [
+      {
+        "scenario": "MCAR30__MCAR30",
+        "model": "M4_GNB_marginal",
+        "coverage_difference": -0.0008264462809917418,
+        "mean_set_size_difference": 0.5834710743801652
+      },
+      {
+        "scenario": "MCAR10__MCAR10",
+        "model": "M7_full_marginal",
+        "coverage_difference": -0.0008264462809917381,
+        "mean_set_size_difference": 0.45041322314049587
+      },
+      {
+        "scenario": "MCAR10__MCAR10",
+        "model": "M8_noise_aware",
+        "coverage_difference": -0.0008264462809917381,
+        "mean_set_size_difference": 0.45041322314049587
+      }
+    ],
+    "limitations": "Coverage gains through sparse-group full-label fallbacks must be distinguished from ordinary group calibration.",
+    "intervals": "See coverage_efficiency_summary.csv and paired_comparisons.csv for condition-specific 95% intervals."
+  },
+  {
+    "hypothesis": "H2c",
+    "assessment": "mixed",
+    "measured_effect": {
+      "comparable_coverage_pairs": 92,
+      "smaller_set_pairs": 27,
+      "larger_set_pairs": 55,
+      "mean_set_difference_comparable": -0.04113366870283867
+    },
+    "supporting_evidence": [
+      {
+        "scenario": "shifted_combined__shifted_combined",
+        "model": "M8_noise_aware",
+        "method": "mondrian",
+        "mean_set_size_difference": -0.9925619834710744,
+        "coverage_difference": -0.014049586776859507
+      },
+      {
+        "scenario": "combined__combined",
+        "model": "M8_noise_aware",
+        "method": "global",
+        "mean_set_size_difference": -0.9504132231404959,
+        "coverage_difference": 0.01074380165289256
+      },
+      {
+        "scenario": "shifted_combined__shifted_combined",
+        "model": "M8_noise_aware",
+        "method": "global",
+        "mean_set_size_difference": -0.9314049586776858,
+        "coverage_difference": -0.009090909090909094
+      }
+    ],
+    "contradictory_evidence": [
+      {
+        "scenario": "combined__combined",
+        "model": "M7_full_marginal",
+        "method": "global",
+        "mean_set_size_difference": 0.07024793388429752,
+        "coverage_difference": 0.007438016528925618
+      },
+      {
+        "scenario": "shifted_combined__shifted_combined",
+        "model": "M7_full_marginal",
+        "method": "global",
+        "mean_set_size_difference": 0.06280991735537192,
+        "coverage_difference": -0.00247933884297521
+      },
+      {
+        "scenario": "combined__combined",
+        "model": "M7_full_marginal",
+        "method": "mondrian",
+        "mean_set_size_difference": 0.061983471074380174,
+        "coverage_difference": 0.005785123966942149
+      }
+    ],
+    "limitations": "Descriptive comparability gate: coverage difference <=.02 and both coverage rates >= nominal-.02; no universal superiority.",
+    "intervals": "See coverage_efficiency_summary.csv and paired_comparisons.csv for condition-specific 95% intervals."
+  },
+  {
+    "hypothesis": "H2d",
+    "assessment": "supportive",
+    "measured_effect": {
+      "mean_mismatched_minus_matched_coverage": -0.2708754208754209,
+      "degraded_pairs": 51,
+      "intervals_below_zero": 51
+    },
+    "supporting_evidence": [
+      {
+        "scenario": "noise05__noise50",
+        "model": "M8_noise_aware",
+        "method": "global",
+        "coverage_difference": -0.7702479338842976,
+        "coverage_lo_difference": -0.8074586776859503,
+        "coverage_hi_difference": -0.7272727272727272
+      },
+      {
+        "scenario": "noise05__noise50",
+        "model": "M8_noise_aware",
+        "method": "mondrian",
+        "coverage_difference": -0.7702479338842976,
+        "coverage_lo_difference": -0.8074586776859503,
+        "coverage_hi_difference": -0.7272727272727272
+      },
+      {
+        "scenario": "clean__shifted_combined",
+        "model": "M8_noise_aware",
+        "method": "global",
+        "coverage_difference": -0.6537190082644627,
+        "coverage_lo_difference": -0.6917561983471076,
+        "coverage_hi_difference": -0.6107438016528927
+      }
+    ],
+    "contradictory_evidence": [
+      {
+        "scenario": "MCAR30__MCAR70",
+        "model": "M4_GNB_marginal",
+        "method": "mondrian",
+        "coverage_difference": 0.015702479338842973,
+        "mean_set_size_difference": 9.084297520661158
+      },
+      {
+        "scenario": "MCAR30__MCAR70",
+        "model": "M7_full_marginal",
+        "method": "mondrian",
+        "coverage_difference": 0.014049586776859503,
+        "mean_set_size_difference": 9.080165289256199
+      },
+      {
+        "scenario": "MCAR30__MCAR70",
+        "model": "M8_noise_aware",
+        "method": "mondrian",
+        "coverage_difference": 0.014049586776859503,
+        "mean_set_size_difference": 9.080165289256199
+      }
+    ],
+    "limitations": "Synthetic stress tests only; arbitrary mismatch has no standard distribution-free guarantee.",
+    "intervals": "See coverage_efficiency_summary.csv and paired_comparisons.csv for condition-specific 95% intervals."
+  }
+]
