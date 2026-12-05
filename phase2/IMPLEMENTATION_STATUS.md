@@ -5,8 +5,8 @@ Updated 2026-12-05. Update this file after every implementation prompt. Follow [
 | Prompt | Status | Remaining work |
 | --- | --- | --- |
 | 01 Foundation | Complete | None |
-| 02 Corruption | In progress | Implement, test, generate development artifacts and record handoff |
-| 03 Gaussian models | Planned | Implement and test |
+| 02 Corruption | Complete | None |
+| 03 Gaussian models | Complete | Prompt 04: independent development-only robustness evaluation |
 | 04 Robustness | Planned | Development-only comparisons |
 | 05 Conformal | Planned | Implement and test |
 | 06 Reliability | Planned | Separate provisional calibration/evaluation within development data |
@@ -93,3 +93,20 @@ Generated only on the 242 policy/development rows. Manifest records 47 scenarios
 Outputs are under `phase2/results/corruption/`: development observations, masks, separate hidden and label references, missingness and noise summaries, manifest, and six plots. The source CSV was read unchanged. No final calibration or locked-test rows were used. Held-out feature-range evaluation remains a separately planned protocol and was not run.
 
 No measured crop-model robustness conclusions were produced. The generated perturbations are simulations. Next authorized step is Prompt 03, correlation-aware Gaussian models. Do not interpret the corruption artifacts as field sensor validation.
+
+
+## Prompt 03 - Correlation-aware Gaussian classifiers
+
+Status: **Complete** (2026-12-05). The opening status table now correctly marks Prompt 02 Complete; its historical blocker entries above are preserved. Verified the original CSV SHA-256 as `54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e`, and verified partition sizes of 990 fit, 242 policy/development, 528 final calibration and 440 locked test. The saved Prompt 02 manifest has 47 simulated scenarios over only the 242 policy rows and sets `calibration_and_locked_test_used=false`. These 47 rows of experimental conditions are not 47 independently collected agricultural datasets.
+
+Implemented `src/gaussian.py` with diagonal and full-covariance Gaussian likelihoods, population covariance estimates, shrinkage toward the diagonal, jitter, Cholesky evaluation, exact observed-submatrix marginalization, logsumexp posterior normalization, and a noise-aware prediction interface. The model accepts NaNs and an explicit Boolean mask, checks their consistency, handles all 128 masks, and returns fitted class priors when no feature is observed. M8 receives only assumed measurement variance from the scenario interface and converts original-unit variances to standardized units using the squared fitting scale. The model API does not accept labels, hidden original measurements or injected noise.
+
+The model set includes the M0 historical EGNB reference (loaded as historical metrics only; not refit or re-predicted), Phase 2 EGNB fit on the 990 fitting rows, M1 plain Gaussian NB, M2 median-imputed EGNB, M3 KNN-imputed EGNB, M4 exact-marginal diagonal Gaussian NB, M5 median-imputed Random Forest, M6 median-imputed histogram gradient boosting, M7 regularized full covariance and M8 noise-aware full covariance. Scalers and imputers are part of their estimator pipelines and are fitted only on permitted fitting rows. All trained models use the same 990 fitting rows and sorted class order.
+
+Shrinkage selection used three-fold CV within the 990 fitting records. The predeclared objective was mean macro-F1 over clean, 30% MCAR, weather-only structured observation, matched 20% Gaussian noise and combined 20% MCAR plus 10% Gaussian noise conditions. Corruption scales were recalculated from each fold's training rows; each validation fold's generated scenarios were reused across shrinkage candidates. The selected shrinkage was 0.50 (objective mean macro-F1 0.9465); clean-only sensitivity selected 1.00. This is a model-selection result, not a robustness-study conclusion. The mean absolute off-diagonal correlation across fitted class covariance matrices was 0.0576, indicating weak correlations in this representation; the full covariance benefit is not presumed.
+
+Development-only smoke checks ran all trained models on clean rows, MCAR 30%, weather-only structured observations, completely missing inputs, matched 20% Gaussian noise, combined missingness/noise, and misspecified noise variance. Each scenario used the 242 policy rows. Clean smoke macro-F1 was 1.000 for M1-M5, M7, M8 and Phase 2 EGNB, and 0.9917 for M6. On fully missing inputs, the exact-marginal models M4/M7/M8 return class priors by construction; imputation baselines predict from their fitting-set imputations. Macro-F1 was 0.0040 for all models on this balanced development sample. These are debugging metrics only, not a complete robustness comparison. Full scenario metrics and predictions are under `results/gaussian/`.
+
+Verification: `python -m pytest phase2/tests -q` passed all 41 tests (the previous 23 foundation/corruption tests plus 18 Gaussian tests); `python -m phase2.experiments.e03_gaussian` completed successfully; `git diff --exit-code -- README.md configs src outputs report requirements.txt run_experiment.py` confirmed Phase 1 tracked implementation and output paths are unchanged. Analytical tests compare likelihoods to SciPy, compare full posteriors to an independent reference, compare diagonal marginalization to GaussianNB, cover all 128 masks, noise scaling, zero-noise parity, singular covariance, normalized/extreme posteriors, invalid input rejection, deterministic fits and saved corruption compatibility. Numerical results are recorded in `results/gaussian/numerical_verification.json`.
+
+Artifacts: `configs/gaussian.yaml`, `src/gaussian.py`, `experiments/e03_gaussian.py`, `tests/test_gaussian.py`, and `results/gaussian/` (serialized models, class means/covariances, diagnostics, shrinkage CV tables, development smoke results, model metadata, and learned covariance heatmaps). No final calibration predictions, calibration thresholds or locked-test predictions were produced. No unresolved implementation blockers. Prompt 04 is the next authorized step; it must conduct the independent robustness study and report negative results without changing the locked partitions.

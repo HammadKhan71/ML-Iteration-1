@@ -1,0 +1,21 @@
+{
+  "model_id": "M0",
+  "model": "Phase 1 EGNB historical reference",
+  "source": "outputs/metrics_table.csv",
+  "recorded_metrics": {
+    "model": "EGNB",
+    "cv_accuracy_mean": 99.4886,
+    "cv_accuracy_std": 0.4175,
+    "cv_f1_macro_mean": 99.4871,
+    "cv_f1_macro_std": 0.4192,
+    "test_accuracy": 99.5455,
+    "test_prec_macro": 99.5868,
+    "test_rec_macro": 99.5455,
+    "test_f1_macro": 99.5443,
+    "test_prec_weighted": 99.5868,
+    "test_rec_weighted": 99.5455,
+    "test_f1_weighted": 99.5443
+  },
+  "used_for_prediction": false,
+  "warning": "Phase 1 historical test metrics are reference-only; no fresh Prompt 03 prediction on test records."
+}

@@ -1,0 +1,20 @@
+# Prompt 03 selection protocol. This declaration is shared with e03_gaussian.py.
+seed: 42
+cv_folds: 3
+shrinkage_candidates: [0.0, 0.05, 0.10, 0.25, 0.50, 0.75, 1.0]
+selection_objective: mean_macro_f1
+tie_break: larger_shrinkage
+scenarios:
+  - clean
+  - mcar_30_percent
+  - structured_weather_only
+  - gaussian_noise_20_percent_assumed_matched
+  - combined_mcar_20_percent_noise_10_percent
+clean_only_sensitivity: true
+covariance_estimator: population_mle_ddof_0
+covariance_formula: (1-lambda)*Sigma + lambda*diag(Sigma) + epsilon*I
+jitter: 1.0e-8
+noise_model: independent_additive_gaussian_assumed_variance
+noise_variance_units: original_feature_units_squared
+predictive_partitions_allowed: [fit_cv, policy_development_smoke]
+predictive_partitions_prohibited: [final_calibration, locked_test]

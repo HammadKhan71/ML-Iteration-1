@@ -1,0 +1,18 @@
+{
+  "selected_shrinkage": 0.5,
+  "clean_only_selected_shrinkage": 1.0,
+  "mean_abs_offdiag_correlation": 0.05764855975476975,
+  "off_diagonal_correlation_interpretation": "weak",
+  "smoke_scenarios": [
+    "clean",
+    "MCAR30",
+    "weather_only",
+    "all_missing",
+    "noise20_matched",
+    "combined_missing_noise",
+    "noise20_misspecified"
+  ],
+  "smoke_rows_per_scenario": 242,
+  "simulated_corruption_scenarios_are_independent_datasets": false,
+  "calibration_and_locked_test_used": false
+}
