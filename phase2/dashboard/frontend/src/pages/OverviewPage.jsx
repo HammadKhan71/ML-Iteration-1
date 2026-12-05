@@ -1,147 +1,144 @@
+﻿import { useEffect, useState } from "react";
 import { useDashboard } from "../DashboardContext";
-import { Icon, Metric, Panel } from "../components/ui";
-import { pct } from "../lib/format";
-import Field from "../Field";
-export default function OverviewPage() {
-  const { meta, tables, setTab, motion } = useDashboard();
+import { Icon, SetView } from "../components/ui";
+import { api } from "../lib/api";
+import { pct, num } from "../lib/format";
+
+const weather = ["temperature", "humidity", "rainfall"];
+const readingGroups = [
+  { label: "Weather", readings: [["temperature", "Temp."], ["humidity", "Humidity"], ["rainfall", "Rainfall"]] },
+  { label: "Soil", readings: [["N", "N"], ["P", "P"], ["K", "K"], ["ph", "pH"]] },
+];
+
+function FieldPreview({ onExplore }) {
+  const { meta } = useDashboard();
+  const [mode, setMode] = useState("all");
+  const [samples, setSamples] = useState({});
+  const [issue, setIssue] = useState("");
+  const [attempt, retry] = useState(0);
+  const result = samples[mode];
+  const count = mode === "all" ? meta.features.length : weather.length;
+
+  useEffect(() => {
+    if (result) return;
+    let active = true;
+    api("infer", {
+      row_id: meta.records[0],
+      model_id: "M8_noise_aware",
+      observed: mode === "all" ? meta.features : weather,
+    }).then((data) => {
+      if (active) setSamples((previous) => ({ ...previous, [mode]: data }));
+    }).catch(() => {
+      if (active) setIssue("Could not load this example.");
+    });
+    return () => { active = false; };
+  }, [meta, mode, result, attempt]);
+
   return (
-    <>
-      <div className="intro-line">
-        <span className="eyebrow">
-          PRECISION AGRICULTURE / RESEARCH EDITION
-        </span>
-        <span className="muted">FROZEN EVALUATION · DEC 2026</span>
-      </div>
-      <div className="hero">
-        <div className="hero-copy">
-          <span className="pill">FROM UNCERTAINTY TO INFORMED ACTION</span>
-          <h1>
-            Measure less.
-            <br />
-            Understand <em>more.</em>
-          </h1>
-          <p>
-            A crop recommendation framework that accounts for missing
-            information, expresses uncertainty, and decides what to measure
-            next.
-          </p>
-          <button
-            className="button"
-            onClick={() => setTab("Acquisition Simulator")}
-          >
-            Try the measurement lab <Icon name="arrow" />
-          </button>
-          <div className="hero-foot">
-            <span>22 CROP CLASSES</span>
-            <i />
-            <span>07 FEATURES</span>
-            <i />
-            <span>03 CONTRIBUTIONS</span>
-          </div>
-        </div>
-        <Field motion={motion} />
-      </div>
-      <section className="start-here">
-        <div>
-          <span className="eyebrow">FIRST TIME HERE?</span>
-          <h3>Start with the story. Then try it yourself.</h3>
-          <p>
-            The guided walkthrough explains the whole project in nine short
-            stages.
-          </p>
-        </div>
-        <button
-          className="button secondary"
-          onClick={() => setTab("Project Walkthrough")}
-        >
-          Take the project tour <Icon name="arrow" />
-        </button>
-        <button className="text-button" onClick={() => setTab("Crop Explorer")}>
-          Or explore a crop example ↗
-        </button>
-      </section>
-      <div className="metrics">
-        <Metric
-          label="FINAL COVERAGE · M8 GLOBAL"
-          value={pct(
-            tables.B.find(
-              (x) => x.model === "M8_noise_aware" && x.method === "global",
-            ).final_coverage,
-          )}
-          detail="95% target · matched-condition average"
-        />
-        <Metric
-          label="MEAN CANDIDATE CROPS"
-          value="2.477"
-          detail="M8 global · 28.03% smaller than M4"
-        />
-        <Metric
-          label="FROZEN TEST RECORDS"
-          value={meta.completion.unique_test_records}
-          detail="528 independent Phase 2 calibration rows"
-        />
-        <Metric
-          label="RESEARCH CONTRIBUTIONS"
-          value="03 / 03"
-          detail="Implemented and benchmark evaluated"
-        />
-      </div>
-      <div className="two-col">
-        <Panel title="One decision. Three layers." tag="FRAMEWORK">
-          <div className="layers">
-            {[
-              [
-                "01",
-                "Robust probabilities",
-                "Marginalize missing features. Model measurement noise.",
-              ],
-              [
-                "02",
-                "Plausible crop sets",
-                "Communicate uncertainty using conformal prediction.",
-              ],
-              [
-                "03",
-                "Adaptive measurement",
-                "Estimate the value of the next soil test per unit cost.",
-              ],
-            ].map(([n, t, b]) => (
-              <div key={n}>
-                <span>{n}</span>
-                <section>
-                  <h4>{t}</h4>
-                  <p>{b}</p>
-                </section>
-                <Icon name="arrow" />
-              </div>
+    <section className="field-preview" aria-labelledby="preview-title">
+      <h2 id="preview-title">Try a saved example</h2>
+      <div className="preview-body">
+        <div className="preview-toolbar">
+          <div className="mode-switch" role="group" aria-label="Readings in the live example">
+            {[["all", "All readings"], ["weather", "Weather only"]].map(([value, label]) => (
+              <button key={value} aria-pressed={mode === value}
+                className={mode === value ? "selected" : ""}
+                onClick={() => {
+                  if (mode === value) return;
+                  setIssue("");
+                  setMode(value);
+                }}>
+                {label}
+              </button>
             ))}
           </div>
-        </Panel>
-        <Panel title="What the evidence actually says" tag="FINAL RESULTS">
-          <div className="finding">
-            <b>Noise modeling has the clearest benefit.</b>
-            <p>
-              M8 noisy-input macro F1 is 0.9213. Full covariance alone gives no
-              consistent advantage.
-            </p>
-          </div>
-          <div className="finding warning">
-            <b>Low cost comes with a trade-off.</b>
-            <p>
-              A8 achieves 90.00% accuracy at cost 0.354; entropy achieves 96.14%
-              at cost 1.086 in the primary noisy comparison.
-            </p>
-          </div>
-          <button className="text-button" onClick={() => setTab("Experiments")}>
-            Inspect all comparisons ↗
-          </button>
-        </Panel>
+          <span className="reading-count">{count} of {meta.features.length} readings</span>
+        </div>
+        <div className="preview-readings">
+          {readingGroups.map(({ label, readings }) => (
+            <div className="preview-reading-group" key={label}>
+              <span>{label}</span>
+              <ul aria-label={label + " readings"}>
+                {readings.map(([feature, name], index) => {
+                  const available = mode === "all" || weather.includes(feature);
+                  return (
+                    <li key={feature} className={available ? "is-available" : ""} style={{ "--reading-order": index }}>
+                      <span className="reading-mark" aria-hidden="true" />
+                      {name}
+                      <span className="sr-only">{available ? " available" : " hidden"}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="preview-result" aria-live="polite" aria-busy={!result && !issue}>
+          {result ? (
+            <div className="preview-output" key={mode}>
+              <div>
+                <span>Top-scoring crop</span>
+                <strong>{result.prediction}</strong>
+                <span className="preview-score">{pct(result.probabilities[result.prediction])} model probability</span>
+              </div>
+              <div>
+                <span>Crop set</span>
+                {result.set_size ? <SetView labels={result.set} /> : <strong className="no-candidate">None meet the cutoff</strong>}
+              </div>
+            </div>
+          ) : issue ? (
+            <p>{issue} <button className="text-button" onClick={() => { setIssue(""); retry(attempt + 1); }}>Retry</button></p>
+          ) : <p>Checking which crops fit these readings…</p>}
+        </div>
+        <button className="text-button preview-link" onClick={() => onExplore(mode)}>Explore these readings <Icon name="arrow" /></button>
       </div>
-      <div className="disclosure">
-        Research benchmark, not a field deployment. Fixed stratification,
-        historical Phase 1 test inspection and simulated costs limit
-        generalization.
-      </div>
-    </>
+    </section>
+  );
+}
+
+export default function OverviewPage() {
+  const { meta, tables, setTab, setObserved, setNoise, setRate, setShift, setMethod, setModel, setTarget, setRecord, setSeed, setExplorerView } = useDashboard();
+  const reliability = tables.B.find((row) => row.model === "M8_noise_aware" && row.method === "global");
+  const openExample = (mode) => {
+    setRecord(meta.records[0]);
+    setModel("M8_noise_aware");
+    setSeed(42);
+    setMethod("global");
+    setTarget(90);
+    setObserved(mode === "all" ? meta.features : weather);
+    setNoise(0);
+    setRate(0);
+    setShift("");
+    setExplorerView("simple");
+    setTab("Crop Explorer");
+  };
+  return (
+    <div className="home-page">
+      <section className="home-masthead">
+        <div className="home-hero">
+          <div className="home-copy">
+            <h1>Which crops fit your readings?</h1>
+            <p>Explore crop recommendations with missing soil or weather readings. See whether another soil test could narrow the list.</p>
+            <div className="home-actions">
+              <button className="button" onClick={() => openExample("all")}>Open Crop Explorer</button>
+              <button className="text-button" onClick={() => setTab("Project Walkthrough")}>How it works</button>
+            </div>
+          </div>
+          <FieldPreview onExplore={openExample} />
+        </div>
+      </section>
+      <section className="home-evidence" aria-labelledby="evidence-title">
+        <div>
+          <h2 id="evidence-title">Final benchmark</h2>
+          <p>Noise-aware model at a 95% coverage target.</p>
+          <button className="text-button" onClick={() => setTab("Experiments")}>View results</button>
+        </div>
+        <dl>
+          <div><dt>Coverage</dt><dd>{pct(reliability.final_coverage)}</dd></div>
+          <div><dt>Average crop set size</dt><dd>{num(reliability.mean_set_size, 2)}</dd></div>
+          <div><dt>Unique test records</dt><dd>{meta.completion.unique_test_records}</dd></div>
+        </dl>
+      </section>
+    </div>
   );
 }

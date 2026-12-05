@@ -10,9 +10,7 @@ export default function AuditPage() {
           <button className="text-button" onClick={() => setTab("Experiments")}>
             ← Back to results
           </button>
-          <br />
-          <span className="eyebrow">PROVENANCE / REPRODUCIBILITY</span>
-          <h1>Every result has a trail.</h1>
+          <h1>Technical audit</h1>
           <p>
             Inspect trained model metadata, freeze integrity and the limits of
             the research claims.

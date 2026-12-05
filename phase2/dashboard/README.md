@@ -46,13 +46,13 @@ The single `.exe` includes static frontend files, Python numerical dependencies,
 
 | Section | Data and behavior |
 | --- | --- |
-| Overview | Measured headline results; procedural Three.js field; research caveats |
-| Project Walkthrough | Nine-stage guided project story, equations, crop classes, methods, metrics and reproducibility reference shelf |
+| Home | Live preview with all readings or weather only, and final benchmark highlights |
+| Project Walkthrough | Nine-stage guide, equations, crop classes, metrics, reproducibility details and an optional Three.js field illustration |
 | Crop Explorer | Unified classification and uncertainty view, quick presets, optional model comparison and expandable technical controls |
 | Measurement Lab | A0-A8, three cost schedules, declared budgets, physical noise, 100-outcome utilities and step playback |
 | Results | Frozen Tables A-C, configuration filtering, JSON export, measured frontier and manuscript |
 
-Technical audit is available inside Results and the app menu; it is no longer a separate main tab. The glass navigation sits across the top, with no sidebar. The top-right controls provide animations, help, audit and shutdown.
+Technical audit is available inside Results and the app menu. The top bar holds the main navigation, animation toggle, and app menu.
 
 Live sets are always **provisional**. The Crop Explorer intentionally uses saved clean-development thresholds; user-controlled corruption can mismatch that calibration. Acquisition uses the weather-plus-soil development calibration mixture, with a visible caveat for all-missing masks. The live confidence cutoff is 0.8, singleton stopping is off, empty-set loss is 23, and the default target is 90%. Frozen final terminal thresholds are never used to change live acquisition choices.
 
@@ -69,7 +69,9 @@ All prior 131 research tests and 15 new presentation integration tests passed (1
 
 No frozen numerical source, model parameter, threshold, analysis plan or final result is modified by the presentation layer. Historical Phase 1 test inspection, fixed stratification, repeated corruptions, synthetic costs and conditional bootstrap uncertainty remain required context. Satellite integration is future work.
 
-The current interface starts with clean, complete observations and a simple recommendation mode. Quick presets switch to weather-only or missing/noisy inputs. Advanced model, seed and corruption options are expandable. The Project Walkthrough explains all nine stages; its reference shelf lists every crop class, equations, baselines, metrics, information isolation and artifact locations.
+Start on Home and switch the live preview to **Weather only** to see how missing soil readings affect a real model output. **Explore these readings** carries the selected readings into Crop Explorer. Use the presets there to compare clean, weather-only, or missing and noisy inputs. In Measurement Lab, set a spending limit and play the resulting decisions.
+
+Home’s background is an aerial field photograph by [Hakan Yalcin on Unsplash](https://unsplash.com/photos/0eaMn1aLfNs). The image is bundled for offline use.
 
 ## Code organization and packaging
 

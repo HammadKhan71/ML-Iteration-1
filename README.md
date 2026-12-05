@@ -20,7 +20,7 @@ Use **Close dashboard** in the top-right menu to stop the server. Closing only t
 | Measurement Lab | Compare A0-A8 policies, measurement costs, budgets and step-by-step acquisition traces |
 | Results | Inspect frozen results, accuracy-cost frontiers, manuscript and technical audit |
 
-The React + Three.js interface uses glass-style top navigation, optional animation and expandable technical controls. The animated field is illustrative. Live examples use development records and **provisional** conformal thresholds; the results view loads the saved final evaluation.
+The React dashboard opens with a live crop example. Compare all readings with weather only, or open the example in Crop Explorer. The optional Three.js field illustration is in the walkthrough. Live examples use development records and **provisional** conformal thresholds. Results loads the saved final evaluation.
 
 See the [dashboard build instructions](phase2/dashboard/README.md) and [demo guide](phase2/dashboard/DEMO_GUIDE.md).
 

@@ -11,12 +11,13 @@ export default function ResultsPage() {
     resultScenario,
     setResultScenario,
   } = useDashboard();
+  const proposed = tables.C.find((row) => row.policy === "A8");
+  const entropy = tables.C.find((row) => row.policy === "A6");
   return (
     <>
       <div className="page-title">
         <div>
-          <span className="eyebrow">FROZEN FINAL EVIDENCE</span>
-          <h1>Claims meet the evidence.</h1>
+          <h1>Benchmark results</h1>
           <p>
             Final results from 440 original test rows, calibrated separately on
             528 records.
@@ -36,8 +37,23 @@ export default function ResultsPage() {
           </a>
         </div>
       </div>
+      <Panel title="How much did each policy spend?" tag="Noisy readings · budget 11">
+        <p>The cost-aware policy spent fewer units per example than the entropy policy, with lower top-crop accuracy.</p>
+        <div className="result-comparison">
+          {[[proposed, "Cost-aware (A8)"], [entropy, "Entropy (A6)"]].map(([row, label]) => (
+            <div className="result-comparison-row" key={row.policy}>
+              <strong>{label}</strong>
+              <div className="probabilities" aria-hidden="true">
+                <div className="prob-row cost-bar"><div><i style={{ width: (row.mean_cost / Math.max(proposed.mean_cost, entropy.mean_cost)) * 100 + "%" }} /></div></div>
+              </div>
+              <span>{num(row.mean_cost)} cost units</span>
+              <span>{pct(row.accuracy)} accuracy</span>
+            </div>
+          ))}
+        </div>
+      </Panel>
       <div className="two-col">
-        <Panel title="A · Robust classification" tag="MACRO F1">
+        <Panel title="Crop prediction with missing or noisy readings" tag="Macro F1">
           <Table
             rows={tables.A}
             columns={[
@@ -53,7 +69,7 @@ export default function ResultsPage() {
             row duplicates M2.
           </p>
         </Panel>
-        <Panel title="B · Conformal reliability" tag="95% TARGET">
+        <Panel title="How often the crop set includes the answer" tag="95% target">
           <Table
             rows={tables.B}
             columns={[

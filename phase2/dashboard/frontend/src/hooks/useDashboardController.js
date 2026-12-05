@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, setToken } from "../lib/api";
 export default function useDashboardController() {
   const [meta, setMeta] = useState(null),
     [tables, setTables] = useState(null),
     [error, setError] = useState(""),
     [tab, setTab] = useState("Overview"),
-    [motion, setMotion] = useState(true),
-    [busy, setBusy] = useState(false);
+    [motion, setMotion] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches),
+    [pending, setPending] = useState(0);
+  const busy = pending > 0;
+  const previousTab = useRef(tab);
   const [record, setRecord] = useState(0),
     [model, setModel] = useState("M8_noise_aware"),
     [method, setMethod] = useState("global"),
@@ -42,14 +44,14 @@ export default function useDashboardController() {
     [resultScenario, setResultScenario] = useState("noisy");
   const [explorerView, setExplorerView] = useState("simple");
   const run = async (f) => {
-    setBusy(true);
+    setPending((count) => count + 1);
     setError("");
     try {
       await f();
     } catch (e) {
       setError(e.message);
     } finally {
-      setBusy(false);
+      setPending((count) => count - 1);
     }
   };
   useEffect(() => {
@@ -101,7 +103,10 @@ export default function useDashboardController() {
     ],
   );
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (previousTab.current === tab) return;
+    previousTab.current = tab;
+    document.getElementById("main-content")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [tab]);
   const request = () => ({
     row_id: +record,
@@ -163,7 +168,6 @@ export default function useDashboardController() {
     motion,
     setMotion,
     busy,
-    setBusy,
     record,
     setRecord,
     model,

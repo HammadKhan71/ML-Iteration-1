@@ -1,4 +1,5 @@
 """Loopback-only API. Live POSTs require a per-launch token and same origin."""
+import mimetypes
 import secrets
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
@@ -117,5 +118,7 @@ def create_app():
         return {'status': 'closing'}
 
     dist = service.P2 / 'dashboard/frontend/dist'
-    if dist.exists(): app.mount('/', StaticFiles(directory=dist, html=True), name='frontend')
+    if dist.exists():
+        mimetypes.add_type('image/webp', '.webp')
+        app.mount('/', StaticFiles(directory=dist, html=True), name='frontend')
     return app

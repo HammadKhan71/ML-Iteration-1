@@ -50,6 +50,7 @@ def refresh(source, output):
     prefix = str(Path("phase2/dashboard/frontend/dist")) + "\\"
     expected_frontend = {str(Path(p)) for p in manifest["hashes"] if "frontend/dist/" in p}
     removed = {n for n in archive.toc if n.startswith(prefix) and n not in expected_frontend}
+    added = replacements.keys() - archive.toc.keys()
     pyz_name = next(name for name, value in archive.toc.items() if value[4] == "z")
 
     with tempfile.TemporaryDirectory(prefix="terra-package-", dir=FOLDER) as temporary:
@@ -90,7 +91,7 @@ def refresh(source, output):
             def _write_entry(self, target, entry):
                 name = entry[0]
                 if name in replacements:
-                    return self._write_blob(target, replacements[name].read_bytes(), name, archive.toc[name][4], name != pyz_name)
+                    return self._write_blob(target, replacements[name].read_bytes(), name, entry[3], name != pyz_name)
                 if entry[3] == "o":
                     return super()._write_entry(target, entry)
                 offset, size, original_size, compressed, kind = archive.toc[name]
@@ -108,10 +109,11 @@ def refresh(source, output):
 
         pkg = temporary / "dashboard.pkg"
         entries = [(n, None, False, row[4]) for n, row in archive.toc.items() if n not in removed]
+        entries += [(n, None, False, "x") for n in sorted(added)]
         entries += [(option, None, False, "o") for option in archive.options]
         PackageWriter(str(pkg), entries, "python312.dll")
         checked = CArchiveReader(str(pkg))
-        assert set(checked.toc) == set(archive.toc) - removed
+        assert set(checked.toc) == (archive.toc.keys() - removed) | added
         for name, path in replacements.items():
             assert checked.extract(name) == path.read_bytes()
 

@@ -6,6 +6,7 @@ export default function Navigation() {
     useDashboard();
   return (
     <div className="top-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="glass-topbar">
         <button
           className="brand brand-home"
@@ -15,12 +16,10 @@ export default function Navigation() {
           <div className="brand-icon">
             <Icon name="leaf" />
           </div>
-          <div>
-            TERRA<small>CROP INTELLIGENCE</small>
-          </div>
+          <span>Terra</span>
         </button>
         <nav aria-label="Main navigation">
-          {meta.tabs.map((t, i) => (
+          {["Overview", "Crop Explorer", "Acquisition Simulator", "Experiments", "Project Walkthrough"].filter((t) => meta.tabs.includes(t)).map((t) => (
             <button
               key={t}
               aria-current={
@@ -36,10 +35,8 @@ export default function Navigation() {
               onClick={() => {
                 setTab(t);
                 setError("");
-                window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
-              <Icon name={["grid", "play", "leaf", "nodes", "chart"][i]} />
               <span>
                 {
                   {
@@ -57,18 +54,18 @@ export default function Navigation() {
         <div className="top-actions">
           <button
             className="motion-toggle"
-            aria-label={motion ? "Turn animations off" : "Turn animations on"}
+            aria-label="Animations"
+            aria-pressed={motion}
             title="Toggle animations"
             onClick={() => setMotion(!motion)}
           >
             {motion ? "◉" : "○"}
           </button>
-          <details className="app-menu">
+          <details className="app-menu" onClick={(event) => {
+            if (event.target.closest("button")) event.currentTarget.open = false;
+          }}>
             <summary aria-label="App menu">•••</summary>
             <div>
-              <span className="status">
-                <span className="dot" /> RUNNING ON YOUR PC
-              </span>
               <button onClick={() => setTab("Project Walkthrough")}>
                 How to use TERRA
               </button>

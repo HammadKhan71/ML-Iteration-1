@@ -5,7 +5,7 @@ const result = await Bun.build({
   target: "browser",
   minify: true,
   define: { "process.env.NODE_ENV": '"production"' },
-  naming: "main.[ext]",
+  naming: { entry: "main.[ext]", asset: "[name].[ext]" },
 });
 if (!result.success) {
   console.error(result.logs);

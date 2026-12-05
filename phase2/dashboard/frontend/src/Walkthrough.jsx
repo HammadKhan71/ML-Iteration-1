@@ -1,42 +1,44 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { stages } from "./data/walkthrough";
+import Field from "./Field";
+import WalkthroughVisual from "./components/WalkthroughVisual";
 
-export default function Walkthrough({ go, classes = [] }) {
+export default function Walkthrough({ go, classes = [], motion = true }) {
   const [index, setIndex] = useState(0);
+  const [showField, setShowField] = useState(false);
+  const heading = useRef(null);
   const s = stages[index];
   const choose = (i) => {
+    if (i === index) return;
     setIndex(i);
-    requestAnimationFrame(() =>
-      document
-        .querySelector(".story-card")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" }),
-    );
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true });
+      document.querySelector(".story-card")?.scrollIntoView({
+        behavior: motion && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant",
+        block: "start",
+      });
+    });
   };
   return (
     <div className="walkthrough">
       <div className="page-title">
         <div>
-          <span className="eyebrow">THE COMPLETE PROJECT / START HERE</span>
-          <h1>
-            From a soil reading
-            <br />
-            to an informed decision.
-          </h1>
-          <p>
-            Follow the whole research story, one clear stage at a time. No
-            machine-learning background required.
-          </p>
+          <h1>How Terra works</h1>
+          <p>Explore how readings become crop recommendations. Follow each stage and try the ideas along the way.</p>
         </div>
         <div className="walk-progress">
           <strong>
             {s.id}
             <small> / 09</small>
           </strong>
-          <span>PROJECT WALKTHROUGH</span>
+          <span>Stages</span>
+          <div className="walk-progress-track" aria-hidden="true">
+            <i style={{ "--stage-progress": (index + 1) / stages.length }} />
+          </div>
         </div>
       </div>
-      <div className="journey-strip" aria-label="Project stages">
+      <nav className="journey-strip" aria-label="Project stages">
         {stages.map((x, i) => (
           <button
             aria-current={index === i ? "step" : undefined}
@@ -50,26 +52,29 @@ export default function Walkthrough({ go, classes = [] }) {
             }
             onClick={() => choose(i)}
           >
-            <span>{x.id}</span>
+            <span className="journey-node">{x.id}</span>
             <b>{x.label}</b>
           </button>
         ))}
-      </div>
+      </nav>
       <article className="story-card" key={s.id}>
-        <div className="story-top">
-          <span className="pill">
-            STAGE {s.id} · {s.label.toUpperCase()}
-          </span>
-          <span className="story-number">{s.id}</span>
+        <div className="story-hero">
+          <div className="story-copy">
+            <span className="story-stage">Stage {s.id} / {stages.length}</span>
+            <h2 ref={heading} tabIndex={-1}>{s.title}</h2>
+            <h3>{s.tone}</h3>
+            <p className="story-lead">{s.story}</p>
+            {s.go && <button className="text-button" onClick={() => go(s.go)}>
+              {{ "Crop Explorer": "Try in Crop Explorer", "Acquisition Simulator": "Try in Measurement Lab", Experiments: "Inspect the results" }[s.go]} ↗
+            </button>}
+          </div>
+          <WalkthroughVisual stage={s.id} />
         </div>
-        <h2>{s.title}</h2>
-        <h3>{s.tone}</h3>
-        <p className="story-lead">{s.story}</p>
         <div className="story-flow">
           {[
-            ["INPUT", s.input],
-            ["WHAT HAPPENS", s.process],
-            ["OUTPUT", s.output],
+            ["Input", s.input],
+            ["What happens", s.process],
+            ["Output", s.output],
           ].map(([label, copy], i) => (
             <div key={label}>
               <span>
@@ -80,21 +85,23 @@ export default function Walkthrough({ go, classes = [] }) {
             </div>
           ))}
         </div>
-        <div className="story-details">
+        <details className="stage-research">
+          <summary>Research details for this stage</summary>
+          <div className="story-details">
           {s.details.map(([title, copy]) => (
             <section key={title}>
-              <span className="detail-spark">✦</span>
               <div>
                 <h4>{title}</h4>
                 <p>{copy}</p>
               </div>
             </section>
           ))}
-        </div>
-        <div className="story-formula">
-          <span>THE IDEA IN ONE VIEW</span>
+          </div>
+        </details>
+        <details className="story-formula">
+          <summary>Show the method</summary>
           <pre>{s.math}</pre>
-        </div>
+        </details>
         <div className="story-actions">
           <button
             className="button secondary"
@@ -103,11 +110,7 @@ export default function Walkthrough({ go, classes = [] }) {
           >
             ← Previous stage
           </button>
-          {s.go && (
-            <button className="text-button" onClick={() => go(s.go)}>
-              Try this part of the project ↗
-            </button>
-          )}
+          <span className="stage-position">{index + 1} of {stages.length} stages</span>
           <button
             className="button"
             onClick={() => (index < 8 ? choose(index + 1) : go("Experiments"))}
@@ -116,29 +119,16 @@ export default function Walkthrough({ go, classes = [] }) {
           </button>
         </div>
       </article>
-      <div className="journey-bottom">
-        <div>
-          <b>You do not need to read everything at once.</b>
-          <p>
-            Jump between stages above, or try a live example and come back. Live
-            predictions are provisional; final results stay read-only.
-          </p>
-        </div>
-        <button
-          className="button secondary"
-          onClick={() => go("Crop Explorer")}
-        >
-          Try a crop example ↗
-        </button>
-      </div>
       <section className="reference-shelf">
         <div className="panel-head">
           <div>
-            <span className="eyebrow">GO DEEPER WHEN YOU WANT TO</span>
-            <h3>The project reference shelf</h3>
+            <h3>Research reference</h3>
           </div>
-          <span className="tag">ALL THE RESEARCH DETAILS</span>
         </div>
+        <details onToggle={(event) => setShowField(event.currentTarget.open)}>
+          <summary>3D field illustration</summary>
+          {showField && <Field motion={motion} />}
+        </details>
         <details>
           <summary>All seven inputs and all 22 crop classes</summary>
           <p>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { pct, num } from "../lib/format";
+import { pct, num, featureLabels } from "../lib/format";
 export function Icon({ name }) {
   const paths = {
     leaf: "M20 4C9 3 3 8 6 15c4 7 14 2 14-11ZM6 20 16 9",
@@ -13,6 +13,7 @@ export function Icon({ name }) {
   };
   return (
     <svg
+      aria-hidden="true"
       viewBox="0 0 24 24"
       width="20"
       height="20"
@@ -144,11 +145,25 @@ export function SetView({ labels = [] }) {
           </span>
         ))
       ) : (
-        <span className="empty">Empty set · abstain</span>
+        <span className="empty">No crops in the set</span>
       )}
     </div>
   );
 }
+const stopLabels = {
+  all_available_measurements_acquired: "All soil readings are available",
+  budget_exhausted: "The budget is spent",
+  no_affordable_measurements: "No more tests fit the budget",
+  confidence_reached: "The top crop reached the confidence cutoff",
+  no_positive_expected_utility: "No remaining test is expected to improve the crop set enough",
+  no_acquisition: "This policy buys no readings",
+  full_complete: "All planned soil tests are complete",
+  full_unaffordable: "The remaining tests exceed the budget",
+  static_complete: "The planned tests are complete",
+  planned_acquisition_unaffordable: "The next planned test exceeds the budget",
+  provisional_singleton: "Only one crop remains in the set",
+};
+
 export function Trace({ trace, classes = [] }) {
   const [step, setStep] = useState(0),
     [playing, play] = useState(false);
@@ -158,44 +173,48 @@ export function Trace({ trace, classes = [] }) {
   }, [trace]);
   useEffect(() => {
     if (!playing) return;
-    const id = setInterval(
-      () =>
-        setStep((s) => {
-          if (s >= trace.steps.length - 1) {
-            play(false);
-            return s;
-          }
-          return s + 1;
-        }),
-      1000,
-    );
-    return () => clearInterval(id);
-  }, [playing, trace]);
+    const id = setTimeout(() => {
+      const next = step + 1;
+      setStep(next);
+      if (next >= trace.steps.length - 1) play(false);
+    }, 1150);
+    return () => clearTimeout(id);
+  }, [playing, step, trace]);
   if (!trace) return null;
-  const s = trace.steps[step],
+  const s = trace.steps[Math.min(step, trace.steps.length - 1)],
     p = s.updated_prediction;
   return (
     <div className="trace">
       <p className="muted">
-        Recorded {trace.policy} · row {trace.metadata.row_id} ·{" "}
+        {trace.metadata.live ? "Live" : "Recorded"} {trace.policy} · row {trace.metadata.row_id} ·{" "}
         {trace.metadata.scenario} · budget {trace.metadata.budget} · seed{" "}
         {trace.seed}
       </p>
       <div className="trace-controls">
-        <button className="button small" onClick={() => play(!playing)}>
-          {playing ? "Pause" : "Play trace"}
+        <button className="button small" disabled={trace.steps.length < 2} onClick={() => {
+          if (!playing && step === trace.steps.length - 1) setStep(0);
+          play(!playing);
+        }}>
+          {playing ? "Pause" : "Play decisions"}
         </button>
-        <input
-          aria-label="Replay step"
-          type="range"
-          min="0"
-          max={trace.steps.length - 1}
-          value={step}
-          onChange={(e) => {
-            play(false);
-            setStep(+e.target.value);
-          }}
-        />
+        <div className="trace-scrubber">
+          <input
+            aria-label="Replay step"
+            aria-valuetext={`Step ${step + 1} of ${trace.steps.length}`}
+            type="range"
+            min="0"
+            max={trace.steps.length - 1}
+            value={step}
+            disabled={trace.steps.length < 2}
+            onChange={(e) => {
+              play(false);
+              setStep(+e.target.value);
+            }}
+          />
+          <span aria-hidden="true" className="trace-track">
+            <span style={{ "--trace-progress": step / Math.max(trace.steps.length - 1, 1) }} />
+          </span>
+        </div>
         <span>
           Step {step + 1}/{trace.steps.length}
         </span>
@@ -205,34 +224,37 @@ export function Trace({ trace, classes = [] }) {
           <button
             key={i}
             className={step === i ? "step selected" : "step"}
-            onClick={() => setStep(i)}
+            aria-current={step === i ? "step" : undefined}
+            onClick={() => { play(false); setStep(i); }}
           >
-            <small>0{i + 1}</small>
-            <b>{x.action || "Stop"}</b>
+            <small>Step {i + 1}</small>
+            <b>{featureLabels[x.action] || x.action || "Stop"}</b>
             <span>
               {x.purchase
                 ? "+" +
                   num(x.purchase.cost ?? x.purchase.acquisition_cost ?? 0, 2)
-                : x.stop_reason?.replaceAll("_", " ")}
+                : stopLabels[x.stop_reason] || x.stop_reason?.replaceAll("_", " ")}
             </span>
           </button>
         ))}
       </div>
-      <div className="trace-detail">
+      <div className="trace-detail result-reveal" key={step}>
         <div>
           <div className="eyebrow">PROVISIONAL SET AFTER THIS STEP</div>
           <SetView labels={p.set} />
           <p>
             {s.action
-              ? "Purchased " +
-                s.action +
-                " · only the selected measurements are revealed."
-              : s.stop_reason?.replaceAll("_", " ")}
+              ? "Purchased " + (featureLabels[s.action] || s.action) + "."
+              : stopLabels[s.stop_reason] || s.stop_reason?.replaceAll("_", " ")}
           </p>
           <div className="sensor-row">
             {s.updated_state.mask.map((x, i) => (
-              <span className={x ? "sensor observed" : "sensor"} key={i}>
+              <span
+                className={x ? `sensor observed${s.state.mask[i] ? "" : " just-revealed"}` : "sensor"}
+                key={i}
+              >
                 {["N", "P", "K", "Temp", "Humidity", "pH", "Rain"][i]}
+                {x && !s.state.mask[i] && <span className="sr-only"> newly measured</span>}
                 <b>
                   {x ? num(s.updated_state.observed_values[i], 1) : "hidden"}
                 </b>

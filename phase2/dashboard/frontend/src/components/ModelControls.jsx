@@ -31,7 +31,7 @@ export default function ModelControls() {
         }))}
       />
       <details className="advanced-settings">
-        <summary>Advanced model settings</summary>
+        <summary>Classifier and random seed</summary>
         <Select
           label="Gaussian classifier"
           value={model}

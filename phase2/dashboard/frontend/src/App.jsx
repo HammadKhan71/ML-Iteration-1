@@ -29,36 +29,16 @@ export default function App() {
   return (
     <DashboardContext.Provider value={controller}>
       <div className={"app glass-app " + (!motion ? "paused" : "")}>
-        <div className="ambient-orb orb-one" />
-        <div className="ambient-orb orb-two" />
         <Navigation />
-        <main>
-          <header className="context-header">
-            <div className="breadcrumb">
-              TERRA <span>/</span>{" "}
-              {
-                {
-                  Overview: "HOME",
-                  "Crop Explorer": "CROP EXPLORER",
-                  "Acquisition Simulator": "MEASUREMENT LAB",
-                  Experiments: "RESULTS",
-                  "Project Walkthrough": "PROJECT WALKTHROUGH",
-                  "Model Audit": "TECHNICAL AUDIT",
-                }[tab]
-              }
-            </div>
-            <span className="local-indicator">
-              <span className="dot" /> LOCAL · PRIVATE · CPU
-            </span>
-          </header>
-          <div className="content" key={tab}>
+        <main id="main-content" tabIndex={-1}>
+          <div className={tab === "Overview" ? "content home-content" : "content"} data-page={tab} key={tab}>
             {error && (
               <div className="error" role="alert">
                 {error}
               </div>
             )}
             {tab === "Project Walkthrough" && (
-              <Walkthrough go={setTab} classes={meta.classes} />
+              <Walkthrough go={setTab} classes={meta.classes} motion={motion} />
             )}
             {tab === "Overview" && <OverviewPage />}
             {tab === "Crop Explorer" && <ExplorerPage />}
@@ -66,17 +46,14 @@ export default function App() {
             {tab === "Experiments" && <ResultsPage />}
             {tab === "Model Audit" && <AuditPage />}
             <footer>
-              <span>TERRA / ML RESEARCH</span>
-              <span>
-                ROBUST CLASSIFICATION → CONFORMAL SETS → ADAPTIVE ACQUISITION
-              </span>
-              <span>LOCAL CPU</span>
+              <span>TERRA · Crop recommendation research</span>
+              <span>Group 75</span>
             </footer>
           </div>
         </main>
         {busy && (
-          <div className="working">
-            <span /> COMPUTING FROM RESEARCH ARTIFACTS
+          <div className="working" role="status">
+            <span /> Working…
           </div>
         )}
       </div>

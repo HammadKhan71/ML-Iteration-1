@@ -126,13 +126,11 @@ export default function Field({ active = 3, motion = true }) {
       scan.rotation.x = -Math.PI / 2;
       scan.position.y = 0.8;
       group.add(scan);
-      let mouse = { x: 0, y: 0 };
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      let mouseX = 0;
       const pointer = (e) => {
         const b = el.getBoundingClientRect();
-        mouse = {
-          x: (e.clientX - b.left) / b.width - 0.5,
-          y: (e.clientY - b.top) / b.height - 0.5,
-        };
+        mouseX = (e.clientX - b.left) / b.width - 0.5;
       };
       el.addEventListener("pointermove", pointer);
       observer = new ResizeObserver(() => {
@@ -141,31 +139,35 @@ export default function Field({ active = 3, motion = true }) {
         renderer.setSize(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        renderer.render(scene, camera);
       });
       observer.observe(el);
       let last = 0;
       const draw = (t) => {
         if (disposed) return;
+        if (!motion || reduceMotion.matches) return;
         frame = requestAnimationFrame(draw);
         if (t - last < 40) return;
         last = t;
-        const animate =
-          motion && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (animate) {
-          group.rotation.y =
-            -0.25 + Math.sin(t * 0.00012) * 0.08 + mouse.x * 0.12;
-          scan.position.z = Math.sin(t * 0.00035) * 4;
-          nodes.forEach((n, k) =>
-            n.scale.setScalar(1 + 0.12 * Math.sin(t * 0.001 + k)),
-          );
-        }
+        group.rotation.y =
+          -0.25 + Math.sin(t * 0.00012) * 0.08 + mouseX * 0.12;
+        scan.position.z = Math.sin(t * 0.00035) * 4;
+        nodes.forEach((n, k) =>
+          n.scale.setScalar(1 + 0.12 * Math.sin(t * 0.001 + k)),
+        );
         if (document.visibilityState === "visible")
           renderer.render(scene, camera);
       };
-      frame = requestAnimationFrame(draw);
+      const resume = () => {
+        cancelAnimationFrame(frame);
+        if (motion && !reduceMotion.matches) frame = requestAnimationFrame(draw);
+      };
+      reduceMotion.addEventListener("change", resume);
+      resume();
       return () => {
         disposed = true;
         cancelAnimationFrame(frame);
+        reduceMotion.removeEventListener("change", resume);
         observer.disconnect();
         el.removeEventListener("pointermove", pointer);
         scene.traverse((o) => {
@@ -199,7 +201,7 @@ export default function Field({ active = 3, motion = true }) {
         </div>
       )}
       <div className="field-label">
-        <span className="dot" /> ILLUSTRATIVE FIELD TWIN <span>07 SENSORS</span>
+        <span className="dot" /> Field illustration
       </div>
     </div>
   );

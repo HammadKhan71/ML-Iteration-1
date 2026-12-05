@@ -1,140 +1,121 @@
-import { useDashboard } from "../DashboardContext";
-import { Icon, Metric, Panel, Select, Trace } from "../components/ui";
-import { num, policyNames } from "../lib/format";
-import ModelControls from "../components/ModelControls";
-import Field from "../Field";
-export default function AcquisitionPage() {
-  const {
-    meta,
-    motion,
-    busy,
-    method,
-    setMethod,
-    target,
-    setTarget,
-    policy,
-    setPolicy,
-    cost,
-    setCost,
-    budget,
-    setBudget,
-    scenario,
-    setScenario,
-    initial,
-    setInitial,
-    episode,
-    replays,
-    replayKey,
-    setReplayKey,
-    replayResult,
-    setReplayResult,
-    run,
-    acquire,
-  } = useDashboard();
-  return (
-    <>
-      <div className="page-title">
-        <div>
-          <span className="eyebrow">
-            CONTRIBUTION 03 / SEQUENTIAL DECISIONS
-          </span>
-          <h1>Which soil test is worth it?</h1>
-          <p>
-            Weather first. Buy soil measurements only after the policy selects
-            an affordable action.
-          </p>
+  import { useDashboard } from "../DashboardContext";
+  import { Icon, Metric, Panel, Select, SetView, Trace } from "../components/ui";
+  import { num, policyNames } from "../lib/format";
+  import ModelControls from "../components/ModelControls";
+  import { api } from "../lib/api";
+  export default function AcquisitionPage() {
+    const {
+      meta,
+      busy,
+      method,
+      setMethod,
+      target,
+      setTarget,
+      policy,
+      setPolicy,
+      cost,
+      setCost,
+      budget,
+      setBudget,
+      scenario,
+      setScenario,
+      initial,
+      setInitial,
+      episode,
+      replays,
+      replayKey,
+      setReplayKey,
+      replayResult,
+      setReplayResult,
+      run,
+      acquire,
+    } = useDashboard();
+    return (
+      <>
+        <div className="page-title">
+          <div>
+            <h1>Measurement Lab</h1>
+            <p>
+              Start with weather readings. Give the model a budget and see whether buying a soil test narrows down the crop options.
+            </p>
+          </div>
         </div>
-        <span className="pill">SYNTHETIC COST UNITS</span>
-      </div>
-      <div className="task-guide">
-        <span>
-          <b>1</b> Pick an example
-        </span>
-        <span>
-          <b>2</b> Set your test budget
-        </span>
-        <span>
-          <b>3</b> Run and play the decisions
-        </span>
-      </div>
-      <div className="workbench">
-        <Panel title="Plan a measurement session" className="controls">
-          <ModelControls />
-          <Select
-            label="Acquisition policy"
-            value={policy}
-            onChange={setPolicy}
-            options={policyNames.map((x, i) => ({
-              value: "A" + i,
-              label: "A" + i + " · " + x,
-            }))}
-          />
-          <Select
-            label="Cost schedule"
-            value={cost}
-            onChange={(v) => {
-              setCost(v);
-              setBudget(meta.cost_schedules[v].budgets.at(-1));
-            }}
-            options={[
-              { value: "A", label: "A · Equal costs" },
-              { value: "B", label: "B · Relative costs" },
-              { value: "C", label: "C · NPK bundle" },
-            ]}
-          />
-          <Select
-            label="Budget"
-            value={budget}
-            onChange={(v) => setBudget(+v)}
-            options={meta.cost_schedules[cost].budgets}
-          />
-          <Select
-            label="Measurement quality"
-            value={scenario}
-            onChange={setScenario}
-            options={["clean", "noisy"]}
-          />
-          <details className="advanced-settings">
-            <summary>Advanced session options</summary>
-            <Select
-              label="Initial observation mask"
-              value={initial}
-              onChange={setInitial}
-              options={["weather", "weather_ph", "none", "full"]}
-            />
-            <Select
-              label="Provisional method"
-              value={method}
-              onChange={setMethod}
-              options={["global", "mondrian"]}
-            />
-            <Select
-              label="Provisional coverage (%)"
-              value={[90, 95].includes(+target) ? target : 90}
-              onChange={(v) => setTarget(+v)}
-              options={[90, 95]}
-            />
-          </details>
-          <small className="control-help">
-            Your budget is a maximum. The policy can stop early and spend less.
-            Costs here are simulated relative units.
-          </small>
-          <button className="button wide" disabled={busy} onClick={acquire}>
-            {busy
-              ? "Evaluating candidate outcomes…"
-              : "Find the next measurement"}
-            <Icon name="play" />
-          </button>
-          <small>
-            100 joint Monte Carlo outcomes/action. Empty-set penalty 23.
-            Confidence stop 0.8. Seeds reproduce physical readings and
-            decisions.
-          </small>
+        <div className="workbench">
+          <Panel title="Plan a measurement session" className="controls">
+            <fieldset className="bench-inputs" disabled={busy} aria-label="Measurement session settings">
+              <ModelControls />
+              <Select
+                label="Spending limit"
+                value={budget}
+                onChange={(v) => setBudget(+v)}
+                options={meta.cost_schedules[cost].budgets}
+              />
+              <small className="control-help">Costs are simulated. The model can stop early and spend less.</small>
+              <button className="button wide" disabled={busy} onClick={acquire}>
+                {busy ? "Running…" : "Run measurement session"}
+                <Icon name="play" />
+              </button>
+              <details className="advanced-settings">
+                <summary>Policy, costs and calibration</summary>
+              <Select
+                label="Acquisition policy"
+                value={policy}
+                onChange={setPolicy}
+                options={policyNames.map((x, i) => ({
+                  value: "A" + i,
+                  label: "A" + i + " · " + (i === 8 ? "Cost-aware crop set" : x),
+                }))}
+              />
+              <Select
+                label="Cost schedule"
+                value={cost}
+                onChange={(v) => {
+                  setCost(v);
+                  setBudget(meta.cost_schedules[v].budgets.at(-1));
+                }}
+                options={[
+                  { value: "A", label: "A · Equal costs" },
+                  { value: "B", label: "B · Relative costs" },
+                  { value: "C", label: "C · NPK bundle" },
+                ]}
+              />
+              <Select
+                label="Measurement quality"
+                value={scenario}
+                onChange={setScenario}
+                options={["clean", "noisy"]}
+              />
+              <Select
+                label="Readings available at the start"
+                value={initial}
+                onChange={setInitial}
+                options={[
+                  { value: "weather", label: "Weather only" },
+                  { value: "weather_ph", label: "Weather + pH" },
+                  { value: "none", label: "No readings" },
+                  { value: "full", label: "All readings" },
+                ]}
+              />
+              <Select
+                label="Provisional method"
+                value={method}
+                onChange={setMethod}
+                options={["global", "mondrian"]}
+              />
+              <Select
+                label="Provisional coverage (%)"
+                value={[90, 95].includes(+target) ? target : 90}
+                onChange={(v) => setTarget(+v)}
+                options={[90, 95]}
+              />
+              <small>100 simulated outcomes per action. Empty set penalty 23. Confidence cutoff 0.8.</small>
+            </details>
+          </fieldset>
         </Panel>
-        <div>
-          <Panel title="Acquisition timeline" tag="PROVISIONAL LIVE">
+        <div className="bench-results" aria-busy={busy}>
+          <Panel title="What the model measured" tag="Live example">
             {episode ? (
-              <>
+              <div className="result-reveal">
                 <div className="metrics compact">
                   <Metric
                     label="TOTAL COST"
@@ -147,38 +128,35 @@ export default function AcquisitionPage() {
                     detail="soil features"
                   />
                   <Metric
-                    label="TERMINAL SET"
+                    label="CANDIDATES LEFT"
                     value={episode.trace.terminal_set.length}
                     detail="candidate crops"
                   />
                 </div>
+                <SetView labels={episode.trace.terminal_set} />
                 <Trace trace={episode.trace} classes={meta.classes} />
                 <div className="result-footer">
-                  {episode.trace.stop_reason.replaceAll("_", " ")} ·
-                  evaluation-only correctness:{" "}
-                  {episode.evaluation_only.correct ? "correct" : "incorrect"}
+                  Top crop was {episode.evaluation_only.correct ? "correct" : "incorrect"} for this saved example.
                 </div>
-              </>
+              </div>
             ) : (
-              <div className="blank-state">
-                <Field motion={motion} />
+              <div className="blank-state" role="status">
+                <Icon name="lab" />
+                <h3>{busy ? "Evaluating soil tests…" : "Run your first session"}</h3>
                 <p>
-                  Choose an example and a budget, then click “Find the next
-                  measurement”. Play the timeline to see what was purchased and
-                  why.
+                  The default setup compares soil tests based on how much they could narrow the crop set per unit of cost.
                 </p>
               </div>
             )}
           </Panel>
-          <div className="disclosure">
-            Live settings are exploratory. Weather-plus-soil masks match the
-            provisional mixture; all-missing masks are a sensitivity outside it.
-            Final terminal thresholds are never fed back into policies.
-            Singleton loss can stop further acquisition even below confidence.
-          </div>
+          <details className="disclosure">
+            <summary>How live calibration and stopping work</summary>
+            <p>Live sets use thresholds calibrated on a development mixture of weather and soil masks. Starting with no readings falls outside that mixture. A single candidate can leave no worthwhile purchase even below the confidence cutoff. The frozen final results use a separate calibration.</p>
+          </details>
         </div>
       </div>
-      <Panel title="Replay the recorded research" tag="PROMPT 07 · DEVELOPMENT">
+      <details className="research-replay">
+        <summary>Replay a saved research session</summary>
         <div className="inline-controls">
           <Select
             label="Saved trace"
@@ -211,7 +189,7 @@ export default function AcquisitionPage() {
         {replays[replayKey] && (
           <Trace trace={replays[replayKey]} classes={meta.classes} />
         )}
-      </Panel>
+      </details>
     </>
   );
 }
