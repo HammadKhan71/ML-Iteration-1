@@ -1,0 +1,9 @@
+seed: 42
+missing_rates: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+noise_multipliers: [0.0, 0.05, 0.10, 0.20, 0.30, 0.50]
+mar_strength: 1.0
+mnar_strength: 1.0
+initial_observed: [temperature, humidity, rainfall]
+scenario_seeds: [42]
+combined_order: [climate_shift, gaussian_noise, missingness]
+near_duplicate_protocol: independent held-out feature-range split, planned separately
