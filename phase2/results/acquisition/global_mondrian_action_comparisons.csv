@@ -1,0 +1,793 @@
+row_id,scenario,model,target,policy,first_action_global,action_sequence_global,first_action_mondrian,action_sequence_mondrian,first_action_disagrees,sequence_disagrees
+1506,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,clean,M8_noise_aware,0.9,A6,K,"[""K""]",K,"[""K""]",False,False
+1506,clean,M8_noise_aware,0.9,A8,K,"[""K""]",K,"[""K""]",False,False
+1030,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1030,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+770,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,clean,M8_noise_aware,0.9,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P"", ""K""]",False,True
+770,clean,M8_noise_aware,0.9,A8,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P"", ""K""]",False,True
+240,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+240,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1819,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,clean,M8_noise_aware,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,clean,M8_noise_aware,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+2165,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,clean,M8_noise_aware,0.9,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P""]",False,False
+2165,clean,M8_noise_aware,0.9,A8,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P""]",False,False
+1983,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1983,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1219,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1219,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+2002,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+2002,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+341,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+341,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+826,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+826,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+182,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+182,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1104,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1104,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+581,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,clean,M8_noise_aware,0.9,A6,ph,"[""ph"", ""P"", ""K""]",ph,"[""ph"", ""P"", ""K""]",False,False
+581,clean,M8_noise_aware,0.9,A8,ph,"[""ph"", ""P"", ""K""]",ph,"[""ph"", ""P"", ""K""]",False,False
+636,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+636,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1481,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1481,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1694,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,clean,M8_noise_aware,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,clean,M8_noise_aware,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1740,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,clean,M8_noise_aware,0.9,A6,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+1740,clean,M8_noise_aware,0.9,A8,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+428,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+428,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+995,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+995,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+21,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+21,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1360,clean,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,clean,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1360,clean,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1506,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,noisy,M8_noise_aware,0.9,A6,ph,"[""ph""]",K,"[""K""]",True,True
+1506,noisy,M8_noise_aware,0.9,A8,ph,"[""ph""]",STOP,[],True,True
+1030,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1030,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+770,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,noisy,M8_noise_aware,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+770,noisy,M8_noise_aware,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+240,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+240,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1819,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,noisy,M8_noise_aware,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+2165,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+2165,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1983,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1983,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1219,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1219,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+2002,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,noisy,M8_noise_aware,0.9,A6,N,"[""N""]",N,"[""N""]",False,False
+2002,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+341,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+341,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+826,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+826,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+182,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+182,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1104,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1104,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+581,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+581,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+636,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+636,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1481,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1481,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1694,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,noisy,M8_noise_aware,0.9,A6,K,"[""K""]",K,"[""K""]",False,False
+1694,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1740,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1740,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+428,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+428,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+995,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+995,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+21,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+21,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1360,noisy,M8_noise_aware,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,noisy,M8_noise_aware,0.9,A6,STOP,[],STOP,[],False,False
+1360,noisy,M8_noise_aware,0.9,A8,STOP,[],STOP,[],False,False
+1506,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,clean,M4_GNB_marginal,0.9,A6,K,"[""K""]",K,"[""K""]",False,False
+1506,clean,M4_GNB_marginal,0.9,A8,K,"[""K""]",K,"[""K""]",False,False
+1030,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1030,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+770,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,clean,M4_GNB_marginal,0.9,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P"", ""K""]",False,True
+770,clean,M4_GNB_marginal,0.9,A8,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P"", ""K""]",False,True
+240,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+240,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1819,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,clean,M4_GNB_marginal,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,clean,M4_GNB_marginal,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+2165,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,clean,M4_GNB_marginal,0.9,A6,ph,"[""ph"", ""P""]",STOP,[],True,True
+2165,clean,M4_GNB_marginal,0.9,A8,ph,"[""ph"", ""P""]",STOP,[],True,True
+1983,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1983,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1219,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1219,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+2002,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+2002,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+341,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+341,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+826,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+826,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+182,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+182,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1104,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1104,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+581,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,clean,M4_GNB_marginal,0.9,A6,ph,"[""ph"", ""P"", ""K""]",ph,"[""ph"", ""P"", ""K""]",False,False
+581,clean,M4_GNB_marginal,0.9,A8,ph,"[""ph"", ""P"", ""K""]",ph,"[""ph"", ""P"", ""K""]",False,False
+636,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+636,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1481,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1481,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1694,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,clean,M4_GNB_marginal,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,clean,M4_GNB_marginal,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1740,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,clean,M4_GNB_marginal,0.9,A6,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+1740,clean,M4_GNB_marginal,0.9,A8,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+428,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+428,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+995,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+995,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+21,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+21,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1360,clean,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,clean,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1360,clean,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1506,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,noisy,M4_GNB_marginal,0.9,A6,K,"[""K""]",K,"[""K""]",False,False
+1506,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1030,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1030,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+770,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,noisy,M4_GNB_marginal,0.9,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P""]",False,False
+770,noisy,M4_GNB_marginal,0.9,A8,STOP,[],ph,"[""ph""]",True,True
+240,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+240,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1819,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,noisy,M4_GNB_marginal,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+2165,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,noisy,M4_GNB_marginal,0.9,A6,P,"[""P""]",P,"[""P""]",False,False
+2165,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1983,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1983,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1219,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1219,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+2002,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,noisy,M4_GNB_marginal,0.9,A6,ph,"[""ph"", ""N""]",ph,"[""ph"", ""N""]",False,False
+2002,noisy,M4_GNB_marginal,0.9,A8,ph,"[""ph"", ""N""]",ph,"[""ph"", ""N""]",False,False
+341,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+341,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+826,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+826,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+182,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+182,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1104,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1104,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+581,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+581,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+636,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+636,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1481,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,noisy,M4_GNB_marginal,0.9,A6,K,"[""K""]",K,"[""K""]",False,False
+1481,noisy,M4_GNB_marginal,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,noisy,M4_GNB_marginal,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1740,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,noisy,M4_GNB_marginal,0.9,A6,ph,"[""ph"", ""K"", ""P""]",ph,"[""ph"", ""K"", ""P""]",False,False
+1740,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+428,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+428,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+995,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+995,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+21,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+21,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1360,noisy,M4_GNB_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,noisy,M4_GNB_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1360,noisy,M4_GNB_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1506,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,clean,M4_GNB_marginal,0.95,A6,K,"[""K""]",ph,"[""ph""]",True,True
+1506,clean,M4_GNB_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1030,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1030,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+770,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,clean,M4_GNB_marginal,0.95,A6,ph,"[""ph"", ""P""]",ph,"[""ph""]",False,True
+770,clean,M4_GNB_marginal,0.95,A8,ph,"[""ph"", ""P""]",ph,"[""ph""]",False,True
+240,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+240,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1819,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,clean,M4_GNB_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,clean,M4_GNB_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+2165,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+2165,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1983,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1983,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1219,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1219,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+2002,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+2002,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+341,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+341,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+826,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+826,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+182,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+182,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1104,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1104,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+581,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+581,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+636,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+636,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1481,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1481,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1694,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,clean,M4_GNB_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,clean,M4_GNB_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1740,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,clean,M4_GNB_marginal,0.95,A6,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+1740,clean,M4_GNB_marginal,0.95,A8,ph,"[""ph"", ""K""]",ph,"[""ph""]",False,True
+428,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+428,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+995,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+995,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+21,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+21,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1360,clean,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,clean,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1360,clean,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1506,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,noisy,M4_GNB_marginal,0.95,A6,K,"[""K""]",K,"[""K""]",False,False
+1506,noisy,M4_GNB_marginal,0.95,A8,K,"[""K""]",K,"[""K""]",False,False
+1030,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1030,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+770,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,noisy,M4_GNB_marginal,0.95,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P""]",False,False
+770,noisy,M4_GNB_marginal,0.95,A8,ph,"[""ph"", ""P"", ""K""]",ph,"[""ph"", ""P"", ""K""]",False,False
+240,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+240,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1819,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,noisy,M4_GNB_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,noisy,M4_GNB_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+2165,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,noisy,M4_GNB_marginal,0.95,A6,P,"[""P""]",P,"[""P""]",False,False
+2165,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1983,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1983,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1219,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1219,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+2002,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,noisy,M4_GNB_marginal,0.95,A6,ph,"[""ph"", ""N""]",ph,"[""ph"", ""N""]",False,False
+2002,noisy,M4_GNB_marginal,0.95,A8,ph,"[""ph"", ""N""]",ph,"[""ph""]",False,True
+341,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+341,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+826,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+826,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+182,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+182,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1104,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1104,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+581,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+581,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+636,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+636,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1481,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,noisy,M4_GNB_marginal,0.95,A6,K,"[""K""]",K,"[""K""]",False,False
+1481,noisy,M4_GNB_marginal,0.95,A8,K,"[""K""]",K,"[""K""]",False,False
+1694,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,noisy,M4_GNB_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,noisy,M4_GNB_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1740,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,noisy,M4_GNB_marginal,0.95,A6,ph,"[""ph"", ""K"", ""P""]",ph,"[""ph"", ""K"", ""P""]",False,False
+1740,noisy,M4_GNB_marginal,0.95,A8,ph,"[""ph"", ""P""]",ph,"[""ph"", ""K"", ""P""]",False,True
+428,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+428,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+995,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+995,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+21,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+21,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1360,noisy,M4_GNB_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,noisy,M4_GNB_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1360,noisy,M4_GNB_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1506,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,clean,M7_full_marginal,0.9,A6,K,"[""K""]",K,"[""K""]",False,False
+1506,clean,M7_full_marginal,0.9,A8,K,"[""K""]",K,"[""K""]",False,False
+1030,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1030,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+770,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,clean,M7_full_marginal,0.9,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P"", ""K""]",False,True
+770,clean,M7_full_marginal,0.9,A8,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P"", ""K""]",False,True
+240,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+240,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1819,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,clean,M7_full_marginal,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,clean,M7_full_marginal,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+2165,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,clean,M7_full_marginal,0.9,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P""]",False,False
+2165,clean,M7_full_marginal,0.9,A8,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P""]",False,False
+1983,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1983,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1219,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1219,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+2002,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+2002,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+341,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+341,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+826,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+826,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+182,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+182,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1104,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1104,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+581,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,clean,M7_full_marginal,0.9,A6,ph,"[""ph"", ""P"", ""K""]",ph,"[""ph"", ""P"", ""K""]",False,False
+581,clean,M7_full_marginal,0.9,A8,ph,"[""ph"", ""P"", ""K""]",ph,"[""ph"", ""P"", ""K""]",False,False
+636,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+636,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1481,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1481,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1694,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,clean,M7_full_marginal,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,clean,M7_full_marginal,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1740,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,clean,M7_full_marginal,0.9,A6,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+1740,clean,M7_full_marginal,0.9,A8,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+428,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+428,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+995,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+995,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+21,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+21,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1360,clean,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,clean,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1360,clean,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1506,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,noisy,M7_full_marginal,0.9,A6,K,"[""K""]",K,"[""K""]",False,False
+1506,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1030,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1030,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+770,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,noisy,M7_full_marginal,0.9,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P""]",False,False
+770,noisy,M7_full_marginal,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+240,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+240,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1819,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,noisy,M7_full_marginal,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+2165,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,noisy,M7_full_marginal,0.9,A6,P,"[""P""]",P,"[""P""]",False,False
+2165,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1983,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1983,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1219,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1219,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+2002,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,noisy,M7_full_marginal,0.9,A6,ph,"[""ph"", ""K"", ""P""]",ph,"[""ph"", ""K"", ""P""]",False,False
+2002,noisy,M7_full_marginal,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+341,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+341,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+826,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+826,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+182,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+182,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1104,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1104,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+581,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+581,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+636,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+636,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1481,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,noisy,M7_full_marginal,0.9,A6,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+1481,noisy,M7_full_marginal,0.9,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,noisy,M7_full_marginal,0.9,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1740,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,noisy,M7_full_marginal,0.9,A6,ph,"[""ph"", ""K"", ""P""]",ph,"[""ph"", ""K"", ""P""]",False,False
+1740,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+428,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+428,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+995,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+995,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+21,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+21,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1360,noisy,M7_full_marginal,0.9,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,noisy,M7_full_marginal,0.9,A6,STOP,[],STOP,[],False,False
+1360,noisy,M7_full_marginal,0.9,A8,STOP,[],STOP,[],False,False
+1506,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1506,clean,M7_full_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1506,clean,M7_full_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1030,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1030,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1030,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+770,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+770,clean,M7_full_marginal,0.95,A6,ph,"[""ph"", ""P""]",ph,"[""ph""]",False,True
+770,clean,M7_full_marginal,0.95,A8,ph,"[""ph"", ""P""]",ph,"[""ph""]",False,True
+240,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+240,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+240,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1819,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1819,clean,M7_full_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,clean,M7_full_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+2165,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+2165,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+2165,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1983,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1983,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1983,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1219,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1219,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1219,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+2002,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+2002,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+2002,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+341,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+341,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+341,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+826,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+826,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+826,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+182,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+182,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+182,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1104,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1104,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1104,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+581,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+581,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+581,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+636,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+636,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+636,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1481,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1481,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1481,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1694,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1694,clean,M7_full_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,clean,M7_full_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1740,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1740,clean,M7_full_marginal,0.95,A6,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+1740,clean,M7_full_marginal,0.95,A8,ph,"[""ph"", ""K""]",ph,"[""ph""]",False,True
+428,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+428,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+428,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+995,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+995,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+995,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+21,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+21,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+21,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1360,clean,M7_full_marginal,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1360,clean,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1360,clean,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1506,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,noisy,M7_full_marginal,0.95,A6,K,"[""K""]",K,"[""K""]",False,False
+1506,noisy,M7_full_marginal,0.95,A8,K,"[""K""]",K,"[""K""]",False,False
+1030,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1030,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+770,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,noisy,M7_full_marginal,0.95,A6,ph,"[""ph"", ""P""]",ph,"[""ph"", ""P""]",False,False
+770,noisy,M7_full_marginal,0.95,A8,ph,"[""ph"", ""P"", ""K""]",ph,"[""ph"", ""P"", ""K""]",False,False
+240,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+240,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1819,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,noisy,M7_full_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,noisy,M7_full_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+2165,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,noisy,M7_full_marginal,0.95,A6,P,"[""P""]",P,"[""P""]",False,False
+2165,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1983,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1983,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1219,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1219,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+2002,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,noisy,M7_full_marginal,0.95,A6,ph,"[""ph"", ""K"", ""P""]",ph,"[""ph"", ""K"", ""P""]",False,False
+2002,noisy,M7_full_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+341,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+341,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+826,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+826,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+182,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+182,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1104,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1104,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+581,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+581,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+636,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+636,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1481,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,noisy,M7_full_marginal,0.95,A6,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+1481,noisy,M7_full_marginal,0.95,A8,K,"[""K""]",K,"[""K""]",False,False
+1694,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,noisy,M7_full_marginal,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,noisy,M7_full_marginal,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1740,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,noisy,M7_full_marginal,0.95,A6,ph,"[""ph"", ""K"", ""P""]",ph,"[""ph"", ""K"", ""P""]",False,False
+1740,noisy,M7_full_marginal,0.95,A8,ph,"[""ph"", ""K"", ""P""]",ph,"[""ph"", ""K"", ""P""]",False,False
+428,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+428,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+995,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+995,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+21,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+21,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1360,noisy,M7_full_marginal,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,noisy,M7_full_marginal,0.95,A6,STOP,[],STOP,[],False,False
+1360,noisy,M7_full_marginal,0.95,A8,STOP,[],STOP,[],False,False
+1506,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1506,clean,M8_noise_aware,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1506,clean,M8_noise_aware,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1030,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1030,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1030,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+770,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+770,clean,M8_noise_aware,0.95,A6,ph,"[""ph"", ""P""]",ph,"[""ph""]",False,True
+770,clean,M8_noise_aware,0.95,A8,ph,"[""ph"", ""P""]",ph,"[""ph""]",False,True
+240,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+240,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+240,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1819,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1819,clean,M8_noise_aware,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,clean,M8_noise_aware,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+2165,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+2165,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+2165,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1983,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1983,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1983,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1219,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1219,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1219,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+2002,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+2002,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+2002,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+341,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+341,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+341,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+826,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+826,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+826,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+182,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+182,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+182,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1104,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1104,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1104,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+581,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+581,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+581,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+636,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+636,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+636,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1481,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1481,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1481,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1694,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1694,clean,M8_noise_aware,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,clean,M8_noise_aware,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+1740,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1740,clean,M8_noise_aware,0.95,A6,ph,"[""ph"", ""K""]",ph,"[""ph"", ""K""]",False,False
+1740,clean,M8_noise_aware,0.95,A8,ph,"[""ph"", ""K""]",ph,"[""ph""]",False,True
+428,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+428,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+428,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+995,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+995,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+995,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+21,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+21,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+21,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1360,clean,M8_noise_aware,0.95,A5,K,"[""K"", ""ph""]",K,"[""K"", ""ph""]",False,False
+1360,clean,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1360,clean,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1506,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1506,noisy,M8_noise_aware,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1506,noisy,M8_noise_aware,0.95,A8,STOP,[],ph,"[""ph""]",True,True
+1030,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1030,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1030,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+770,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+770,noisy,M8_noise_aware,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+770,noisy,M8_noise_aware,0.95,A8,ph,"[""ph""]",ph,"[""ph""]",False,False
+240,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+240,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+240,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1819,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1819,noisy,M8_noise_aware,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1819,noisy,M8_noise_aware,0.95,A8,STOP,[],ph,"[""ph""]",True,True
+2165,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2165,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+2165,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1983,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1983,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1983,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1219,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1219,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1219,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+2002,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+2002,noisy,M8_noise_aware,0.95,A6,ph,"[""ph"", ""N""]",ph,"[""ph"", ""N""]",False,False
+2002,noisy,M8_noise_aware,0.95,A8,STOP,[],ph,"[""ph"", ""P""]",True,True
+341,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+341,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+341,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+826,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+826,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+826,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+182,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+182,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+182,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1104,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1104,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1104,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+581,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+581,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+581,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+636,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+636,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+636,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1481,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1481,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1481,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1694,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1694,noisy,M8_noise_aware,0.95,A6,ph,"[""ph""]",ph,"[""ph""]",False,False
+1694,noisy,M8_noise_aware,0.95,A8,STOP,[],ph,"[""ph""]",True,True
+1740,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1740,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1740,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+428,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+428,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+428,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+995,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+995,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+995,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+21,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+21,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+21,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False
+1360,noisy,M8_noise_aware,0.95,A5,K,"[""K"", ""P"", ""ph""]",K,"[""K"", ""P"", ""ph""]",False,False
+1360,noisy,M8_noise_aware,0.95,A6,STOP,[],STOP,[],False,False
+1360,noisy,M8_noise_aware,0.95,A8,STOP,[],STOP,[],False,False

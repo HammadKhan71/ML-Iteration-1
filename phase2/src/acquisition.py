@@ -134,14 +134,19 @@ class MeasurementEnvironment:
             a=np.zeros(7) if value is None else np.broadcast_to(np.asarray(value,dtype=float),(7,)).copy()
             if not np.isfinite(a).all() or (a<0).any(): raise ValueError('Invalid variance')
             return a
-        iv,fv=variance(initial_variance),variance(future_variance)
+        iv=variance(initial_variance)
+        fv=iv.copy() if future_variance is None else variance(future_variance)
         self.__reference=reference.copy()
-        self.__initial_values=reference+np.random.default_rng(stable_seed(seed,'initial')).normal(size=7)*np.sqrt(iv)
-        self.__future_values=reference+np.random.default_rng(stable_seed(seed,'future')).normal(size=7)*np.sqrt(fv)
+        self.__actual_initial_variance=iv.copy()
+        self.__actual_future_variance=fv.copy()
+        self.__initial_error=np.random.default_rng(stable_seed(seed,'initial')).normal(size=7)*np.sqrt(iv)
+        self.__future_error=np.random.default_rng(stable_seed(seed,'future')).normal(size=7)*np.sqrt(fv)
+        self.__initial_values=reference+self.__initial_error
+        self.__future_values=reference+self.__future_error
         self.__values=np.where(initial_mask,self.__initial_values,np.nan)
         self.__mask=initial_mask.copy()
         self.__assumed_initial=iv.copy() if assumed_initial is None else variance(assumed_initial)
-        self.__assumed_future=fv.copy() if assumed_future is None else variance(assumed_future)
+        self.__assumed_future=(self.__assumed_initial.copy() if future_variance is None else fv.copy()) if assumed_future is None else variance(assumed_future)
         self.__observed_variance=np.where(initial_mask,self.__assumed_initial,0.)
         self.__costs=costs
         self.initial_budget=float(budget)

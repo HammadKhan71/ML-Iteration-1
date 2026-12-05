@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "ordinary_trace_labels_absent": true,
+  "spy_test": "test_public_state_and_policy_spy_isolate_hidden_values_and_labels",
+  "label_spy_test": "test_ordinary_episode_harness_does_not_read_true_label",
+  "oracle_test": "test_oracle_isolation_and_optimistic_reference_replay",
+  "data_access_test": "test_actual_development_roles_and_provisional_isolation",
+  "note": "Tests enforce an application interface boundary, not a hostile Python-process security sandbox"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "episodes": 188,
+  "policies": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9"
+  ],
+  "replays": 10,
+  "labels_in_policy": false,
+  "note": "Empty/singleton and unaffordable analytical cases additionally covered by unit tests"
+}

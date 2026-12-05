@@ -1,0 +1,13 @@
+scenario,method,empty_penalty,episodes,accuracy,coverage,mean_size,empty_rate,cost
+clean,global,23.0,4,1.0,1.0,1.0,0.0,1.75
+clean,global,44.0,4,1.0,1.0,1.0,0.0,1.75
+clean,global,100.0,4,1.0,1.0,1.0,0.0,1.75
+clean,mondrian,23.0,4,1.0,1.0,1.0,0.0,2.5
+clean,mondrian,44.0,4,1.0,1.0,1.0,0.0,2.5
+clean,mondrian,100.0,4,1.0,1.0,1.0,0.0,2.5
+noisy,global,23.0,4,1.0,1.0,1.0,0.0,0.5
+noisy,global,44.0,4,1.0,1.0,1.0,0.0,0.5
+noisy,global,100.0,4,1.0,1.0,1.0,0.0,0.5
+noisy,mondrian,23.0,4,1.0,1.0,1.0,0.0,0.25
+noisy,mondrian,44.0,4,1.0,1.0,1.0,0.0,0.25
+noisy,mondrian,100.0,4,1.0,1.0,1.0,0.0,0.25

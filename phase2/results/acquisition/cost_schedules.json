@@ -1,0 +1,59 @@
+{
+  "schedules": {
+    "A": {
+      "individual": {
+        "N": 1,
+        "P": 1,
+        "K": 1,
+        "ph": 1
+      },
+      "bundle": null,
+      "budgets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "B": {
+      "individual": {
+        "N": 4,
+        "P": 3,
+        "K": 3,
+        "ph": 1
+      },
+      "bundle": null,
+      "budgets": [
+        0,
+        1,
+        4,
+        7,
+        11
+      ]
+    },
+    "C": {
+      "individual": {
+        "N": 4,
+        "P": 3,
+        "K": 3,
+        "ph": 1
+      },
+      "bundle": 7,
+      "budgets": [
+        0,
+        1,
+        3,
+        5,
+        8
+      ]
+    }
+  },
+  "overlap_rule": "cost_7_times_sum_individual_costs_of_new_NPK_divided_by_10",
+  "units": "synthetic relative units",
+  "full_cost_weather_start": {
+    "A": 4,
+    "B": 11,
+    "C": 8
+  }
+}

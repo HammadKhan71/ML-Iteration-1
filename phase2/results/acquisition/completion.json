@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "scope": "Prompt07 implementation and LIMITED development pilot only",
+  "tests_passed": 114,
+  "policy_ids": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9"
+  ],
+  "primary_pilot_episodes": 6600,
+  "model_method_sensitivity_episodes": 1452,
+  "extra_sensitivity_episodes": 56,
+  "unique_pilot_records": 22,
+  "static_subset_rows": 5760,
+  "figures": 8,
+  "pilot_wall_seconds": 133.38539780001884,
+  "report_seconds": 32.031552000000374,
+  "final_calibration_used": false,
+  "locked_test_used": false,
+  "full_E6_E7_run": false,
+  "sampling_mathematically_verified": true,
+  "ready_for_final_integrated_validation": true
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "policy": "A0",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A1",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A2",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A3",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A4",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A5",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A6",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A7",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A8",
+    "same_seed_replay": true
+  },
+  {
+    "policy": "A9",
+    "same_seed_replay": true
+  }
+]

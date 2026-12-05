@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "analytical synthetic fixture, not agricultural evaluation",
+  "conditional_mean_max_abs_error": 0.0,
+  "conditional_covariance_max_abs_error": 0.0,
+  "mixture_moment_samples": 80000,
+  "mixture_mean_max_abs_error": 0.0057904093521436995,
+  "mixture_covariance_max_abs_error": 0.005470457095012149,
+  "class_1_fraction": 0.7512625,
+  "expected_class_1_fraction": 0.75,
+  "joint_conditional_covariance": [
+    [
+      1.9333333333333333,
+      0.5666666666666667
+    ],
+    [
+      0.5666666666666667,
+      2.1333333333333333
+    ]
+  ],
+  "empirical_mixture_covariance": [
+    [
+      2.376492054150376,
+      0.8758939986873009
+    ],
+    [
+      0.8758939986873009,
+      2.712078222540917
+    ]
+  ]
+}

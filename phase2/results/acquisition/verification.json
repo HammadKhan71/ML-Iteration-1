@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "source_sha256": "54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e",
+  "tests_passed": 114,
+  "traces_audited": 8052,
+  "shared_physical_measurements_verified": true,
+  "shared_A6_A7_A8_candidate_tables_verified": true,
+  "duplicate_and_budget_accounting_verified": true,
+  "ordinary_label_isolation_spy_passed": true,
+  "hidden_value_isolation_spy_passed": true,
+  "saved_trace_replays": [
+    {
+      "policy": "A0",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A1",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A2",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A3",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A4",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A5",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A6",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A7",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A8",
+      "saved_trace_replay": true
+    },
+    {
+      "policy": "A9",
+      "saved_trace_replay": true
+    }
+  ],
+  "provisional_thresholds": 24,
+  "static_subset_rows": 5760,
+  "unique_pilot_rows": 22,
+  "final_calibration_used": false,
+  "locked_test_used": false,
+  "figures": 8,
+  "final_source_hashes": {
+    "src\\acquisition.py": "c6542a09b1d86541c3cbf4a167e0ab1c99f993e568ab4f28a0f5a2fcfaf63c05",
+    "src\\acquisition_oracle.py": "186f41e8d44540f3540d672a8b1aba29d617d62469beafda2d88ea17a5526d63",
+    "experiments\\e07_acquisition.py": "ac8d98ca7f6038e8721d0756459ca2920262de3ee65dabe27468fc5aed3061e2",
+    "experiments\\e07_report.py": "2039143f42a7d0bb90645b4934d66f2ccd42d4f0eb4bce836dab1cbff8824857",
+    "tests\\test_acquisition.py": "15f18f18200875146f23266d0b17ec851d4e9190428eb0e024c9e08fcedb2605"
+  },
+  "selected_shrinkage_verified": 0.5,
+  "measured_report_outputs_refreshed": true,
+  "cost_schedule_definitions_saved": true,
+  "controlled_model_comparison_table_saved": true
+}

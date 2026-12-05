@@ -1,0 +1,9 @@
+{
+  "conditional_sampler": "conditional_sampling_verification.json",
+  "analytic_checks_passed": true,
+  "empty_set_penalty": 23,
+  "class_count": 22,
+  "empty_loss_exceeds_every_nonempty_cardinality": true,
+  "budget_and_duplicate_accounting": "Audited across all saved traces in verification.json",
+  "mathematical_unit_tests": "test_results.xml"
+}

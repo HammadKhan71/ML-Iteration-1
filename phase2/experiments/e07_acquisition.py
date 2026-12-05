@@ -114,7 +114,7 @@ def verify_inputs(models):
 
 def prepare(cfg,dev,fit,models,roles,digest):
     OUT.mkdir(parents=True,exist_ok=True)
-    path=OUT/'experiment_registry.json'
+    registry_path=OUT/'experiment_registry.json'
     registry={'stage':'Prompt07 implementation and limited pilot','config':cfg,'roles':roles,
         'source_sha256':digest,'fitted_model_sha256':sha(P2/'results/gaussian/fitted_models.joblib'),
         'final_calibration_used':False,'locked_test_used':False,'development_previously_examined':True,
@@ -123,9 +123,9 @@ def prepare(cfg,dev,fit,models,roles,digest):
         'oracle':'Privileged label and realized future measurements; isolated optimistic reference',
         'calibration':'121 original records, one balanced random soil-subset mask per row; no replicated-score pooling',
         'candidate_configuration_frozen_before_pilot':False}
-    if path.exists() and json.loads(path.read_text())['config']!=cfg:
+    if registry_path.exists() and json.loads(registry_path.read_text())['config']!=cfg:
         raise ValueError('Predeclared acquisition configuration changed')
-    write_json(path,registry)
+    write_json(registry_path,registry)
     write_json(OUT/'roles.json',roles)
     write_json(OUT/'resolved_config.json',cfg)
     scales=fit[FEATURES].std(ddof=1).to_numpy()
@@ -215,7 +215,7 @@ def prepare(cfg,dev,fit,models,roles,digest):
     write_json(OUT/'candidate_freeze.json',freeze)
     registry['candidate_configuration_frozen_before_pilot']=True
     registry['provisional_threshold_artifacts']=len(freeze['threshold_hashes'])
-    write_json(path,registry)
+    write_json(registry_path,registry)
 
 
 def make_policy(name,engine,env,cfg,scenario,cost_name,budget,choices,confidence,true_label=None):
@@ -307,21 +307,25 @@ def mc_pilot(cfg,dev,models,roles,scales):
             state=env.public_state()
             for rep in cfg['mc_replicates']:
                 seed=stable_seed(rep,int(row_id),'mc_sensitivity')
-                by_count={}
+                by_count={};timings={}
                 for count in cfg['mc_sensitivity']:
                     t=time.perf_counter();candidates=engine.candidates(state,count,seed);elapsed=time.perf_counter()-t
                     by_count[count]=candidates
+                    timings[count]=elapsed
+                for count,candidates in by_count.items():
                     for policy in ['A6','A8']:
                         best=pick_candidate(candidates,policy+'_utility')
-                        reference=pick_candidate(engine.candidates(state,256,seed),policy+'_utility')
+                        reference=pick_candidate(by_count[256],policy+'_utility')
+                        selected=best['action'] if best[policy+'_utility']>cfg['positive_utility_tolerance'] else 'STOP'
+                        ref_selected=reference['action'] if reference[policy+'_utility']>cfg['positive_utility_tolerance'] else 'STOP'
                         for item in candidates:
-                            ref=next(r for r in engine.candidates(state,256,seed) if r['action']==item['action'])
+                            ref=next(r for r in by_count[256] if r['action']==item['action'])
                             rows.append({'row_id':row_id,'scenario':scenario,'replicate':rep,'samples':count,
                                 'policy':policy,'action':item['action'],'utility':item[policy+'_utility'],
                                 'reference_utility_256':ref[policy+'_utility'],
-                                'selected_action':best['action'],'reference_action_256':reference['action'],
-                                'action_agreement_256':best['action']==reference['action'],
-                                'candidate_batch_seconds':elapsed,'primary_n':cfg['monte_carlo_samples']})
+                                'selected_action':selected,'reference_action_256':ref_selected,
+                                'action_agreement_256':selected==ref_selected,
+                                'candidate_batch_seconds':timings[count],'primary_n':cfg['monte_carlo_samples']})
     pd.DataFrame(rows).to_csv(OUT/'monte_carlo_sensitivity.csv',index=False)
     write_json(OUT/'mc_profile.json',{'status':'passed','states':2*cfg['mc_pilot_records'],
         'counts':cfg['mc_sensitivity'],'primary_count_retained':100,'rows':len(rows)})
@@ -331,6 +335,8 @@ def mc_pilot(cfg,dev,models,roles,scales):
 def pilot(cfg,dev,models,roles,scales,choices,confidence):
     if json.loads((OUT/'smoke_verification.json').read_text())['status']!='passed': raise ValueError('Smoke verification required')
     if json.loads((OUT/'mc_profile.json').read_text())['status']!='passed': raise ValueError('MC runtime/correctness pilot required')
+    if json.loads((OUT/'conditional_sampling_verification.json').read_text())['status']!='passed':
+        raise ValueError('Analytical conditional sampler verification required before expansion')
     profiles=[]
     # A6/A8 share exactly the same engine, conditional sampler, draws, costs and stopping settings.
     variants=[(cfg['primary_model'],'global',.9,'primary')]
@@ -359,6 +365,39 @@ def pilot(cfg,dev,models,roles,scales,choices,confidence):
                 print(f'Pilot {kind} {model} {method} {target} {scenario}: {episodes} episodes',flush=True)
     pd.DataFrame(all_rows).to_csv(OUT/'pilot_episode_evaluation.csv',index=False)
     pd.DataFrame(profiles).to_csv(OUT/'runtime_benchmarks.csv',index=False)
+    extra=[]
+    with gzip.open(OUT/'sensitivity_traces.jsonl.gz','wt',encoding='utf-8') as handle:
+        for scenario in cfg['pilot_scenarios']:
+            for method in ['global','mondrian']:
+                for penalty in cfg['penalty_sensitivity']:
+                    engine=get_engine(models,cfg['primary_model'],method,.9,scenario,penalty)
+                    for row_id in roles['pilot'][:4]:
+                        trace=run_one(dev,row_id,engine,'A8',cfg,roles,scenario,'B',7,scales,choices,confidence)
+                        trace['metadata']['variant']='empty_penalty';trace['metadata']['empty_penalty']=penalty
+                        handle.write(json.dumps(trace,allow_nan=False)+'\n')
+                        row=summary_row(trace,dev.loc[row_id,'label']);row.pop('physical_spec');extra.append(row)
+        for mask_name in ['none','weather_ph']:
+            engine=get_engine(models,cfg['primary_model'],'global',.9,'noisy')
+            for row_id in roles['pilot'][:4]:
+                trace=run_one(dev,row_id,engine,'A8',cfg,roles,'noisy','B',7,scales,choices,confidence,
+                    mask_name=mask_name,physical_spec=cfg['scenarios']['shifted_noisy'])
+                trace['metadata']['variant']='shifted_initial_mask'
+                handle.write(json.dumps(trace,allow_nan=False)+'\n')
+                row=summary_row(trace,dev.loc[row_id,'label']);row.pop('physical_spec');extra.append(row)
+    pd.DataFrame(extra).to_csv(OUT/'limited_sensitivities.csv',index=False)
+    # Cold decision timing prevents shared-candidate caching from making A8 look
+    # computationally cheaper simply because A6 was run first.
+    cold=[]
+    for scenario in cfg['pilot_scenarios']:
+        for row_id in roles['pilot'][:4]:
+            for name in ['A6','A7','A8']:
+                engine=get_engine(models,cfg['primary_model'],'global',.9,scenario)
+                env=environment(dev,row_id,'pilot',cfg['scenarios'][scenario],schedule(cfg,'B'),7,scales,cfg['seed'])
+                policy=make_policy(name,engine,env,cfg,scenario,'B',7,choices,confidence)
+                t=time.perf_counter();decision=policy.decide(env.public_state(),stable_seed(42,int(row_id),'cold'),0)
+                cold.append({'row_id':row_id,'scenario':scenario,'policy':name,'cold_seconds':time.perf_counter()-t,
+                    'action':decision['action'],'stop_reason':decision['stop_reason'],'candidate_cache_initially_empty':True})
+    pd.DataFrame(cold).to_csv(OUT/'cold_decision_runtime.csv',index=False)
 
 
 def main():
@@ -376,6 +415,13 @@ def main():
         registry=json.loads((OUT/'experiment_registry.json').read_text())
         if registry['config']!=cfg or registry['roles']!=roles: raise ValueError('Candidate protocol changed')
         freeze=json.loads((OUT/'candidate_freeze.json').read_text())
+        sources={str(p.relative_to(P2)):sha(p) for p in [P2/'src/acquisition.py',P2/'src/acquisition_oracle.py',
+            P2/'src/gaussian.py',P2/'src/conformal.py']}
+        if 'policy_source_hashes' in freeze and freeze['policy_source_hashes']!=sources:
+            raise ValueError('Candidate policy code changed; rerun preparation and record the revision before pilot')
+        if 'policy_source_hashes' not in freeze:
+            freeze['policy_source_hashes']=sources
+            write_json(OUT/'candidate_freeze.json',freeze)
         for name,expected in freeze['threshold_hashes'].items():
             if sha(OUT/'provisional'/name)!=expected: raise ValueError('Frozen provisional thresholds changed')
         if sha(OUT/'static_choices.json')!=freeze['static_choices_sha256'] or sha(OUT/'confidence_selection.json')!=freeze['confidence_sha256']:
