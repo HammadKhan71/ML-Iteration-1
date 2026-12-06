@@ -1,0 +1,677 @@
+{
+  "date": "2026-12-07",
+  "scope": "Compilation, repository/artifact comparison and presentation review only; no training or experiment execution.",
+  "citation_keys": [
+    "angelopoulos2022",
+    "bishop2006",
+    "efron1979",
+    "guo2017",
+    "harris2020",
+    "holm1979",
+    "ingle",
+    "li2021",
+    "pedregosa2011",
+    "rubin1976",
+    "sawant2026",
+    "shim2018",
+    "virtanen2020"
+  ],
+  "bibliography_keys": [
+    "angelopoulos2022",
+    "bishop2006",
+    "efron1979",
+    "guo2017",
+    "harris2020",
+    "holm1979",
+    "ingle",
+    "li2021",
+    "pedregosa2011",
+    "rubin1976",
+    "sawant2026",
+    "shim2018",
+    "virtanen2020"
+  ],
+  "missing_bibliography_keys": [],
+  "uncited_bibliography_keys": [],
+  "variants": {
+    "ieee_submission": {
+      "pages": 15,
+      "paper_points": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "critical_latex_warnings": [],
+      "all_fonts_embedded": true,
+      "type3_fonts": [],
+      "fonts": [
+        {
+          "name": "VAMPIO+NimbusRomNo9L-Regu",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "TGWINZ+CMSY8",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "LREKMX+NimbusRomNo9L-MediItal",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "DXLQKN+NimbusRomNo9L-Medi",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "AFBZWK+CMMI10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "TVDLPX+CMR10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "CTLJFZ+CMSY10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "QEXQXX+CMMI7",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "SDAZHN+NimbusRomNo9L-ReguItal",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "QSUPZS+CMR7",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "OYTRRH+CMMI5",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "RGREBP+CMEX10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "MFGXVX+CMSY7",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "GGEXGU+DejaVuSans",
+          "type": "TrueType",
+          "embedded": true
+        },
+        {
+          "name": "DSRRIU+DejaVuSans-Bold",
+          "type": "TrueType",
+          "embedded": true
+        },
+        {
+          "name": "FNEADK+DejaVuSans",
+          "type": "TrueType",
+          "embedded": true
+        },
+        {
+          "name": "UQUMVJ+DejaVuSans",
+          "type": "TrueType",
+          "embedded": true
+        },
+        {
+          "name": "UAGOMC+CMBX10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "JQJNGR+MSBM10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "outside_page_text": [],
+      "page_details": [
+        {
+          "page": 1,
+          "characters": 5564,
+          "text_bounds": [
+            48.64099884033203,
+            53.01591491699219,
+            564.7827758789062,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 2,
+          "characters": 5952,
+          "text_bounds": [
+            48.60499954223633,
+            51.25762176513672,
+            564.7748413085938,
+            718.6820678710938
+          ]
+        },
+        {
+          "page": 3,
+          "characters": 5261,
+          "text_bounds": [
+            48.60502624511719,
+            52.696590423583984,
+            564.7804565429688,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 4,
+          "characters": 5424,
+          "text_bounds": [
+            48.654998779296875,
+            51.11031723022461,
+            564.780517578125,
+            722.779541015625
+          ]
+        },
+        {
+          "page": 5,
+          "characters": 3433,
+          "text_bounds": [
+            48.9640007019043,
+            56.714447021484375,
+            564.7750854492188,
+            718.7000732421875
+          ]
+        },
+        {
+          "page": 6,
+          "characters": 4877,
+          "text_bounds": [
+            48.60499954223633,
+            51.261436462402344,
+            564.7804565429688,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 7,
+          "characters": 2742,
+          "text_bounds": [
+            48.60499954223633,
+            61.05122375488281,
+            564.6931762695312,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 8,
+          "characters": 5021,
+          "text_bounds": [
+            48.21699905395508,
+            51.009033203125,
+            564.7828369140625,
+            718.6917114257812
+          ]
+        },
+        {
+          "page": 9,
+          "characters": 2328,
+          "text_bounds": [
+            48.54100036621094,
+            59.63947677612305,
+            563.8633422851562,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 10,
+          "characters": 2878,
+          "text_bounds": [
+            48.654998779296875,
+            298.77801513671875,
+            564.7804565429688,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 11,
+          "characters": 667,
+          "text_bounds": [
+            48.9640007019043,
+            71.28926849365234,
+            563.6987915039062,
+            701.191650390625
+          ]
+        },
+        {
+          "page": 12,
+          "characters": 6000,
+          "text_bounds": [
+            48.60499954223633,
+            51.11031723022461,
+            564.7802734375,
+            718.6688232421875
+          ]
+        },
+        {
+          "page": 13,
+          "characters": 2376,
+          "text_bounds": [
+            48.60499954223633,
+            59.39129638671875,
+            564.6912841796875,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 14,
+          "characters": 6332,
+          "text_bounds": [
+            48.654998779296875,
+            51.009033203125,
+            564.7803955078125,
+            718.6820678710938
+          ]
+        },
+        {
+          "page": 15,
+          "characters": 1840,
+          "text_bounds": [
+            52.948997497558594,
+            52.57400131225586,
+            564.456298828125,
+            204.128662109375
+          ]
+        }
+      ],
+      "pdf_sha256": "5849eaacfe54e7a636d5810db7a58c418d66db826cd911495642cc8dfeae120d"
+    },
+    "main": {
+      "pages": 15,
+      "paper_points": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "critical_latex_warnings": [],
+      "all_fonts_embedded": true,
+      "type3_fonts": [],
+      "fonts": [
+        {
+          "name": "VAMPIO+NimbusRomNo9L-Regu",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "TGWINZ+CMSY8",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "ELDOFW+NimbusRomNo9L-Medi",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "SJISBO+NimbusRomNo9L-MediItal",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "AFBZWK+CMMI10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "TVDLPX+CMR10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "CTLJFZ+CMSY10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "QEXQXX+CMMI7",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "SDAZHN+NimbusRomNo9L-ReguItal",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "QSUPZS+CMR7",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "OYTRRH+CMMI5",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "RGREBP+CMEX10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "MFGXVX+CMSY7",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "GGEXGU+DejaVuSans",
+          "type": "TrueType",
+          "embedded": true
+        },
+        {
+          "name": "DSRRIU+DejaVuSans-Bold",
+          "type": "TrueType",
+          "embedded": true
+        },
+        {
+          "name": "FNEADK+DejaVuSans",
+          "type": "TrueType",
+          "embedded": true
+        },
+        {
+          "name": "UQUMVJ+DejaVuSans",
+          "type": "TrueType",
+          "embedded": true
+        },
+        {
+          "name": "UAGOMC+CMBX10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "JQJNGR+MSBM10",
+          "type": "Type1",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BMQQDV+DejaVuSans",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "outside_page_text": [],
+      "page_details": [
+        {
+          "page": 1,
+          "characters": 5565,
+          "text_bounds": [
+            48.54199981689453,
+            53.01591491699219,
+            564.7827758789062,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 2,
+          "characters": 5952,
+          "text_bounds": [
+            48.60499954223633,
+            51.25762176513672,
+            564.7748413085938,
+            718.6820678710938
+          ]
+        },
+        {
+          "page": 3,
+          "characters": 5261,
+          "text_bounds": [
+            48.60502624511719,
+            52.696590423583984,
+            564.7804565429688,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 4,
+          "characters": 5424,
+          "text_bounds": [
+            48.654998779296875,
+            51.11031723022461,
+            564.780517578125,
+            722.779541015625
+          ]
+        },
+        {
+          "page": 5,
+          "characters": 3433,
+          "text_bounds": [
+            48.9640007019043,
+            56.714447021484375,
+            564.7750854492188,
+            718.7000732421875
+          ]
+        },
+        {
+          "page": 6,
+          "characters": 4877,
+          "text_bounds": [
+            48.60499954223633,
+            51.261436462402344,
+            564.7804565429688,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 7,
+          "characters": 2742,
+          "text_bounds": [
+            48.60499954223633,
+            61.05122375488281,
+            564.6931762695312,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 8,
+          "characters": 5021,
+          "text_bounds": [
+            48.21699905395508,
+            51.009033203125,
+            564.7828369140625,
+            718.6917114257812
+          ]
+        },
+        {
+          "page": 9,
+          "characters": 2328,
+          "text_bounds": [
+            48.54100036621094,
+            59.63947677612305,
+            563.8633422851562,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 10,
+          "characters": 2878,
+          "text_bounds": [
+            48.654998779296875,
+            298.77801513671875,
+            564.7804565429688,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 11,
+          "characters": 667,
+          "text_bounds": [
+            48.9640007019043,
+            71.28926849365234,
+            563.6987915039062,
+            701.191650390625
+          ]
+        },
+        {
+          "page": 12,
+          "characters": 6000,
+          "text_bounds": [
+            48.60499954223633,
+            51.11031723022461,
+            564.7802734375,
+            718.6688232421875
+          ]
+        },
+        {
+          "page": 13,
+          "characters": 2376,
+          "text_bounds": [
+            48.60499954223633,
+            59.39129638671875,
+            564.6912841796875,
+            718.7060546875
+          ]
+        },
+        {
+          "page": 14,
+          "characters": 6332,
+          "text_bounds": [
+            48.654998779296875,
+            51.009033203125,
+            564.7803955078125,
+            718.6820678710938
+          ]
+        },
+        {
+          "page": 15,
+          "characters": 1840,
+          "text_bounds": [
+            52.948997497558594,
+            52.57400131225586,
+            564.456298828125,
+            204.128662109375
+          ]
+        }
+      ],
+      "pdf_sha256": "4b1789a0f0279449f13fd847dc7973eab50b6e5eabd79ca24111b891ca0892af"
+    }
+  },
+  "local_repository_audit": {
+    "frozen_inputs_verified_now": 67,
+    "freeze_sha256": "d079b6db88d8a835a477a399928cff0f8342c3d1114e5d034a46ecf78b75045c",
+    "all_four_csvs_exactly_match_local_results": {
+      "final_ablation_table.csv": true,
+      "Table_A_robust_classification.csv": true,
+      "Table_B_conformal_reliability.csv": true,
+      "Table_C_adaptive_acquisition.csv": true
+    },
+    "original_figures_match_local_results": {
+      "01_robust_classification.png": true,
+      "08_calibration_mismatch.pdf": true,
+      "08_calibration_mismatch.png": true,
+      "09_accuracy_cost.pdf": true,
+      "09_accuracy_cost.png": true
+    },
+    "dataset_sha256": "54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e"
+  },
+  "original_supplied_asset_hashes_match": {
+    "data/Table_A_robust_classification.csv": true,
+    "data/Table_B_conformal_reliability.csv": true,
+    "data/Table_C_adaptive_acquisition.csv": true,
+    "data/final_ablation_table.csv": true,
+    "diagrams/acquisition_flow.puml": true,
+    "diagrams/acquisition_flow.svg": true,
+    "diagrams/style.iuml": true,
+    "diagrams/system_architecture.puml": true,
+    "diagrams/system_architecture.svg": true,
+    "diagrams/terminal_calibration.puml": true,
+    "diagrams/terminal_calibration.svg": true,
+    "figures/01_robust_classification.png": true,
+    "figures/08_calibration_mismatch.png": true,
+    "figures/09_accuracy_cost.png": true,
+    "figures/acquisition_ablation.pdf": true,
+    "figures/acquisition_flow_uml.pdf": true,
+    "figures/conformal_summary.pdf": true,
+    "figures/policy_intervals.pdf": true,
+    "figures/purchase_and_set_profile.pdf": true,
+    "figures/robustness_summary.pdf": true,
+    "figures/system_architecture_uml.pdf": true,
+    "figures/terminal_calibration_uml.pdf": true
+  },
+  "all_numeric_result_table_cells_match_csv": {
+    "tab:robust": true,
+    "tab:conformal": true,
+    "tab:acquisition": true,
+    "tab:ablation": true
+  },
+  "passed": true,
+  "visual_review": {
+    "all_30_manuscript_pages_reviewed": true,
+    "diagram_and_table_readability_reviewed": true,
+    "abstract_variants_and_references_reviewed": true
+  },
+  "clean_extracted_zip_build": {
+    "passed": true,
+    "both_entry_points_compile": true,
+    "pages": {
+      "ieee_submission": 15,
+      "main": 15
+    },
+    "external_repository_required": false
+  }
+}

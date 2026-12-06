@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "stage": "Prompt08",
+  "classification_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "acquisition_seeds": [
+    42,
+    43,
+    44
+  ],
+  "unique_test_records": 440,
+  "final_calibration_records": 528,
+  "classification_metric_rows": 5940,
+  "reliability_metric_rows": 7920,
+  "acquisition_summary_rows": 520,
+  "calibration_episodes": 180576,
+  "test_acquisition_episodes": 150480,
+  "acquisition_seconds": 726.8957936999941,
+  "classification_reliability_seconds": 618.9825631999847,
+  "report_seconds": 55.40638420000323,
+  "figures": 15,
+  "tables": [
+    "A",
+    "B",
+    "C"
+  ],
+  "hypothesis_assessments": {
+    "H1": "mixed",
+    "H2": "mixed",
+    "H3": "mixed"
+  },
+  "freeze_manifest": "freeze_manifest.json",
+  "limitations": "Prior Phase1 test inspection, fixed stratification, repeated conditions, synthetic noise/costs, conditional bootstrap; no per-farm/field/arbitrary-shift guarantee."
+}

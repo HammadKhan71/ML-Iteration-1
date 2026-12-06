@@ -1,0 +1,17 @@
+@startuml
+!include style.iuml
+top to bottom direction
+component "Public state\nMask, noise, budget" as Public
+component "Gaussian model\nClass posterior" as Model
+component "Provisional sets\nFrozen threshold" as Sets
+component "Predictive mixture\nJoint outcomes" as Sampler
+component "Candidate utility\nGuarded loss / cost" as Utility
+component "Measurement purchase\nCharge then reveal" as Env #E9F4EF
+Public --> Model
+Model --> Sets
+Model -down-> Sampler : weights
+Sets -down-> Utility : set loss
+Sampler --> Utility : outcomes
+Utility --> Env : selected action
+Env --> Public : purchased values
+@enduml

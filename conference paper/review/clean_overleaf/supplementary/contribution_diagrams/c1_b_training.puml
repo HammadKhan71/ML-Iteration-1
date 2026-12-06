@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam ArrowColor #34495E
+skinparam activity {
+  BackgroundColor #F1F5F9
+  BorderColor #334E68
+  FontColor #142D40
+  DiamondBackgroundColor #E2EEF3
+  DiamondBorderColor #334E68
+}
+skinparam roundcorner 8
+skinparam dpi 180
+start
+:Fixed row-identity split;
+:990 fitting rows
+Fit-only means, scales and class priors;
+:Three-fold fitting-only CV
+Seven shrinkage candidates;
+:Average macro F1 over five
+predeclared validation conditions;
+:Freeze shrinkage = 0.50
+Jitter = 1e-8;
+:Same corrupted inputs for all models
+Ten seeds; 66 conditions;
+:Evaluate M4 / M7 / M8 and baselines
+Retain negative covariance findings;
+stop
+@enduml

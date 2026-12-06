@@ -1,0 +1,129 @@
+[
+  {
+    "policy": "A0",
+    "episodes": 22,
+    "correct": 20,
+    "covered": 18,
+    "zero_cost": 22,
+    "total_cost": 0.0,
+    "purchased": 0,
+    "stop_reasons": {
+      "full_unaffordable": 22
+    }
+  },
+  {
+    "policy": "A1",
+    "episodes": 22,
+    "correct": 20,
+    "covered": 18,
+    "zero_cost": 22,
+    "total_cost": 0.0,
+    "purchased": 0,
+    "stop_reasons": {
+      "no_acquisition": 22
+    }
+  },
+  {
+    "policy": "A2",
+    "episodes": 22,
+    "correct": 20,
+    "covered": 20,
+    "zero_cost": 17,
+    "total_cost": 28.0,
+    "purchased": 10,
+    "stop_reasons": {
+      "confidence_reached": 18,
+      "budget_exhausted": 2,
+      "no_affordable_measurements": 2
+    }
+  },
+  {
+    "policy": "A3",
+    "episodes": 22,
+    "correct": 20,
+    "covered": 20,
+    "zero_cost": 17,
+    "total_cost": 11.0,
+    "purchased": 7,
+    "stop_reasons": {
+      "confidence_reached": 21,
+      "budget_exhausted": 1
+    }
+  },
+  {
+    "policy": "A4",
+    "episodes": 22,
+    "correct": 20,
+    "covered": 20,
+    "zero_cost": 17,
+    "total_cost": 29.0,
+    "purchased": 8,
+    "stop_reasons": {
+      "confidence_reached": 19,
+      "budget_exhausted": 3
+    }
+  },
+  {
+    "policy": "A5",
+    "episodes": 22,
+    "correct": 21,
+    "covered": 21,
+    "zero_cost": 0,
+    "total_cost": 154.0,
+    "purchased": 66,
+    "stop_reasons": {
+      "static_complete": 22
+    }
+  },
+  {
+    "policy": "A6",
+    "episodes": 22,
+    "correct": 20,
+    "covered": 20,
+    "zero_cost": 17,
+    "total_cost": 10.0,
+    "purchased": 5,
+    "stop_reasons": {
+      "confidence_reached": 21,
+      "no_positive_expected_utility": 1
+    }
+  },
+  {
+    "policy": "A7",
+    "episodes": 22,
+    "correct": 20,
+    "covered": 20,
+    "zero_cost": 20,
+    "total_cost": 7.0,
+    "purchased": 2,
+    "stop_reasons": {
+      "confidence_reached": 19,
+      "no_positive_expected_utility": 3
+    }
+  },
+  {
+    "policy": "A8",
+    "episodes": 22,
+    "correct": 20,
+    "covered": 20,
+    "zero_cost": 20,
+    "total_cost": 2.0,
+    "purchased": 2,
+    "stop_reasons": {
+      "confidence_reached": 19,
+      "no_positive_expected_utility": 3
+    }
+  },
+  {
+    "policy": "A9",
+    "episodes": 22,
+    "correct": 21,
+    "covered": 21,
+    "zero_cost": 19,
+    "total_cost": 5.0,
+    "purchased": 3,
+    "stop_reasons": {
+      "oracle_plan_complete": 22
+    }
+  }
+]
