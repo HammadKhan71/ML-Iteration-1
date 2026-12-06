@@ -1,5 +1,3 @@
-Canonical editable sources are in **overleaf/**. The two final PDFs and the upload-ready ZIP are in this folder. Paths in the project guide below are relative to overleaf/.
-
 # TERRA: verified IEEE conference manuscript
 
 Updated 7 December 2026. The existing supplied LaTeX manuscript was regenerated and reviewed against the local research repository. Measured results, all 13 citations, authors, affiliation and limitations are preserved. No model was trained and no experiment was rerun.

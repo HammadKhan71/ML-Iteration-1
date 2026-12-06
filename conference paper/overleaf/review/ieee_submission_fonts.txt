@@ -13,12 +13,12 @@ QSUPZS+CMR7                          Type 1            Builtin          yes yes 
 OYTRRH+CMMI5                         Type 1            Builtin          yes yes yes    161  0
 RGREBP+CMEX10                        Type 1            Builtin          yes yes yes    162  0
 MFGXVX+CMSY7                         Type 1            Builtin          yes yes yes    174  0
-GGEXGU+DejaVuSans                    TrueType          WinAnsi          yes yes yes    206  0
-DSRRIU+DejaVuSans-Bold               TrueType          WinAnsi          yes yes yes    207  0
+GGEXGU+DejaVuSans                    TrueType          WinAnsi          yes yes yes    205  0
+DSRRIU+DejaVuSans-Bold               TrueType          WinAnsi          yes yes yes    206  0
 FNEADK+DejaVuSans                    TrueType          WinAnsi          yes yes yes    228  0
 UQUMVJ+DejaVuSans                    TrueType          WinAnsi          yes yes yes    245  0
-UAGOMC+CMBX10                        Type 1            Builtin          yes yes yes    267  0
-JQJNGR+MSBM10                        Type 1            Builtin          yes yes yes    270  0
+UAGOMC+CMBX10                        Type 1            Builtin          yes yes yes    266  0
+JQJNGR+MSBM10                        Type 1            Builtin          yes yes yes    269  0
 BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    288  0
 BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    296  0
 BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    317  0

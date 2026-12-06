@@ -1,0 +1,7 @@
+{
+  "references.bib": "5d38f9548628ac98c76406d630cf297004f1629ab2812832fbbfe8c7d25be27c",
+  "data/Table_A_robust_classification.csv": "c27dd06a9193991144dfe63bad4cff49d3c85829fb2ac3d33c2b383d0f6233ab",
+  "data/Table_B_conformal_reliability.csv": "bfc8dd4cecbe02bf8126d3f4b09576e01ac42d166bc55d06aecbea0a241c7b9e",
+  "data/Table_C_adaptive_acquisition.csv": "2f4aa44effeac5b6d6f3ef1a15c501144f4c4fb6d527fe1596b40fc646422ee1",
+  "data/final_ablation_table.csv": "f32e234623da3e5a695de195071b5d6f6a6694a65a1dfdf61e37264d858e6d82"
+}

@@ -112,13 +112,15 @@ Underfull \hbox (badness 10000) in paragraph at lines 298--299
 \T1/ptm/m/n/10 (+20) dataset/split/model/source hashes, con-fig-u-ra-tions, cos
 ts,
 [6 <./figures/acquisition_flow_uml.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active [7 <./figu
-res/system_architecture_uml.pdf>] [8]
-Underfull \vbox (badness 1082) has occurred while \output is active [9 <./figur
+Underfull \vbox (badness 3039) has occurred while \output is active [7 <./figur
+es/system_architecture_uml.pdf>] [8]
+Underfull \vbox (badness 1062) has occurred while \output is active [9 <./figur
 es/robustness_summary.pdf> <./figures/conformal_summary.pdf>] [10 <./figures/08
 _calibration_mismatch_outlined.pdf>] [11 <./figures/policy_intervals.pdf> <./fi
-gures/09_accuracy_cost_outlined.pdf>] [12] [13 <./figures/purchase_and_set_prof
-ile.pdf> <./figures/acquisition_ablation.pdf>] (main.bbl [14])
+gures/09_accuracy_cost_outlined.pdf>] [12]
+Underfull \vbox (badness 10000) has occurred while \output is active [13 <./fig
+ures/purchase_and_set_profile.pdf> <./figures/acquisition_ablation.pdf>]
+(main.bbl [14])
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -149,5 +151,5 @@ mes/utmb8a.pfb><C:/Users/surface/AppData/Local/Programs/MiKTeX/fonts/type1/urw/
 times/utmbi8a.pfb><C:/Users/surface/AppData/Local/Programs/MiKTeX/fonts/type1/u
 rw/times/utmr8a.pfb><C:/Users/surface/AppData/Local/Programs/MiKTeX/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (15 pages, 405800 bytes).
+Output written on main.pdf (15 pages, 406012 bytes).
 Transcript written on main.log.

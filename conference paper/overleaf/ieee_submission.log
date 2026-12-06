@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.4)  7 DEC 2026 00:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.4)  7 DEC 2026 00:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -558,7 +558,7 @@ ts,
  []
 
 [6 <./figures/acquisition_flow_uml.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 3039) has occurred while \output is active []
 
  [7 <./figures/system_architecture_uml.pdf>]
 <figures/robustness_summary.pdf, id=257, 503.75516pt x 194.97475pt>
@@ -573,14 +573,15 @@ File: figures/conformal_summary.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/conformal_summary.pdf  used on input line 433.
 
 (pdftex.def)             Requested size: 516.0pt x 168.84427pt.
-<figures/08_calibration_mismatch_outlined.pdf, id=262, 722.7pt x 361.35pt>
+ [8]
+<figures/08_calibration_mismatch_outlined.pdf, id=279, 722.7pt x 361.35pt>
 File: figures/08_calibration_mismatch_outlined.pdf Graphic file (type pdf)
 <use figures/08_calibration_mismatch_outlined.pdf>
 Package pdftex.def Info: figures/08_calibration_mismatch_outlined.pdf  used on 
 input line 445.
 (pdftex.def)             Requested size: 474.71906pt x 237.36142pt.
- [8]
-Underfull \vbox (badness 1082) has occurred while \output is active []
+
+Underfull \vbox (badness 1062) has occurred while \output is active []
 
  [9 <./figures/robustness_summary.pdf> <./figures/conformal_summary.pdf>]
 <figures/policy_intervals.pdf, id=306, 504.09453pt x 244.4972pt>
@@ -608,8 +609,12 @@ File: figures/acquisition_ablation.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/acquisition_ablation.pdf  used on input line 5
 49.
 (pdftex.def)             Requested size: 516.0pt x 201.99689pt.
- [12] [13 <./figures/purchase_and_set_profile.pdf> <./figures/acquisition_ablat
-ion.pdf>] (ieee_submission.bbl [14])
+ [12]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [13 <./figures/purchase_and_set_profile.pdf> <./figures/acquisition_ablation.p
+df>]
+(ieee_submission.bbl [14])
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -630,13 +635,13 @@ Package rerunfilecheck Info: File `ieee_submission.out' has not changed.
 (rerunfilecheck)             Checksum: F3E4791CF4EF3C27D1E7509E3836586F;6398.
  ) ) 
 Here is how much of TeX's memory you used:
- 13517 strings out of 467871
- 215816 string characters out of 5417409
- 673608 words of memory out of 5000000
+ 13516 strings out of 467871
+ 215807 string characters out of 5417409
+ 674404 words of memory out of 5000000
  41844 multiletter control sequences out of 15000+600000
- 739394 words of font info for 320 fonts, out of 8000000 for 9000
+ 739328 words of font info for 319 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 80i,14n,82p,1541b,607s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 80i,14n,82p,1541b,605s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/surface/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
 /cm/cmbx10.pfb><C:/Users/surface/AppData/Local/Programs/MiKTeX/fonts/type1/publ
 ic/amsfonts/cm/cmex10.pfb><C:/Users/surface/AppData/Local/Programs/MiKTeX/fonts
@@ -654,7 +659,7 @@ grams/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/surface/AppData/Local/P
 rograms/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/surface/AppData/Loca
 l/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/surface/AppData/Lo
 cal/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on ieee_submission.pdf (15 pages, 409624 bytes).
+Output written on ieee_submission.pdf (15 pages, 409842 bytes).
 PDF statistics:
  474 PDF objects out of 1000 (max. 8388607)
  93 named destinations out of 1000 (max. 500000)

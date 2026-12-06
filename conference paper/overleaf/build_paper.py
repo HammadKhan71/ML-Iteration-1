@@ -84,7 +84,7 @@ header=r'''\RequirePackage[T1]{fontenc}
 \setcounter{dbltopnumber}{2}
 \renewcommand{\dbltopfraction}{0.85}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Reliable Crop Recommendation with Conformal Sets and Cost-Aware Measurement Acquisition},pdfauthor={Hunain Shahid and Hammad Ullah Khan}}
+\hypersetup{pdftitle={Robust Machine Learning for Crop Recommendation with Conformal Prediction and Cost-Aware Feature Acquisition},pdfauthor={Hunain Shahid and Hammad Ullah Khan}}
 \graphicspath{{figures/}}
 \newcommand{\method}{\textsc{Terra}}
 % The centered heading is a requested presentation variant, not the default
@@ -96,7 +96,7 @@ header=r'''\RequirePackage[T1]{fontenc}
  {\par\normalfont\normalsize}
 \fi
 \begin{document}
-\title{Reliable Crop Recommendation with Conformal Sets and Cost-Aware Measurement Acquisition}
+\title{Robust Machine Learning for Crop Recommendation with Conformal Prediction and Cost-Aware Feature Acquisition}
 \author{\IEEEauthorblockN{Hunain Shahid\IEEEauthorrefmark{1} and Hammad Ullah Khan\IEEEauthorrefmark{2}}
 \IEEEauthorblockA{Department of Artificial Intelligence and Data Science\\
 FAST National University of Computer and Emerging Sciences, Islamabad, Pakistan\\
