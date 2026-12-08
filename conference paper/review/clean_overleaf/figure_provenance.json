@@ -1,8 +1,0 @@
-{
-  "conformal_summary": "Table_B_conformal_reliability.csv; 24 matched conditions, 10 seeds, target 95%",
-  "policy_intervals": "Table_C_adaptive_acquisition.csv; saved pointwise 95% conditional record-cluster bootstrap intervals",
-  "purchase_and_set_profile": "Table_C_adaptive_acquisition.csv; multi-label rate derived as 1-empty-singleton-full",
-  "acquisition_ablation": "final_ablation_table.csv; A8, cost B, budget 7; G global and M Mondrian provisional decision sets; all terminal calibration global",
-  "system_architecture": "Explanatory diagram of the recorded procedure; not measured performance",
-  "robustness_summary": "Table_A_robust_classification.csv; exact saved condition-family averages; EGNB and Median duplicate the fitting-only median-adapted baseline"
-}

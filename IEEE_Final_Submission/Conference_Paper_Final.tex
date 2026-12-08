@@ -1,0 +1,491 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[conference]{IEEEtran}
+% Included PlantUML PDFs use PDF 1.7. Keep the output version compatible.
+\pdfminorversion=7
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,cite,url}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Robust Machine Learning for Crop Recommendation with Conformal Prediction and Cost-Aware Feature Acquisition},pdfauthor={Hunain Shahid and Hammad Ullah Khan}}
+\graphicspath{{figures/}}
+
+\begin{document}
+\title{Robust Machine Learning for Crop\\Recommendation with Conformal Prediction\\and Cost-Aware Feature Acquisition}
+\author{\IEEEauthorblockN{Hunain Shahid\IEEEauthorrefmark{1} and Hammad Ullah Khan\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{Department of Artificial Intelligence and Data Science\\
+FAST National University of Computer and Emerging Sciences, Islamabad, Pakistan\\
+\IEEEauthorrefmark{1}24I-0127 \qquad \IEEEauthorrefmark{2}24I-2539}}
+\maketitle
+
+\begin{abstract}
+
+A crop recommender must work with the readings it has, show which crops those readings support, and decide whether to pay for another test. We integrate missing readings out of a Gaussian likelihood and include the variance of measurement error in the likelihood for readings that are available. We calibrate prediction sets with global and observation-count Mondrian split conformal prediction. The acquisition policy compares the expected decrease in guarded set size with the cost of each test. The benchmark contains 2,200 records, 22 crop classes and seven features. In Phase~2 we fix the procedure before final calibration and testing, using 990 fitting, 242 development, 528 final-calibration and 440 test records. For missing inputs, diagonal marginalization raises macro F1 from 0.5682 to 0.8386 compared with median imputation. At positive matched Gaussian noise levels, accounting for that noise raises macro F1 from 0.8119 to 0.9213 with the same fitted full covariance. At a nominal 95\%, the matched global sets of the noise-aware model cover 95.73\% of outcomes with 2.477 labels on average. In the primary noisy acquisition comparison, the proposed policy reaches 90.00\% accuracy at mean relative cost 0.354. Entropy acquisition reaches 96.14\% at 1.086. Calibration mismatch, synthetic perturbations and costs, and earlier exposure to the test records limit what this single benchmark establishes. Independent agricultural field validation is still needed.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+Active feature acquisition, conformal prediction, crop recommendation, measurement noise, missing data, uncertainty quantification
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Sawant et al.~\cite{sawant2026} report 99.55\% accuracy for enhanced Gaussian naive Bayes (EGNB) with complete inputs in a crop recommendation study based on Internet of Things sensing. Now suppose one nutrient reading is unavailable. A fitted median gives the classifier a value to use, but the soil was never measured for that feature. A second problem arises when the sensor does return a value. If the classifier treats it as exact, a measurement error can look like a large departure from the crop's usual readings.
+
+Even accurate measurements can leave several plausible crops. The highest-ranked crop answers which label the model favors. To see how much ambiguity remains, consider a set of all crops that pass a calibrated cutoff. That set can still cover the true crop when the first choice is wrong. At the other extreme, including every crop gives complete coverage and leaves the original choice unresolved.
+
+Suppose temperature, humidity and rainfall are already available. A soil test might help narrow the set, but its result is unknown when we decide whether to buy it. To value the test, we need to use the readings we already have to estimate what the new reading might change. The weather-only policy gives us a starting point for measuring the benefit of buying anything.
+
+These steps give us three comparisons on the same public benchmark. We first compare filling in missing data with integrating it out, then ask what covariance and noise modeling contribute. Next we compare global and observation-count conformal cutoffs under matched and mismatched conditions, including calibration at the end of frozen acquisition runs. Finally, we compare purchases ranked by guarded set reduction per unit cost with static, entropy and no-acquisition policies. The work brings established conformal and feature acquisition methods together in a controlled crop recommendation experiment~\cite{angelopoulos2022,shim2018,li2021}.
+
+\section{Related Work}
+
+\begin{table*}[!t]
+\caption{How earlier work relates to the benchmark comparisons.}\label{tab:position}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{Work / family} & \textbf{Primary focus} & \textbf{Role in this study} \\\midrule
+Sawant et al. \cite{sawant2026} & IoT and crop classification & Reproduced tabular baseline \\
+Conformal methods \cite{angelopoulos2022} & Prediction-set coverage & Finite-sample score calibration \\
+Shim et al. \cite{shim2018} & Learned acquisition agent & Related acquisition paradigm \\
+Li and Oliva \cite{li2021} & Generative acquisition surrogate & Related model-based planning \\
+Guo et al. \cite{guo2017} & Probability calibration & Optional development sensitivity \\
+This study & Robust sets and soil-test costs & Explicit Gaussian, guarded objective \\
+\bottomrule\end{tabular*}
+\end{table*}
+
+In the system of Sawant et al.~\cite{sawant2026}, sensors collect readings, wireless transmission carries them, and a classifier uses them to recommend crops. Our Phase~1 reproduction covers the tabular classifier. Here we can vary which inputs are available and how well they are measured. We study those changes in simulation, with sensor hardware and agronomic outcomes outside the evaluation.
+
+A classifier can order crops by their scores. The next question is how far down the list to go. Split conformal prediction uses scores from labeled calibration records to set a cutoff~\cite{angelopoulos2022}. Exchangeability lets us relate that cutoff to the rank of the true-label score. We also try separate cutoffs according to the number of observed features. Two records with the same count may contain different readings.
+
+To act on a missing feature, a policy needs a way to estimate what it could learn before buying the measurement. Shim et al.~\cite{shim2018} train a classifier and a purchase policy together using a variable-size set representation. Li and Oliva~\cite{li2021} use a generative surrogate to predict unseen features. In our setting, the fitted class Gaussians already give the distribution of the unseen features conditional on the observed ones. We use that distribution to draw possible bundles and estimate how a single purchase would change the set. The estimate depends on how well the fitted distribution represents those readings.
+
+Temperature scaling changes the probabilities that go into the conformal scores~\cite{guo2017}. The development experiment found worse average probability quality after scaling, so the frozen primary comparisons use unscaled probabilities. The split-conformal rank argument depends on exchangeability of scores and does not require well-calibrated probabilities. Table~\ref{tab:position} shows where each of these methods enters the study.
+
+\section{Research Gap and Problem Formulation}
+
+The complete-input result gives us a starting point. H1 asks what happens to classification if we integrate out missing readings or include measurement error under the corresponding corruption. H2 follows the prediction sets and asks how closely coverage meets its target when calibration reflects the test conditions, and what happens when it does not. H3 compares accuracy, set reliability and spending when policies face the same budget and one of them scores purchases by guarded set size.
+
+Write $x$ for the seven measurements and $y$ for the true label among 22 crops. If only coordinates $S$ are visible, the classifier uses $p(y\mid x_S)$ for exact readings. We write $z_S$ for the readings when measurement error is possible. A prediction set covers the record if it contains $y$. Spending depends on the purchases made along the way, so we start the policies with the same information and cost constraints. We simulate missingness, noise and environmental changes on one benchmark.
+
+\subsection{Public state, feasible actions and objectives}
+
+When a policy considers a purchase, it needs to know which features are visible, what their values are, and what it can still afford. At step $t$, $r_t\in\{0,1\}^{7}$ marks the available features. We collect the decision inputs in the state
+\begin{equation}
+ s_t=(r_t,z_{S_t},D_{S_t},D^{\mathrm{future}},b_t,H_t),
+\end{equation}
+The budget left is $b_t$, and $H_t$ lists the features bought so far. The terms $D_{S_t}$ and $D^{\mathrm{future}}$ describe the assumed error in readings already available and readings we might buy. An action can be taken if it reveals a new coordinate in $J(a)\setminus S_t$ and costs at most $b_t$. The evaluation harness keeps the true label, and the simulator keeps the readings the policy has yet to buy. When the policy stops at step $T$, its first choice is $\widehat y=\arg\max_c p(c\mid z_{S_T})$.
+
+The budget tells us which tests are possible. We still need to measure whether the policy ranks the true crop first, includes it in the terminal set, and returns a manageable number of candidates. Since the next reading is unknown at decision time, we score each action by what we expect that single purchase to change.
+
+\section{Proposed Methodology}
+
+\subsection{Observed-feature Gaussian inference}
+
+Take a record with nitrogen, phosphorus, temperature, humidity, pH and rainfall, but no potassium. The likelihood should account for the available values across all possible values of potassium. Integrating the joint class density over the missing coordinate gives the marginal density of the observed coordinates. The same operation applies to any observed set $S$. For a Gaussian, we use the entries $\mu_{c,S}$ of the mean and the principal submatrix $\Sigma_{c,SS}$ of the covariance~\cite[Sec.~2.3]{bishop2006}. If there are no readings to evaluate, the class posterior is the fitted prior.
+
+Now suppose the potassium reading is available but noisy. The measured value is the latent value plus an independent Gaussian error with mean zero. Its class mean stays the same, while the variance becomes the sum of the class and error variances. The model works in standardized coordinates, so each error variance is divided by the square of the feature scale estimated on the fitting partition. Write $D_S$ for the resulting diagonal covariance and $\pi_c$ for the class prior. Multiplying each observed-data likelihood by its prior and dividing by the sum gives the posterior.
+
+\begin{equation}
+ p(c\mid z_S)=\frac{\pi_c\,\mathcal N(z_S;\mu_{c,S},\Sigma_{c,SS}+D_S)}{\sum_{h=1}^{22}\pi_h\,\mathcal N(z_S;\mu_{h,S},\Sigma_{h,SS}+D_S)}.
+\label{eq:posterior}\end{equation}
+
+M4 uses a diagonal covariance, so a feature contributes through its own variance. M7 also uses off-diagonal entries to describe how features vary together within a crop. There are 45 fitting records per crop, and estimating these extra entries adds sampling variability. Shrinkage moves the off-diagonal estimates toward zero while preserving the estimated variances apart from jitter. M8 starts from the same fitted covariance as M7 and adds $D_S$. M4 and M7 use zero measurement variance in inference and prediction of new readings.
+
+\begin{equation}
+\Sigma_c=(1-\lambda)\widehat\Sigma_c+\lambda\operatorname{diag}(\widehat\Sigma_c)+\epsilon I,
+\label{eq:shrink}\end{equation}
+In standardized coordinates, the fitted shrinkage weight is $\lambda=0.50$ and the diagonal jitter is $\epsilon=10^{-8}$.
+
+To evaluate the log likelihood we need a quadratic distance and the covariance determinant. A Cholesky factor gives the distance through a linear solve and the determinant through the factor's diagonal. The implementation adds controlled jitter, reuses factors when masks and noise settings repeat, and normalizes the class scores with log-sum-exp. Prediction and set construction use the same class order.
+
+Within the fitting partition, three-fold cross-validation tests $\{0,\allowbreak 0.05,\allowbreak 0.10,\allowbreak 0.25,\allowbreak 0.50,\allowbreak 0.75,\allowbreak 1\}$. We maximize mean macro F1 across clean inputs, 30\% MCAR, weather-only inputs, matched 20\% Gaussian noise, and combined 20\% MCAR/10\% noise. The corruption scales come from each fold's training records, and ties favor more shrinkage. This gives 0.50. Repeating the selection on clean validation inputs alone gives 1.00, which removes the off-diagonal entries.
+
+\subsection{Corruption and observation models}
+
+A mask determines which measurements the classifier sees. We change how that mask is generated to test where missingness comes from. Using Rubin's terminology~\cite{rubin1976}, MCAR draws each cell mask independently. Under MAR, visible temperature sets the logistic probability that a soil variable is hidden. Under MNAR, each feature's own underlying value sets its probability of being hidden. The target missing fraction runs from 0 to 0.7 in steps of 0.1, and the realized fraction under logistic masking can differ. Structured masks remove a specified subset of features.
+
+Noise changes a reading that remains visible. We draw independent Gaussian errors with standard deviations of 0, 0.05, 0.10, 0.20, 0.30 or 0.50 times the fitting standard deviations. The simulator generates the error and M8 receives its assumed variance through the public interface. We can give M8 the matching variance or a different one. Shifts change the underlying readings by adding an offset to temperature or humidity or multiplying rainfall by a factor. A combined condition first shifts the reference, then adds noise, then masks the inputs. The label stays fixed, so the shift measures sensitivity to the stated input change.
+
+The Gaussian integral is exact for the fitted feature model. There may still be evidence in which readings went missing. Write $R$ for the mask. A rule based on $p(y\mid x_S,R)$ can use the mask, while the fitted rule evaluates $p(y\mid x_S)$. The MNAR experiment shows how the implemented rule behaves when this additional source of information is available in principle.
+
+\subsection{Global and Mondrian conformal sets}
+
+How much support should a crop have to stay in the set? Start with a record whose crop is known and subtract the probability of that crop from one. A large score means the model assigned little probability to the true label. We need a cutoff that accounts for the test record joining the $n$ calibration records. Under exchangeability, its score has a rank among those $n$ scores and itself. That is where $n+1$ enters the corrected rank. We take the score at that rank and keep any crop whose score is at or below that cutoff.
+
+\begin{align}
+s_i&=1-p(y_i\mid z_{i,S_i}),\\
+k&=\left\lceil(n+1)(1-\alpha)\right\rceil,\qquad
+q=\begin{cases}s_{(k)},& k\le n,\\+\infty,& k>n,\end{cases}\\
+C_q(z_S)&=\{c:1-p(c\mid z_S)\le q\}.
+\label{eq:conformal}\end{align}
+
+We evaluate nominal targets of 80\%, 90\%, 95\% and 99\%. With 528 calibration scores and a 95\% target, rounding $529(0.95)$ up gives rank 503. If the required rank is beyond the last available score, $q=+\infty$ keeps all crops. At the other extreme, a test record can have no label below the cutoff. This counts as uncovered. A set with one label covers the record only if that label is correct.
+
+A global cutoff treats all calibration scores as one collection, even when the records contain different numbers of measurements. Mondrian calibration applies the same calculation inside G1 (zero to two observations), G2 (three to four) and G3 (five to seven). We store each group's support, rank, threshold and fallback status. Fewer than 20 scores triggers a full set, as does a corrected rank beyond the available scores. Records in one count group can still have different masks.
+
+The marginal split-conformal result requires exchangeability of calibration and test scores for a fixed rule. For group-level coverage, the corresponding assumption is needed inside the group. Fixed crop quotas limit an independent and identically distributed interpretation of this benchmark. The reported averages are over simulated outcomes and do not certify coverage for an individual farm, an exact mask or an arbitrary shift.
+
+\subsection{Independent terminal calibration}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.94\textwidth]{figures/terminal_calibration_uml.pdf}
+\caption{The acquisition procedure is fixed before calibration and runs on both calibration and test records. The final threshold is used after the last purchase.}\label{fig:terminalcalibration}
+\end{figure*}
+
+Two records can start with the same readings available and finish with different features because the policy reacts to the values it sees. Each purchase can change the provisional set and therefore the next decision. If we recalibrated the provisional cutoff along the way, we could change which purchases occur and which scores are available at the end. We first fix the policy and the provisional cutoffs.
+
+Run the frozen procedure on 528 final-calibration records. For each policy, budget, condition and seed, use one score per original record after it stops. Those scores give the terminal cutoff. Then run the identical procedure on the test records and use that cutoff to form the returned sets, as shown in Fig.~\ref{fig:terminalcalibration}. Coverage applies to this terminal procedure under the appropriate assumptions. A change to the policy, observation process or stopping rule can change the calibration match.
+
+\subsection{Conditional prediction of future measurements}
+
+Start with the weather readings. Nitrogen, phosphorus, potassium and pH are still hidden. To judge a purchase, we need to know what its readings could be given the available measurements. For each crop we start from the fitted mean of the candidate coordinates $J$. The readings in $S$ can fall above or below their fitted means. The cross-covariance determines how these departures move the proposed mean of $J$. Conditioning also removes the portion of candidate variance explained by the available readings.
+
+There are two places to account for measurement error. In conditioning, $D_S$ adds uncertainty to what we already observed, which can reduce the influence of an imprecise value on the predicted mean. After conditioning, $D_J^{\mathrm{future}}$ adds the error we expect in the new test. The resulting variance describes the reading that would be reported.
+
+\begin{align}
+ A_c&=\Sigma_{c,SS}+D_S,\\
+ m_{c,J\mid S}&=\mu_{c,J}+\Sigma_{c,JS}A_c^{-1}(z_S-\mu_{c,S}),\\
+ V_{c,J\mid S}&=\Sigma_{c,JJ}-\Sigma_{c,JS}A_c^{-1}\Sigma_{c,SJ},\\
+ V_{c,\mathrm{future}}&=V_{c,J\mid S}+D_J^{\mathrm{future}}.
+\label{eq:conditional}\end{align}
+The inverse notation in the equations denotes a linear solve in the implementation. There is still more than one possible crop, so we combine the class-specific predictions in proportion to their current posterior probabilities.
+\begin{equation}
+ p(\widetilde z_J\mid z_S)=\sum_{c=1}^{22}p(c\mid z_S)\,
+ \mathcal N(\widetilde z_J;m_{c,J\mid S},V_{c,\mathrm{future}}).
+\end{equation}
+
+To simulate a purchase, we first sample a crop using those probabilities and then draw the requested measurements together from its conditional Gaussian. Drawing nitrogen, phosphorus and potassium together preserves their fitted dependence in an NPK bundle. If nothing is observed, the sampler uses the class priors. With a diagonal covariance, new evidence can still change the mixture weights even though the within-class cross-covariance is zero. The numerical tests check the conditional means, covariances, noise propagation and sample moments.
+
+The simulator generates a physical reading around the episode's reference, which may already have been shifted. The policy separately predicts that reading from its fitted model. Non-Gaussian tails, informative masks or incorrect noise assumptions can make these distributions diverge.
+
+For each action we draw 100 possible outcomes. For each draw we add the candidate readings to the state with their assumed variances and form its provisional set. The outcomes are scored in a batch, and averaging their losses estimates the loss after purchase. The development pilot compared 32, 64, 100, 128 and 256 draws before the run was frozen. The implementation shares draws across candidate actions and breaks ties deterministically.
+
+\subsection{Cost-normalized acquisition and stopping}
+
+Imagine that a possible reading leaves the prediction set empty. If loss were just the number of labels, eliminating the last candidate would look like an improvement. We assign the empty set a loss greater than that of all 22 crops together. We can then compare the current loss with the average loss after a purchase. Dividing the expected reduction by the price expresses the gain per unit cost.
+
+\begin{align}
+ L(C)&=\begin{cases}|C|,&|C|>0,\\23,&|C|=0,\end{cases}\\
+ \widehat U(a)&=\frac{L(C_t)-M^{-1}\sum_{m=1}^{M}L(C_{t+1}^{(m,a)})}{\operatorname{cost}(a)},
+ \qquad M=100.
+\label{eq:utility}\end{align}
+
+A8 uses Eq.~\eqref{eq:utility} to rank purchases it can afford. A7 computes the same reduction and omits the cost divisor. A6 measures expected entropy reduction per unit cost and assigns $\log(22)+1$ to an empty provisional set. The policies share the model, sampler, sample count, prices, budget and stopping rules. Entropy can respond when probabilities shift among crops even if the same crops pass the cutoff.
+
+Table~\ref{tab:cost} gives the synthetic prices. In schedule C, take the individual prices of the NPK readings still hidden, add them, and charge seven tenths of that amount for the bundle. Its cost changes as features are bought. Buying all available measurements costs 4, 11 and 8 in schedules A, B and C, respectively. We evaluate zero, intermediate and full budget caps.
+
+A0 buys the full soil panel if the plan is affordable and otherwise buys nothing. A1 stops with weather alone. A2 picks an affordable action at random, A3 takes the cheapest, and A4 prioritizes N/P/K/pH in that order. A5 always uses the subset chosen on development records by checking all 16 soil subsets under each declared cost constraint. A9 sees the true class and realized future readings as an isolated, privileged reference.
+
+The loop can stop because every soil feature is visible, the budget is spent or no remaining action is affordable. A nonempty set can also trigger a stop when the largest posterior reaches 0.8. A6--A8 stop if there is no positive utility within numerical tolerance. The primary procedure does not explicitly stop on singletons. Now let $|C_t|=1$. Every outcome has guarded loss at least one, so Eq.~\eqref{eq:utility} has a nonpositive numerator. A8 can therefore stop even below the confidence cutoff and even when that one crop is wrong.
+
+Under count-based calibration, a purchase can change the cutoff by moving a record into another group, even with little change in the scores. The objective measures the change in the provisional set that the purchase would produce. The final cutoff can return a larger set once the loop has ended.
+
+\begin{table}[tp]
+\caption{Relative measurement prices used in simulation. Buying all measurements costs 4, 11 and 8 under schedules A, B and C.}\label{tab:cost}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{Schedule} & \textbf{N / P / K / pH} & \textbf{NPK bundle} \\\midrule
+A & 1 / 1 / 1 / 1 & -- \\
+B & 4 / 3 / 3 / 1 & -- \\
+C & 4 / 3 / 3 / 1 & 7 \\
+\bottomrule\end{tabular*}
+\end{table}
+
+Follow Fig.~\ref{fig:acquisitionflow} from the public inputs through the stopping checks to the purchase and update.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.88\columnwidth]{figures/acquisition_flow_uml.pdf}
+\caption{How the acquisition loop checks the budget, charges for a reading and updates the public state. A confidence stop requires a nonempty provisional set.}\label{fig:acquisitionflow}
+\end{figure}
+
+Once a reading is bought, it becomes part of the state used to value the next action, as Fig.~\ref{fig:architecture} shows.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.78\columnwidth]{figures/system_architecture_uml.pdf}
+\caption{Provisional sets guide the purchase loop. After the procedure stops, the terminal threshold sets the returned labels as shown in Fig.~\ref{fig:terminalcalibration}.}\label{fig:architecture}
+\end{figure}
+
+\subsection{Computational structure and acquisition safeguards}
+
+For each crop, factoring a new dense covariance costs cubic time in the number of observed features, followed by a quadratic solve for each residual. Here we have 22 crops and at most seven features. When the mask and noise profile repeat, the code reuses the factor and batches candidate posteriors on CPU. The final cache can score actions for reuse across budgets, then filter them for affordability at selection. Resetting the random stream for each action keeps its draws fixed when the feasible action set changes.
+
+A purchase is processed as a single operation. The simulator checks the budget, charges for the new features and reveals their values. The underlying readings are drawn beforehand and stay the same across policies and action orders. A bundle charges each feature at most once. The policies therefore act on a shared simulated measurement scenario.
+
+\section{Experimental Setup}
+
+\begin{table}[tp]
+\caption{How Phase 2 divides records into separate partitions, with fixed quotas for each crop.}\label{tab:split}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{Partition} & \textbf{Records} & \textbf{Per class} \\\midrule
+Fitting & 990 & 45 \\
+Development & 242 & 11 \\
+Final calibration & 528 & 24 \\
+Test & 440 & 20 \\
+\bottomrule\end{tabular*}
+\end{table}
+
+The benchmark has 2,200 records, seven features and 22 crop labels. Table~\ref{tab:split} separates four jobs. Fitting estimates the preprocessing and model parameters. Development is where we choose the policy and provisional cutoffs. Final calibration uses the frozen procedure to estimate its thresholds. The test partition measures how the resulting procedure performs. Repeated development use can favor selected choices, and Phase~1 had already inspected the original test partition.
+
+For the frozen comparison, we record hashes for the dataset, split, model and source code along with corruption settings, prices, actions, budgets, policies, stopping rules, seeds and analysis. The access log places the reserved Phase~2 reads after the freeze and the acquisition cutoff fitting before its test terminal predictions. We report from those saved evaluations.
+
+For robustness, running nine classifiers on 66 conditions over ten seeds (42--51) produces 5,940 metric rows. For reliability, the same seeds cross 24 matched and nine mismatched protocols, three Gaussian models, two calibration methods and four targets, yielding 7,920 rows. Within a seed and protocol we use one score per original calibration record. Combining those scores across corruption seeds would count the same records repeatedly.
+
+For acquisition, we use seeds 42--44 and compare ten policies on clean and noisy readings with schedule B caps of 0, 1, 4, 7 and 11. The noise standard deviation is 0.10 times the fitting standard deviation for each feature. We use smaller grids for schedules A/C and model ablations. The 180,576 calibration and 150,480 test episodes make 331,056 procedure evaluations, with the underlying records reused.
+
+The public dataset distributed by Ingle~\cite{ingle} has 100 records for each crop. We checked for missing cells, exact duplicates and near-duplicates at the configured standardized distance of 0.05 and found none. The split assigns 45 fitting, 11 development, 24 calibration and 20 test records per crop.
+
+\subsection{Baselines and comparable observations}
+
+For a matched protocol we use the same corruption rule in calibration and testing, drawing from independent deterministic streams. Competing methods see the same generated values. The acquisition simulator also draws future physical readings in advance and reveals them only on purchase. A6 and A8 therefore have the same potential readings, budgets and stopping rules. A9 is the only policy with privileged access.
+
+The classification comparison also includes median and KNN imputation, random forest and histogram gradient boosting from scikit-learn~\cite{pedregosa2011}. KNN uses five neighbors and both imputers keep entirely empty features. The forest uses 300 trees, one worker and a minimum leaf size of one. The boosting model runs for 150 iterations. Both tree models use random state 42 and other settings follow the library defaults in the code.
+
+In Phase~2, EGNB and M2 median refer to the same saved pipeline. EGNB, median and KNN use fitting-only standardization followed by Gaussian naive Bayes with variance smoothing $10^{-8}$. M1 uses fitting-only median imputation, the classifier's default smoothing and no standardization.
+
+The historical Phase~1 EGNB reached 99.55\% accuracy using 1,760 training records. For Phase~2 robustness we fit again on 990 records and report macro F1. To form the missing-input average, we give equal weight to 21 positive MCAR/MAR/MNAR settings and seven structured masks, including the empty mask. The noisy-input average gives equal weight to five positive matched noise levels. Each average weights the conditions in its experiment grid.
+
+\subsection{Metrics and statistical analysis}
+
+Point accuracy asks how often the first crop is right. Macro F1 gives every crop equal weight. For a set prediction, we count coverage and report the gap from the target, mean and median size, singleton accuracy and rate, empty and full set rates, and the support for crop classes and observation groups. We retain the counts used to calculate coverage. The application abstains whenever the set has other than one crop. Brier score, negative log-likelihood and expected calibration error measure the probabilities behind these decisions.
+
+For acquisition we also track what the policy paid, how many readings it bought, how long it ran, and where and why it stopped. A smaller set can be the result of eliminating the true crop, so we read size together with coverage and abstention. Outputs from the oracle carry a privileged flag.
+
+To estimate how the results depend on the test records, we draw 1,000 paired bootstrap replicates~\cite{efron1979}. Each time a record is drawn, all its outcomes across corruption seeds come with it. We use the same record and corruption context across methods in a pair. The resulting intervals are pointwise and condition on the fixed split and fitted cutoffs. Drawing a new calibration sample would add another source of variation.
+
+For each contrast family we apply Holm correction~\cite{holm1979} to paired tests of correctness and cost. The Wilcoxon test for mean per-record correctness over seeds uses \texttt{zsplit} zero handling and is recorded as \texttt{macro\_f1\_cluster\_p}. H3 \texttt{accuracy\_p} uses the same correctness endpoint with default zero handling. For F1 we resample the confusion counts and compute the F1 interval from those replicates. We interpret the Wilcoxon tests according to their correctness or cost endpoints.
+
+\subsection{Implementation and computation}
+
+The Gaussian batches and public-state caches run on CPU. In the frozen run, classification and reliability take 618.98 seconds, acquisition takes 726.90, and reporting takes 55.41. This is about 23.35 minutes before preparation, audits and tool waits are included. The times describe this implementation with its caches in use.
+
+The preflight record reports 131 passing tests. The checks cover Gaussian likelihoods for all 128 masks, conformal ranks and ties, the conditional sampler, budget accounting, protection of hidden information and deterministic replay.
+
+The inference code uses NumPy~\cite{harris2020} and SciPy~\cite{virtanen2020}. The freeze records Windows 11 (10.0.26300), NumPy 2.2.6, SciPy 1.17.1, pandas 3.0.5, scikit-learn 1.8.0, joblib 1.5.3 and matplotlib 3.10.8. Together with the saved hashes, these versions identify the environment used to obtain the results.
+
+\subsection{Interpretation of coverage and efficiency endpoints}
+
+For each outcome, ask whether the set contains the correct crop, count its labels, and check whether the application would abstain. Across $N$ outcomes, averaging those quantities gives
+\begin{align}
+\widehat{\operatorname{cov}}&=N^{-1}\sum_{i=1}^{N}\mathbf1\{y_i\in C_i\},\\
+\overline{|C|}&=N^{-1}\sum_{i=1}^{N}|C_i|,\\
+\widehat{\operatorname{abstain}}&=N^{-1}\sum_{i=1}^{N}\mathbf1\{|C_i|\ne1\}.
+\end{align}
+For singleton accuracy, restrict the denominator to outcomes where $|C_i|=1$. If that group is empty, its accuracy is undefined. Table~\ref{tab:metrics} lists the denominators. A set containing all 22 labels attains coverage on every record and leaves every crop under consideration.
+
+Negative log-likelihood rises as the model gives less probability to the correct crop. Multiclass Brier score measures squared probability error, and expected calibration error checks confidence agreement within bins. These diagnostics describe the probabilities, while set metrics describe the labels a cutoff leaves in the output.
+
+\begin{table}[tp]
+\caption{What each metric counts and which outcomes enter its denominator.}\label{tab:metrics}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}\toprule
+\textbf{Endpoint} & \textbf{Denominator / meaning} \\\midrule
+Point accuracy & All evaluated outcomes \\
+Set coverage & All outcomes; true label included \\
+Empty-set rate & All outcomes; no label returned \\
+Singleton accuracy & Only singleton outcomes \\
+Abstention & All outcomes; size is not one \\
+Mean cost & Actual expenditure per episode \\
+\bottomrule\end{tabular*}
+\end{table}
+
+\section{Results and Evaluation}
+
+\subsection{Robust classification}
+
+\begin{table}[tp]
+\caption{Final macro F1 on clean inputs and averages over the specified corruptions. The asterisk marks the shared EGNB and median pipeline.}\label{tab:robust}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Model} & \textbf{Clean} & \textbf{Missing} & \textbf{Noisy} \\\midrule
+EGNB* & 0.9909 & 0.5682 & 0.8171 \\
+Median* & 0.9909 & 0.5682 & 0.8171 \\
+M4 diagonal & 0.9909 & 0.8386 & 0.8171 \\
+M7 full & 0.9909 & 0.8381 & 0.8119 \\
+M8 noise-aware & 0.9909 & 0.8381 & 0.9213 \\
+\bottomrule\end{tabular*}
+\end{table}
+
+Start with the Clean column of Table~\ref{tab:robust} and the corresponding bars in Fig.~\ref{fig:01}. When every reading is available, the displayed procedures all reach macro F1 of 0.9909.
+
+Hide some of the readings and the tie disappears. Median imputation gives mean macro F1 of 0.5682, while integrating out the readings with diagonal M4 gives 0.8386. M7 and M8 both give 0.8381. Over the broader grid, M7 beats M4 in 14 conditions and falls below it in 45, with the other conditions tied. Adding cross-feature covariance alone gives little evidence of a consistent gain.
+
+When the readings are present but noisy, the positive matched noise grid gives macro F1 of 0.9213 for M8, 0.8171 for M4 and 0.8119 for M7. M8 and M7 share their fitted covariance, so their comparison isolates the modeled measurement variance on this grid. Changing reference readings can also lower performance. Reducing rainfall by 20\% gives M8 macro F1 of 0.8920, compared with 0.9909 on complete and unperturbed inputs. The crop label is held fixed, so this is a measurement of sensitivity to the chosen perturbation.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/robustness_summary.pdf}
+\caption{Final macro F1 on clean inputs and mean macro F1 over the specified missing and noisy conditions.}\label{fig:01}
+\end{figure*}
+
+\subsection{Conformal reliability}
+
+\begin{table}[tp]
+\caption{Final sets at a nominal 95\% across 24 matched conditions and ten seeds. Each row uses 105,600 outcomes from 440 original test records. G denotes global calibration and M denotes Mondrian calibration.}\label{tab:conformal}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Model / method} & \textbf{Cov. (\%)} & \textbf{Size} & \textbf{Empty (\%)} \\\midrule
+M4 / G & 95.81 & 3.441 & 1.37 \\
+M4 / M & 95.75 & 3.574 & 1.54 \\
+M7 / G & 95.83 & 3.453 & 1.19 \\
+M7 / M & 95.76 & 3.583 & 1.39 \\
+M8 / G & 95.73 & 2.477 & 1.23 \\
+M8 / M & 95.63 & 2.607 & 1.43 \\
+\bottomrule\end{tabular*}
+\end{table}
+
+Table~\ref{tab:conformal} and Fig.~\ref{fig:conformal} let us read set size together with coverage. Figure~\ref{fig:08} shows what happens when the observations used to estimate the cutoff differ from those used to evaluate it.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/conformal_summary.pdf}
+\caption{Matched final 95\% coverage, set size and empty-set rate from the saved reliability results. The coverage panel zooms around the target. The summaries use the saved aggregate counts without reconstructing error bars.}\label{fig:conformal}
+\end{figure*}
+
+At the matched 95\% target, global M8 includes the true crop in 95.73\% of outcomes and keeps 2.477 crops on average. Global M4 gives 95.81\% coverage with 3.441 labels. The M8 shortlist is 28.03\% smaller on average, with a small drop in coverage. Global M7 covers 95.83\% and returns 3.453 labels on average. The empty-set rate counts records for which no crop makes the cutoff.
+
+Now apply a different cutoff for each observation count group. Sets grow on average for all three models. With M8, Mondrian calibration returns 2.607 labels on average compared with 2.477 for global calibration. A count group can include several observation masks and a group with little support can fall back to the full set. These averages leave coverage for particular masks unresolved.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.88\textwidth]{figures/08_calibration_mismatch_outlined.pdf}
+\caption{How empirical coverage changes when the Phase~2 calibration and test observation processes differ in the simulated comparisons.}\label{fig:08}
+\end{figure*}
+
+With a matched 95\% target, mean empirical coverage spans 93.86\% to 100\% across conditions. None of the reported conditional intervals lies wholly below the target. Switching to the declared mismatch contrasts produces a mean drop of 22.41 percentage points. The coverage obtained with matching inputs and the drop from using a mismatched cutoff describe different protocols.
+
+\subsection{Adaptive measurement acquisition}
+
+\begin{table*}[!t]
+\caption{Purchases under noise with schedule B and budget 11. All policies use M8 and final global calibration at 95\%. A8 uses a provisional 90\% target for decisions. Each row uses 1,320 outcomes from 440 original records.}\label{tab:acquisition}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{Policy} & \textbf{Accuracy (\%)} & \textbf{Coverage (\%)} & \textbf{Mean size} & \textbf{Empty (\%)} & \textbf{Mean cost} \\\midrule
+A0 Full & 98.86 & 95.53 & 0.958 & 4.24 & 11.000 \\
+A1 None & 85.08 & 95.83 & 1.403 & 0.00 & 0.000 \\
+A2 Random & 95.76 & 96.29 & 1.030 & 0.08 & 1.617 \\
+A3 Cheapest & 95.83 & 96.67 & 1.039 & 0.00 & 1.224 \\
+A4 Fixed order & 95.68 & 96.29 & 1.033 & 0.00 & 2.078 \\
+A5 Static & 96.97 & 95.00 & 0.964 & 3.64 & 7.000 \\
+A6 Entropy & 96.14 & 96.97 & 1.031 & 0.00 & 1.086 \\
+A7 Unweighted & 91.52 & 96.06 & 1.176 & 0.00 & 0.548 \\
+A8 Proposed & 90.00 & 96.06 & 1.220 & 0.00 & 0.354 \\
+\bottomrule\end{tabular*}
+\end{table*}
+
+Begin with the shared spending cap of 11 in Table~\ref{tab:acquisition}. The point and interval estimates in Fig.~\ref{fig:intervals} describe these outcomes. Figure~\ref{fig:09} follows the same comparisons across the budget grid.
+
+With weather alone (A1), point accuracy is 85.08\% and there is no cost. Buying the full panel (A0) gives 98.86\% for 11, while the fixed subset (A5) gives 96.97\% for 7. Random and cheapest-first purchases also beat A8 on accuracy and spend more. The entropy policy A6 gives 96.14\% for 1.086. The guarded policy A8 gives 90.00\% for 0.354.
+
+Start with A1 as the zero-purchase baseline and allow A8 to buy a soil reading. Point accuracy rises by 4.92 percentage points (paired 95\% interval 3.48 to 6.52), and the set returned by A8 shrinks by 0.183 labels on average (reduction interval 0.154 to 0.214).
+
+The comparison with A6 tells us what A8 gives up for its low spending. It saves 0.732 units (paired 95\% reduction interval 0.639 to 0.849) and loses 6.14 percentage points of accuracy (loss interval 4.62 to 7.80). The final set has 0.189 more labels on average, and coverage is 0.91 percentage points smaller. In the earlier 22-record development pilot, the two methods had the same accuracy. The frozen comparison reveals an accuracy--cost trade-off that the pilot did not show.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/policy_intervals.pdf}
+\caption{Policies under noise at budget 11 with 95\% conditional bootstrap intervals clustered by record. These intervals describe each policy endpoint. Tests of differences require the paired contrasts. The dashed line marks 95\% terminal coverage.}\label{fig:intervals}
+\end{figure*}
+
+At the 95\% interval level, A8's accuracy spans 87.95\% to 92.05\% and A6's spans 94.77\% to 97.35\%. Their terminal coverage intervals are 94.62\% to 97.20\% and 95.76\% to 98.11\%, respectively. The resampling units are the 440 original records, each with its repeated seed outcomes. To estimate a policy difference we use aligned records.
+
+\subsection{Accuracy-cost frontiers and failures}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/09_accuracy_cost_outlined.pdf}
+\caption{Accuracy and mean relative cost at the Phase~2 budget settings. The lines connect the measured points.}\label{fig:09}
+\end{figure*}
+
+How can A8 cover the true crop in 96.06\% of terminal sets and rank it first only 90.00\% of the time? A terminal set can retain several crops. On some records, another crop comes first and the correct crop still survives the cutoff. This counts toward coverage and leaves the point prediction wrong.
+
+For A0 and A5, mean set size is below one because some sets are empty. Their empty-set rates are 4.24\% and 3.64\%, respectively. A6 and A8 have no empty sets in this comparison. The application abstains if all labels are removed or several are retained.
+
+Consider a provisional set with just one crop. A new reading could change which crop comes first without yielding any decrease in guarded loss. If the current crop is wrong, the policy can still stop. The terminal cutoff can keep additional crops at that point, but the purchase decisions have already been made.
+
+Each point in Fig.~\ref{fig:09} comes from an evaluated cap, and the empirical frontier retains exact ties. Adding a bundle can change which routes the policy can afford and which features it sees together. The frontier therefore describes the evaluated prices and budgets.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/purchase_and_set_profile.pdf}
+\caption{Purchase behavior and final sets under primary noisy budget 11. A8 buys nothing in 84.02\% of episodes. The multi-label share is the remainder after removing empty, singleton and full sets. No full sets occur in this condition.}\label{fig:profile}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/acquisition_ablation.pdf}
+\caption{A8 component comparisons at budget 7 from the saved ablation results. G and M identify global and Mondrian provisional cutoffs. Final calibration is global at 95\% in both the clean and noisy conditions.}\label{fig:ablation}
+\end{figure*}
+
+In Fig.~\ref{fig:profile}, the policy stops without buying anything in 84.02\% of A8 episodes, 67.05\% of A6 episodes and 100\% of A1 episodes. The final singleton rates are 78.48\% for A8 and 96.89\% for A6. A8 spends less partly by buying less often, and its calibrated result leaves several crops for review more often.
+
+\subsection{Component ablations}
+
+\begin{table}[tp]
+\caption{Noisy A8 comparisons at budget 7 with schedule B and a final global target of 95\%. The grouping column describes the cutoffs used during acquisition.}\label{tab:ablation}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Model / group} & \textbf{Acc. (\%)} & \textbf{Cov. (\%)} & \textbf{Cost} \\\midrule
+M8 / global & 90.00 & 96.06 & 0.339 \\
+M4 / global & 83.94 & 95.53 & 0.095 \\
+M7 / global & 85.30 & 96.06 & 0.186 \\
+M8 / mondrian & 87.80 & 95.76 & 0.194 \\
+\bottomrule\end{tabular*}
+\end{table}
+
+Hold A8 and budget 7 fixed, then change its model or the cutoff used during acquisition. Table~\ref{tab:ablation} shows the noisy results, and Fig.~\ref{fig:ablation} includes the corresponding clean comparisons.
+
+Under noise, M4/global and M7/global buy at lower mean cost than M8/global and achieve lower point accuracy. If we keep M8 and change the provisional cutoff from global to Mondrian, both cost and accuracy also fall. These changes can affect both the posteriors and the step where each episode ends.
+
+Under Mondrian scoring a purchase can move a record to a different count group. The next prediction set can change because the probabilities changed, because the cutoff changed, or both. The saved threshold identifiers and group transitions help distinguish these effects. If a sparse target group returns all crops, the loss can also be insensitive to which action reached it.
+
+With clean measurements, M4/global reaches 99.09\% accuracy at cost 0.991. M8/global gives 98.64\% at 1.021. In the noisy condition the corresponding points are 83.94\% at 0.095 and 90.00\% at 0.339. The effect of the observation model depends on what the measurements are like and which decisions the model leads the policy to make.
+
+\section{Discussion}
+
+A median enters the likelihood just as a measured value would. The diagonal model removes that extra input by integrating over the missing feature. Missing-input macro F1 rises by 0.2704, with the same clean score. Under MNAR the fact that a reading is hidden can itself be evidence about the crop. Integrating over the missing value leaves that evidence unused.
+
+Why does keeping all the covariance terms do so little on this benchmark? The mean absolute off-diagonal correlation is 0.0576 in the fitting diagnostic, which is consistent with weak linear dependence within crop classes. The diagnostic alone cannot explain an individual error. For M7 and M8, we hold the fitted covariance fixed, so the gain under noise accompanies the change in the likelihood's assumed measurement variance.
+
+Calibration has two ingredients here. The classifier supplies the scores and the calibration records determine where to place the cutoff. With matched records, M8 returns fewer labels than M4 and M7 at similar coverage. Grouping by observation count made the sets larger on average. When the observation process differs between calibration and evaluation, coverage falls by an average of 22.41 percentage points in the declared contrasts. A cutoff's behavior depends on the scores it was fitted to.
+
+In the primary noisy comparison, 84.02\% of A8 episodes start with one provisional label. The same fraction buys no readings. The guarded objective cannot reward a purchase from a singleton, but entropy can still respond to a change in the probabilities. The stop log records cases that meet the confidence rule and cases with no positive utility. The aggregate fractions alone do not tell us which rule stopped an individual case. A8 improves on weather alone, and A6 buys more often and reaches higher accuracy.
+
+\subsection{Practical meaning of the trade-off}
+
+The value of a set depends on what happens to it after prediction. An agronomist can start with several crops, so both coverage and the effort required to review the remaining candidates matter. An automatic system that acts on a single crop gives point accuracy more weight. In the primary noisy comparison, A6 and full acquisition reach higher accuracy at greater mean expense. A practical choice would require actual test prices and the consequences of a wrong recommendation.
+
+The penalty makes the empty prediction costly. Once a set contains one crop, however, all singleton predictions have the same loss. An objective sensitive to classification error or to the effect of several purchases could value a change in the first choice even at the same expected set size. Such an objective would need new development evidence and independent evaluation.
+
+\subsection{Research hypotheses and scope of support}
+
+Each hypothesis is supported in some conditions. For H1, integrating out missing readings and including matched noise provide the main gains. For H2, with matched calibration coverage is usually close to the target. Grouping by count gives larger mean sets, and mismatch leads to lost coverage. For H3, A8 improves on using weather alone with low spending. Entropy acquisition reaches higher point accuracy in the primary comparison.
+
+\section{Limitations and Threats to Validity}
+
+All these results come from one balanced public benchmark, with crop labels that represent its recommendations. A field population can differ in crop prevalence, season, geography, measurement conventions and sensor error. Those differences can change priors, error and coverage. Actual soil-test prices and field outcomes require independent data. There are also few calibration and test records per crop, which limits conclusions about individual labels.
+
+Phase~2 fixes the procedure before the documented final calibration and evaluation. Phase~1 had already examined these test rows, which limits how independently the overall benchmark supports the findings. The development records were also used repeatedly, so favorable choices on that partition may look better than they would on new records.
+
+With fixed crop quotas, the exchangeability assumptions need care both across records and within count groups. If the observation process changes, a previously calibrated cutoff can lose coverage. The shifts here apply numerical changes to temperature, humidity and rainfall while keeping the original crop labels. They measure sensitivity to those changes. Future climates and coverage on individual farms need evidence from the corresponding populations.
+
+The sampler draws from class Gaussians with independent additive measurement error. If features go missing informatively or the assumed noise is wrong, both the posterior and the estimated gain from a purchase can change. A simulated bundle can also contain readings that violate physical constraints. Our prices are synthetic, and a singleton can end the search early, so the measured savings need to be read in that setting.
+
+Each interval conditions on the observed split and fitted cutoff and applies pointwise. It leaves out variation from calibration sampling and from using a different data source. Repeated corruption seeds show the same record under different simulated conditions. The paired Wilcoxon tests address correctness or cost, and the confusion-count bootstrap estimates uncertainty in F1.
+
+\subsection{Evidence available for independent reproduction}
+
+The tables and derived plots can be recovered from the saved summaries. The package includes the original plot and diagram assets, including the two outlined plots from the final results. To reproduce the experiment, one also needs the exact raw CSV, row identities, fitted models, scenario configurations and saved record-level outputs. The freeze supplies input hashes, and the access log shows when the reserved reads and terminal evaluations occurred.
+
+\section{Conclusion and Future Work}
+
+The missing-input result begins with a simple change to the likelihood. Integrating out unobserved readings with a diagonal Gaussian moves macro F1 from 0.5682 to 0.8386. When the simulated noise matches the error model, including its variance improves classification under noise and produces smaller calibrated sets on average. Full covariance by itself gives little consistent gain. Coverage falls when the calibration and evaluation conditions differ. A8 improves on weather alone at low cost, with a loss of 6.14 percentage points of accuracy relative to entropy acquisition in the primary noisy comparison.
+
+The next evaluation needs farms and seasons, measured sensor errors, and real soil-test prices. A policy that can still value a purchase when only one crop remains could reduce early stopping. It would need new development data and a fresh frozen evaluation. Adding satellite data would require records tied to locations and dates. Independent field studies are needed to measure agronomic benefit and deployment reliability.
+
+\IEEEtriggeratref{3}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
