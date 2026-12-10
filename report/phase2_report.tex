@@ -1,0 +1,631 @@
+\documentclass[11pt,a4paper]{article}
+\pdfminorversion=7
+
+% --- Core Typography & Geometry Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{tabularx}
+\setlength{\headheight}{14pt}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% --- Graphicspath for seamless image inclusion in Overleaf / Local LaTeX ---
+\graphicspath{{../phase2/results/final/figures/}{../phase2/results/audit/}
+    {../IEEE_Final_Submission/figures/}{phase2/results/final/figures/}
+    {phase2/results/audit/}{IEEE_Final_Submission/figures/}}
+
+% --- Hyperlink Configuration ---
+\hypersetup{
+    pdftitle={Phase 2 Extension Report - TERRA},
+    pdfauthor={Hammad Ullah Khan and Hunain Shahid},
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=teal!70!black
+}
+
+% --- Code Listings Configuration ---
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!8},
+    keywordstyle=\color{blue!80!black}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{red!70!black}
+}
+
+% --- Header and Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Phase 2: Crop Recommendation Extension Report}
+\lhead{Smart Crop Recommendation System}
+\rfoot{Page \thepage}
+
+% --- Title & Metadata ---
+\title{\textbf{Phase 2 Extension Report: TERRA, a Reliable and Cost-Aware Crop Recommendation System}}
+\author{\textbf{Hammad Ullah Khan} (24i-2539) \quad \& \quad \textbf{Hunain Shahid} (24i-0127) \\
+\normalsize Group: 75 \quad | \quad Course: Machine Learning \quad | \quad Instructor: Mr.~Ahmed Raza \\
+\normalsize Department of AI and DS \\
+\normalsize Base Article: Sawant et al. (2026), \textit{Discover Artificial Intelligence}, Springer Nature \\
+\normalsize Project Repository: \url{https://github.com/HammadKhan71/ML-Iteration-1}}
+\date{December 10, 2026}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Phase 2 extends the crop recommendation benchmark reproduced from Sawant et al.~(2026) to incomplete inputs, noisy measurements, and limited testing budgets. TERRA combines observed-feature Gaussian classification, split-conformal crop sets, and adaptive soil-test acquisition. The public benchmark contains 2,200 records and 22 crop classes. Under missing inputs, average macro F1 improves from \textbf{0.5682} for median imputation to \textbf{0.8386} for diagonal Gaussian marginalization. Under positive matched noise, the noise-aware model achieves \textbf{0.9213} macro F1 versus 0.8119 for the full-covariance model without a noise term. At a 95\% nominal target, matched global calibration with the noise-aware model covers \textbf{95.73\%} of outcomes and returns 2.477 labels per set on average. In the primary noisy acquisition comparison, the proposed policy reaches \textbf{90.00\%} point accuracy at mean cost \textbf{0.354}. Weather alone reaches 85.08\% at zero cost, and entropy acquisition reaches 96.14\% at cost 1.086. The measured effects describe the benchmark under simulated sensing and cost conditions.
+\end{abstract}
+
+\textbf{Keywords:} Precision Agriculture, Crop Recommendation, Gaussian Classification, Conformal Prediction, Cost-Aware Measurement Acquisition, Reproducibility.
+
+\hrulefill
+\vspace{0.8em}
+
+
+% ------------------------------------------------------------------
+\section{Selected Research Paper Documentation}
+% ------------------------------------------------------------------
+The base article reproduced in Phase 1 provides the starting benchmark for Phase 2 \cite{base}.
+\begin{itemize}
+    \item \textbf{Title:} An IoT-driven machine learning system for real-time smart crop recommendation and optimization in precision agriculture
+    \item \textbf{Authors:} Nitish Rupesh Sawant$^1$, Anuj Kumar$^{1*}$, Sangeeta Pant$^{2*}$, and Ketan Kotecha$^2$
+    \item \textbf{Affiliations:} $^1$School of Computer Science Engineering \& Applications, D Y Patil International University, Pune, India; $^2$Symbiosis Institute of Technology, Symbiosis International University, Pune, India.
+    \item \textbf{Journal:} \textit{Discover Artificial Intelligence}, Vol.~6, Article~194 (Published 2026).
+    \item \textbf{Publisher:} Springer Nature.
+    \item \textbf{DOI:} \href{https://doi.org/10.1007/s44163-026-00896-y}{10.1007/s44163-026-00896-y}
+    \item \textbf{Canonical Dataset:} Atharva Ingle Crop Recommendation Dataset (\href{https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset}{Kaggle}) \cite{dataset}.
+    \item \textbf{Reproduction Repository:} \url{https://github.com/HammadKhan71/ML-Iteration-1}
+\end{itemize}
+
+Phase 1 reported 438 correct predictions on 440 complete test records, or 99.55\% accuracy for Enhanced Gaussian Naive Bayes (EGNB). Phase 2 preserves the classification problem and studies three research questions. H1 evaluates robustness to missingness, noise, and shift. H2 evaluates whether crop sets attain their stated coverage with useful sizes. H3 evaluates the accuracy, coverage, and measurement cost of acquiring soil readings under a budget.
+
+
+% ------------------------------------------------------------------
+\section{System Methodology \& Architecture}
+% ------------------------------------------------------------------
+
+TERRA estimates crop probabilities from the inputs already available, constructs a candidate crop set, and evaluates which soil test could reduce uncertainty. Figure~\ref{fig:architecture} shows the classifier, the provisional acquisition loop, and the terminal prediction workflow.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.93\textwidth,height=4.25in,keepaspectratio]{system_architecture_uml.pdf}
+\caption{Phase 2 system architecture. The scorer uses observed readings. Provisional thresholds support acquisition and a final threshold is applied to frozen terminal outputs.}
+\label{fig:architecture}
+\end{figure}
+
+
+
+\subsection{Measurement and Decision Layers}
+\begin{enumerate}
+    \item \textbf{Initial observations.} Temperature, humidity, and rainfall are available at the start of each acquisition episode. Nitrogen, phosphorus, potassium, and pH are potentially purchasable. The robustness experiments also cover other observed-feature masks.
+    \item \textbf{Gaussian inference.} An observation mask identifies which dimensions enter the likelihood. M8 also uses feature-level measurement variance.
+    \item \textbf{Provisional uncertainty and acquisition.} A development-calibrated cutoff constructs the crop set. The policy estimates the value of affordable tests, buys a measurement or stops, and updates its state after each purchase.
+    \item \textbf{Terminal prediction and presentation.} The final evaluation applies a separate cutoff after acquisition ends. The dashboard displays live provisional sets and saved final comparisons.
+\end{enumerate}
+Ordinary policies see the public observations, assumed noise, remaining budget, and acquisition history. The simulator holds the hidden soil measurements and true label. A9 has privileged access in a separate research path.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\textwidth,height=4.8in,keepaspectratio]{acquisition_flow_uml.pdf}
+\caption{Sequential measurement acquisition. The policy checks affordable actions, ranks their expected improvement, and updates the public state when a reading is purchased.}
+\label{fig:acquisition-flow}
+\end{figure}
+
+
+
+\subsection{Interactive Research Dashboard}
+The React interface and local FastAPI backend provide a project walkthrough, a Crop Explorer for changing observed inputs, a Measurement Lab with budgets and replayable traces, and a Results section for final metrics and research verification. The optional Three.js field is an illustration. The Windows package uses the fitted models and fitting/development examples for live inference.
+
+
+% ------------------------------------------------------------------
+\section{Mathematical Formulation of Enhanced Gaussian Naive Bayes}
+% ------------------------------------------------------------------
+
+Phase 2 retains EGNB as a reference and extends Gaussian classification to operate on a subset of observed inputs. The seven available dimensions are nitrogen, phosphorus, potassium, temperature, humidity, pH, and rainfall.
+
+
+\subsection{StandardScaler Normalization}
+For feature $j$, the mean $\bar{x}_j$ and scale $s_j$ are computed on the 990 fitting records. The standardized input is $z_j=(x_j-\bar{x}_j)/s_j$. A raw measurement variance $v_j$ becomes $v_j/s_j^2$ on the standardized scale. This transformation keeps the noise model and the fitted Gaussian covariance in compatible units.
+
+
+\subsection{Gaussian Conditional Likelihood and MAP Decision Rule}
+Let $S$ index the observed features and $c$ denote a crop class. The Gaussian scorer standardizes inputs with fitting-only statistics and computes
+\begin{equation}
+  p(c\mid x_S) \propto \pi_c\,\mathcal{N}(x_S;\mu_{c,S},\Sigma_{c,SS}+D_S),
+\end{equation}
+where $\pi_c$ is the fitted crop prior and $D_S$ is the assumed observation-noise variance on the standardized scale. The observed submatrix integrates over the missing dimensions. When $S$ is empty, the posterior is the class prior. Likelihood calculations use Cholesky solves and log-space normalization.
+
+\textbf{M4} uses a diagonal covariance and $D_S=0$. \textbf{M7} uses a regularized class covariance and $D_S=0$. \textbf{M8} shares M7's fitted covariance and includes $D_S$.
+
+For M7 and M8, shrinkage combines the empirical covariance $\widehat{\Sigma}_c$ and its diagonal according to
+\begin{equation}
+    \Sigma_c=(1-\lambda)\widehat{\Sigma}_c+
+       \lambda\,\mathrm{diag}(\widehat{\Sigma}_c),\qquad \lambda=0.50.
+\end{equation}
+The point prediction is the maximum a posteriori class, $\arg\max_c p(c\mid x_S)$.
+
+
+\subsection{Global and Mondrian Conformal Prediction}
+Split conformal \cite{conformal} wraps the Gaussian posterior in a set-valued prediction. Each calibration record contributes the score $s_i=1-p(y_i\mid x_i)$ for its observed class $y_i$. For target coverage $1-\alpha$, the cutoff $q$ is the $k$th smallest calibration score. The prediction set contains every label at or below the cutoff.
+\begin{equation}
+  k=\lceil(n+1)(1-\alpha)\rceil,\qquad
+  C(x)=\{c:1-p(c\mid x)\leq q\}.
+\end{equation}
+Ties at the threshold are included and the order statistic is taken without interpolation. With 528 records the 95\% target uses rank 503. If $k>n$, the threshold is infinite and the set contains every crop. An empty set is also a valid output of the implemented scoring rule and is recorded as such.
+\begin{table}[H]
+\centering
+\small
+\caption{Calibration variants and output semantics.}\label{tbl:confmethod}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Item & Behavior\\\midrule
+Global split & One threshold per fixed calibration case.\\
+Count-based Mondrian & Separate thresholds for 0--2, 3--4, and 5--7 observed features.\\
+Sparse group & Fewer than 20 calibration scores triggers full-label fallback.\\
+Nominal targets & Static reliability evaluates 80\%, 90\%, 95\%, and 99\%. Final acquisition evaluates 90\% and 95\%.\\
+Recommendation & The interface recommends a crop for a singleton set and abstains for any other set size.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Conditional Gaussian Sampling and Cost-Aware Acquisition}
+Generative active feature acquisition estimates the value of unobserved measurements before buying them \cite{afa}. Here, for class $c$, observed indices $S$, and candidate indices $J$, define $A_c=\Sigma_{c,SS}+D_S$. The prospective observed reading uses Gaussian conditional mean and covariance
+\begin{align}
+  m_{c,J\mid S} &= \mu_{c,J}+\Sigma_{c,JS}A_c^{-1}(x_S-\mu_{c,S}),\\
+  V_{c,J\mid S} &= \Sigma_{c,JJ}-\Sigma_{c,JS}A_c^{-1}\Sigma_{c,SJ}+D_{J,\text{future}}.
+\end{align}
+The implementation uses linear solves. It draws a crop from the current posterior, then draws candidate readings jointly from that crop's conditional distribution. The joint sample preserves modeled dependencies for the NPK bundle. Ordinary comparisons share the same realized observations and comparable decision settings.
+
+\subsection{Objectives and stopping}
+Let $L(C)=|C|$ for nonempty provisional sets and $L(\varnothing)=23$ for 22 crop classes. For action $a$ with cost $c(a)$, A8 scores
+\begin{equation}
+  U(a)=\frac{L(C_{\mathrm{now}})-\frac{1}{100}\sum_{j=1}^{100}L(C_{\mathrm{after},j}(a))}{c(a)}.
+\end{equation}
+The empty-set penalty discourages scoring an empty set as a reduction in uncertainty. A7 uses the guarded improvement without cost division. A6 uses expected entropy reduction per cost, with an empty-set loss of $\log(22)+1$. The frozen adaptive configuration uses a 90\% provisional set objective, deterministic tie-breaking, a nonempty confidence cutoff of 0.8, and explicit singleton stopping disabled. An adaptive episode can stop when it has no positive utility, has no affordable action, exhausts its budget, or completes acquisition. Feasible positive-utility actions are ranked by their objective.
+
+
+% ------------------------------------------------------------------
+\section{Dataset Audit, Provenance \& Evaluation}
+% ------------------------------------------------------------------
+
+The audited file is \texttt{Crop\_recommendation.csv}. Phase 2 verified 150,034 bytes, 2,200 rows, seven numeric predictors and one target, zero nulls, and zero exact duplicates. The configured near-duplicate check found no pairs within 0.05 Euclidean distance in fitting-standardized feature space.
+\begin{center}
+\small\textbf{Dataset SHA-256}\par
+\ttfamily 54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e
+\end{center}
+
+\begin{table}[H]
+\centering
+\caption{Dataset Feature Summary and Statistical Ranges (2,200 Records)}
+\label{tab:feature_stats}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Feature} & \textbf{Mean} & \textbf{Std Dev} & \textbf{Min} & \textbf{25\%} & \textbf{Median} & \textbf{75\%} & \textbf{Max}\\
+\midrule
+$N$ (Nitrogen) & 50.55 & 36.92 & 0.00 & 21.00 & 37.00 & 84.25 & 140.00 \\
+$P$ (Phosphorus) & 53.36 & 32.99 & 5.00 & 28.00 & 51.00 & 68.00 & 145.00 \\
+$K$ (Potassium) & 48.15 & 50.65 & 5.00 & 20.00 & 32.00 & 49.00 & 205.00 \\
+Temperature & 25.62 & 5.06 & 8.83 & 22.77 & 25.60 & 28.56 & 43.68 \\
+Humidity & 71.48 & 22.26 & 14.26 & 60.26 & 80.47 & 89.95 & 99.98 \\
+pH & 6.47 & 0.77 & 3.50 & 5.97 & 6.43 & 6.92 & 9.94 \\
+Rainfall & 103.46 & 54.96 & 20.21 & 64.55 & 94.87 & 124.27 & 298.56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The 22 classes have 100 records each. The crop labels are \textit{apple, banana, blackgram, chickpea, coconut, coffee, cotton, grapes, jute, kidneybeans, lentil, maize, mango, mothbeans, mungbean, muskmelon, orange, papaya, pigeonpeas, pomegranate, rice, watermelon}. Table~\ref{tab:feature_stats} summarizes the full dataset. Figure~\ref{fig:features} shows the corresponding feature distributions in the fitting partition.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\textwidth,height=3.5in,keepaspectratio]{feature_distributions.png}
+\caption{Phase 2 fitting-partition distributions for the seven predictors, shown in original measurement units.}
+\label{fig:features}
+\end{figure}
+
+
+
+\subsection{Partition Roles and Development Checks}
+The seed-42 foundation manifest stores exhaustive, disjoint original row indices. Within each crop, it assigns 45 fitting rows, 11 development rows, 24 final calibration rows, and 20 test rows. Repeated use of development data and prior Phase 1 inspection of the benchmark test partition qualify the final evidence.
+\begin{table}[H]
+\centering
+\small
+\caption{Phase 2 partition sizes and authorized use.}\label{tbl:split}
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule Partition & Records & Per crop & Purpose\\\midrule
+Fitting & 990 & 45 & Fit preprocessing, models, and fitting-only selections.\\
+Development & 242 & 11 & Compare variants, calibrate provisional sets, and select policies.\\
+Final calibration & 528 & 24 & Calibrate scores after the final procedures were frozen.\\
+Test & 440 & 20 & Measure performance under the frozen configurations.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+A fitting-only five-fold check examined all 127 nonempty feature subsets. The full subset had the highest cross-validation accuracy at 99.596\%. Both EGNB and plain GNB classified all 242 clean development records correctly after fitting on 990 records. The frozen results below use the original 440 test records across the declared corruptions.
+
+
+% ------------------------------------------------------------------
+\section{Experimental Setup \& Leak-Free Protocol}
+% ------------------------------------------------------------------
+
+
+\subsection{Corruption Scenarios and Evaluation Grid}
+\begin{itemize}
+    \item \textbf{Missing features.} Missing completely at random (MCAR) uses independent random masks. Missing at random (MAR) removes soil readings depending on observed temperature. Missing not at random (MNAR) depends on the hidden value of the target feature. Structured masks include weather-only, soil-only, NPK-only, and all-missing scenarios.
+    \item \textbf{Noise and shifts.} Positive Gaussian noise levels range from 0.05 to 0.50 times fitting-feature scales. Additional scenarios vary assumed noise or simulate temperature, humidity, and rainfall shifts. Combined corruptions apply shift, then noise, then masking. All perturbations retain the original class label.
+    \item \textbf{Calibration match.} The reliability grid uses 24 matched conditions with separate draws under the same observation process and nine deliberately mismatched protocols. Nominal targets are 80\%, 90\%, 95\%, and 99\%.
+    \item \textbf{Cost and budget.} Clean and noisy acquisition use schedule B with budgets 0, 1, 4, 7, and 11. The noisy scenario adds Gaussian error with standard deviation 0.10 times each feature's fitting scale to the initial and purchased readings. Secondary noisy runs use budgets 0, 2, and 4 under schedule A and 0, 5, and 8 under schedule C.
+\end{itemize}
+\begin{table}[H]
+\centering
+\small
+\caption{Frozen evaluation grid and reported output counts.}\label{tbl:grid}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule Study & Grid & Metric rows\\\midrule
+Classification & 66 conditions, 9 classifiers, seeds 42--51 & 5,940\\
+Reliability & 24 matched and 9 mismatched protocols, 3 models, 2 methods, 4 targets, seeds 42--51 & 7,920\\
+Acquisition & Clean and noisy primary grid, seeds 42--44, plus bounded sensitivities and ablations & 520\\\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Independent Terminal Calibration}
+The final freeze records the data, model and source hashes, policy rules, cost schedules, scenario grids, and analysis. All reserved predictive work follows the freeze. Within each policy, budget, condition, and seed case, the policy first runs on all 528 calibration records using its frozen development thresholds for decisions. One terminal score per original row determines the final cutoff. The same frozen procedure runs on the 440 test records and uses the final cutoff only for the returned set. Individual corruption seeds have separate threshold fits. Figure~\ref{fig:terminal} shows the chronology.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\textwidth,height=3.25in,keepaspectratio]{terminal_calibration_uml.pdf}
+\caption{The frozen procedure runs independently on calibration and test rows. The terminal threshold applies after the final acquisition decision.}
+\label{fig:terminal}
+\end{figure}
+
+
+
+\subsection{Comparison Policies and Cost Schedules}
+Costs are synthetic relative units. Budgets cap spending. Schedule C charges 0.7 times the sum of individual prices for newly revealed NPK features when buying the bundle after a partial purchase.
+\begin{table}[H]
+\centering
+\small
+\caption{Synthetic relative costs for individual purchases and bundles.}\label{tbl:costs}
+\begin{tabularx}{\linewidth}{@{}lXlr@{}}
+\toprule Schedule & Cost of N / P / K / pH & Bundle & Full cost\\\midrule
+A & 1 / 1 / 1 / 1 & None & 4\\
+B & 4 / 3 / 3 / 1 & None & 11\\
+C & 4 / 3 / 3 / 1 & NPK for 7 & 8\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Acquisition Baselines and Proposed Policy}
+\label{tab:policies}
+\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{ID} & \textbf{Policy} & \textbf{Decision rule}\\
+\midrule
+A0 & Full purchase & Buy all four soil readings if the full plan is affordable.\\
+A1 & Weather only & Retain the initial readings at zero cost.\\
+A2 & Random & Choose among affordable actions at random.\\
+A3 & Cheapest first & Select the least expensive available action.\\
+A4 & Fixed order & Follow the order N, P, K, pH.\\
+A5 & Static subset & Select a fixed subset per budget from all 16 soil subsets on development data.\\
+A6 & Entropy per cost & Maximize expected guarded entropy reduction per cost.\\
+A7 & Unweighted conformal & Maximize expected guarded set-loss reduction.\\
+A8 & Conformal per cost & Maximize expected guarded set-loss reduction per cost.\\
+A9 & Privileged oracle & Evaluate a comparator with access to the label and realized future readings.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A5 ranks feasible subsets by development accuracy, macro F1, guarded set loss, cost, and lexical tie order. The adaptive objectives share the matching model, candidate actions, noise draws, and stopping framework. The wider robustness grid also evaluates KNN-imputation and tree-based baselines.
+
+
+\subsection{Metrics and Statistical Analysis}
+Accuracy counts correct highest-posterior labels. Macro F1 weights all crop classes equally. Coverage counts sets containing the reference label, and set size counts all returned labels. Singleton accuracy conditions on returning exactly one label. Other recorded endpoints include empty and full-set rates, abstention, class and group coverage, purchase count, stop reason, and mean spend.
+The analysis uses 1,000 paired bootstrap draws at the original record level, retaining each record's repeated seeds together. These pointwise intervals condition on the fitted thresholds and the fixed split. Macro F1 intervals use resampled confusion counts. The legacy \texttt{macro\_f1\_cluster\_p} column represents a Wilcoxon test of record-level mean correctness. Holm adjustments apply within the declared test families.
+
+
+% ------------------------------------------------------------------
+\section{Results \& In-Depth Paper Comparison}\label{sec:results}
+% ------------------------------------------------------------------
+
+
+\subsection{Benchmark Table and Comparison with Sawant et al.~(2026)}
+The original paper and Phase 1 supply a historical complete-input accuracy reference of 99.55\% for EGNB. The clean Phase 2 column is macro F1 under a different fitting partition. The synthetic stress tests and acquisition runs add missingness, measurement variance, calibration, and cost endpoints to the original classification benchmark.
+\begin{table}[H]
+\centering
+\small
+\caption{Frozen test macro F1. Missing and noise columns average 28 positive missing-input conditions and five positive matched-noise conditions, respectively, across ten seeds.}\label{tbl:robust}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule Model & Clean & Missing inputs & Noisy inputs\\\midrule
+Phase 2 EGNB with median adapter & 0.9909 & 0.5682 & 0.8171\\
+Median-imputation baseline & 0.9909 & 0.5682 & 0.8171\\
+M4 --- Diagonal marginalization & 0.9909 & \textbf{0.8386} & 0.8171\\
+M7 --- Full-covariance marginalization & 0.9909 & 0.8381 & 0.8119\\
+M8 --- Noise-aware full covariance & 0.9909 & 0.8381 & \textbf{0.9213}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\textwidth,height=2.65in,keepaspectratio]{robustness_summary.pdf}
+\caption{Frozen macro F1 on clean inputs and averages over the declared missing-input and positive matched-noise conditions.}
+\label{fig:robustness}
+\end{figure}
+
+At four-decimal precision all five rows show the same clean macro F1. The two median rows use the same fitting-only adapter and coincide. M4 gains 0.2704 macro F1 over median imputation in the missing-input summary. M8 gains 0.1094 over M7 under matched noise, where the two models differ in whether they account for measurement variance.
+
+M7 improves over M4 in 14 of the 66 conditions, falls behind in 45, and ties in seven. The fitted mean absolute off-diagonal correlation after shrinkage is 0.0576. In one shift stress test, reducing rainfall by 20\% gives M8 mean macro F1 of 0.8920. H1 is mixed. The strongest gains come from marginalization and explicit noise modeling under their corresponding corruptions.
+
+
+\subsection{Visual Comparison of Global and Mondrian Calibration}
+Table~\ref{tbl:reliability} summarizes matched reliability at a nominal 95\%. The 105,600 outcomes per row arise from 24 conditions, ten seeds, and the same 440 test records.
+\begin{table}[H]
+\centering
+\small
+\caption{Matched reliability at 95\% nominal coverage. Each row combines 24 conditions, ten seeds, and 440 unique records for 105,600 repeated outcomes.}\label{tbl:reliability}
+\begin{tabularx}{\linewidth}{@{}llXrrr@{}}
+\toprule Model & Method & Covered outcomes & Coverage & Mean set size & Empty rate\\\midrule
+M4 & Global & 101,171 & 95.81\% & 3.441 & 1.37\%\\
+M4 & Mondrian & 101,114 & 95.75\% & 3.574 & 1.54\%\\
+M7 & Global & 101,193 & 95.83\% & 3.453 & 1.19\%\\
+M7 & Mondrian & 101,125 & 95.76\% & 3.583 & 1.39\%\\
+M8 & Global & 101,087 & 95.73\% & \textbf{2.477} & 1.23\%\\
+M8 & Mondrian & 100,981 & 95.63\% & 2.607 & 1.43\%\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\textwidth,height=2.55in,keepaspectratio]{conformal_summary.pdf}
+\caption{Matched coverage, mean set size, and empty-set rate at the 95\% target. The coverage panel zooms around the nominal target.}
+\label{fig:conformal-summary}
+\end{figure}
+
+M8/global reduced mean set size by 28.03\% relative to M4/global, with a 0.08 percentage-point drop in coverage. M7/global produced slightly larger sets than M4/global. Count-based Mondrian calibration increased mean set size for each classifier in this aggregate. The saved subgroup results include support counts and fallback behavior for cases with sparse observations.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.87\textwidth,height=2.75in,keepaspectratio]{02_nominal_final_coverage.pdf}
+\caption{Empirical coverage by nominal target, averaged over matched settings. The diagonal marks nominal coverage.}
+\label{fig:nominal}
+\end{figure}
+
+
+Across matched conditions at the 95\% target, empirical coverage ranges from 93.86\% to 100\%. None of the pointwise conditional intervals lies entirely below 95\%. Development temperature scaling used fitting-only out-of-fold estimates \cite{temperature} and worsened average probability quality. The primary final comparisons use unscaled probabilities.
+
+
+\subsection{Per-Crop Coverage and Calibration Mismatch}
+Figure~\ref{fig:crops} shows aggregate coverage by benchmark crop. Inspect the class and observation-group support in the saved results before interpreting differences between individual subgroups.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\textwidth,height=2.6in,keepaspectratio]{07_crop_coverage.pdf}
+\caption{Mean matched empirical coverage at a 95\% target, by crop, model, and calibration method.}
+\label{fig:crops}
+\end{figure}
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\textwidth,height=2.85in,keepaspectratio]{08_calibration_mismatch_outlined.pdf}
+\caption{Mismatched minus matched empirical coverage at the 95\% target. A value of $-0.20$ represents a coverage loss of 20 percentage points.}
+\label{fig:mismatch}
+\end{figure}
+
+
+Across the nine declared mismatch contrasts at the 95\% target, the mean change in coverage is $-22.41$ percentage points. Mild-noise calibration transferred particularly poorly to the highest-noise setting. H2 is mixed because otherwise similar test inputs can produce substantially different coverage when the observation process differs from calibration.
+
+
+\subsection{Policy Comparison and Paired Differences}
+The primary cell in Table~\ref{tbl:acq} uses noisy readings, the full schedule B budget of 11, M8, and global 95\% terminal calibration. The A9 oracle sits outside this ordinary-policy comparison.
+\begin{table}[H]
+\centering
+\small
+\caption{Primary noisy comparison. Schedule B, budget 11, M8 with global provisional sets at 90\% and independent global terminal calibration at 95\%. Each policy uses the same 440 test records under three seeds.}\label{tbl:acq}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule Policy & Accuracy & Coverage & Set size & Empty & Cost\\\midrule
+A0 --- Full purchase & 98.86\% & 95.53\% & 0.958 & 4.24\% & 11.000\\
+A1 --- Weather only & 85.08\% & 95.83\% & 1.403 & 0.00\% & 0.000\\
+A2 --- Random & 95.76\% & 96.29\% & 1.030 & 0.08\% & 1.617\\
+A3 --- Cheapest first & 95.83\% & 96.67\% & 1.039 & 0.00\% & 1.224\\
+A4 --- Fixed N/P/K/pH order & 95.68\% & 96.29\% & 1.033 & 0.00\% & 2.078\\
+A5 --- Static subset & 96.97\% & 95.00\% & 0.964 & 3.64\% & 7.000\\
+A6 --- Entropy per cost & 96.14\% & 96.97\% & 1.031 & 0.00\% & 1.086\\
+A7 --- Unweighted conformal & 91.52\% & 96.06\% & 1.176 & 0.00\% & 0.548\\
+A8 --- Conformal loss per cost & 90.00\% & 96.06\% & 1.220 & 0.00\% & 0.354\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\textwidth,height=2.65in,keepaspectratio]{policy_intervals.pdf}
+\caption{Conditional record-bootstrap intervals for the primary noisy budget-11 endpoints. The dashed line in the coverage panel marks 95\%. Table~\ref{tbl:paired} reports paired policy differences.}
+\label{fig:intervals}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{A8 minus comparator in the same primary cell. Paired 95\% bootstrap intervals use percentage points for accuracy and relative units for cost.}\label{tbl:paired}
+\begin{tabularx}{\linewidth}{@{}lXrr@{}}
+\toprule Comparator & Endpoint & Difference & 95\% interval\\\midrule
+A1 Weather only & Accuracy & $+4.92$ & $[+3.48,+6.52]$\\
+ & Mean cost & $+0.354$ & $[+0.289,+0.429]$\\
+ & Mean set size & $-0.183$ & $[-0.214,-0.154]$\\\addlinespace
+A6 Entropy per cost & Accuracy & $-6.14$ & $[-7.80,-4.62]$\\
+ & Mean cost & $-0.732$ & $[-0.849,-0.639]$\\
+ & Mean set size & $+0.189$ & $[+0.163,+0.216]$\\\bottomrule
+\end{tabularx}
+\end{table}
+A8 improved point accuracy and reduced set size over weather alone at added cost. Relative to entropy, it used less budget while losing point accuracy and returning larger sets. It made zero purchases in 84.02\% of episodes and averaged 0.218 acquired features per episode. The full-budget score therefore reflects many weather-only stops as well as paid decisions. A0 and A5 show how retained empty sets can pull mean cardinality below one. H3 is mixed across these operating points.
+
+
+\subsection{Accuracy--Cost Curves and Measurement Behavior}
+Figures~\ref{fig:frontier} and \ref{fig:additional-frontiers} compare realized mean cost across budget settings. In the full-budget cell, A6 and A3 deliver higher point accuracy at greater mean spend than A8. Independent terminal calibration can maintain coverage by returning larger candidate sets, which makes it useful to examine the three endpoints together.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.91\textwidth,height=2.8in,keepaspectratio]{09_accuracy_cost_outlined.pdf}
+\caption{Point accuracy versus mean relative spend under noisy schedule B. Lines connect measured budget settings.}
+\label{fig:frontier}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.82\textwidth,height=1.95in,keepaspectratio]{10_coverage_cost.pdf}\par\medskip
+\includegraphics[width=.82\textwidth,height=1.95in,keepaspectratio]{11_set_size_cost.pdf}
+\caption{Noisy schedule B budget comparisons using terminal coverage (top) and mean terminal set size (bottom).}
+\label{fig:additional-frontiers}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\textwidth,height=2.7in,keepaspectratio]{purchase_and_set_profile.pdf}
+\caption{Zero-purchase episodes and terminal set composition for the primary noisy full-budget cell.}
+\label{fig:purchase}
+\end{figure}
+
+
+Figure~\ref{fig:purchase} shows that zero spending is common for A8. An empty or multi-label terminal set results in abstention. A0 and A5 retain empty sets at respective rates of 4.24\% and 3.64\%, which contributes to their mean size below one.
+
+
+\subsection{Component Ablations and Error Analysis}
+The budget-7 comparison changes the acquisition model or provisional grouping with the same cost schedule and 95\% global terminal method.
+\begin{table}[H]
+\centering
+\small
+\caption{Noisy A8 ablations at schedule B, budget 7. Global terminal calibration uses a 95\% target in all rows.}\label{tbl:ablation}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule Model and provisional method & Accuracy & Coverage & Mean cost\\\midrule
+M8/global & 90.00\% & 96.06\% & 0.339\\
+M4/global & 83.94\% & 95.53\% & 0.095\\
+M7/global & 85.30\% & 96.06\% & 0.186\\
+M8/Mondrian & 87.80\% & 95.76\% & 0.194\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\textwidth,height=2.7in,keepaspectratio]{acquisition_ablation.pdf}
+\caption{A8 model and provisional-calibration ablations at budget 7 under clean and noisy measurements. G and M indicate global and Mondrian provisional calibration.}
+\label{fig:ablations}
+\end{figure}
+
+In this noisy ablation, M8/global had the highest accuracy and the highest mean spend. In clean runs at the same budget, M8/global achieved 98.64\% accuracy at cost 1.021, and M4/global achieved 99.09\% at cost 0.991. A component that helps under simulated sensor noise can have different effects when inputs are clean. The earlier equal-accuracy A8 and A6 pilot used 22 development records and provisional sets. The frozen final comparison provides the main evidence for the reported trade-off.
+
+\textbf{Stopping failure.} Once a provisional set is a singleton, its guarded cardinality is already minimal. A policy can stop for lack of positive utility even if the singleton crop is wrong and another reading would improve the classification. Final terminal calibration changes the reported set after this decision. Under Mondrian acquisition, a change in observation count can also switch the threshold, so a smaller provisional set can partly reflect the group transition.
+
+
+% ------------------------------------------------------------------
+\section{Discussion \& Critical Analysis}
+% ------------------------------------------------------------------
+
+
+\subsection{Research Hypotheses and Scope of Support}
+\begin{itemize}
+    \item \textbf{H1.} Marginalizing unavailable measurements improves robustness relative to filling them with a median. Explicit observation noise improves performance when the assumed variance matches the simulated noise. Full covariance alone offers inconsistent gains.
+    \item \textbf{H2.} Noise-aware scores produce smaller conformal sets on average under matched conditions. Nominal coverage depends on appropriate exchangeability of calibration and future scores. The fixed class quotas and observation-count groups qualify the interpretation, and the mismatch results limit transfer claims.
+    \item \textbf{H3.} A8 improves point accuracy over weather alone at low mean spend in the studied noisy budget cell. A6 provides greater point accuracy at higher mean spend. An objective that directly accounts for the risk of a wrong singleton is a specific open question.
+\end{itemize}
+
+
+\subsection{Physical Sensing and Benchmark Scope}
+The IoT sensing architecture in the original article motivates unavailable or noisy inputs. Here the masks, prices, and sensor errors belong to a simulator. Deployed sensors may exhibit bias, correlated errors, or drift. Local laboratory prices and test turnaround can change which measurement is useful. The single public dataset provides crop labels and does not establish yield, profitability, or real-farm prediction reliability.
+
+
+\subsection{Internal Validity and Uncertainty}
+Independent final calibration separates terminal thresholds from acquisition decisions. Phase 1 previously inspected the benchmark test partition, and development records were reused for selection and diagnostics. The same original records recur under several simulated conditions. Bootstrap intervals condition on the fitted thresholds and existing split, and do not capture calibration-sample or independent farm variability. The crop-level evidence consequently describes the declared benchmark and evaluation conditions.
+
+
+% ------------------------------------------------------------------
+\section{Source Code, Execution \& Verification Instructions}
+% ------------------------------------------------------------------
+
+The research backend runs locally on CPU with NumPy, SciPy, and scikit-learn. Recorded component times were 619 seconds for classification and reliability, 727 seconds for acquisition, and 55 seconds for reporting. The completed acquisition evaluation used 180,576 calibration and 150,480 test episodes across repeated policy and scenario cases.
+
+\begin{lstlisting}[language=bash, caption={Phase 2 Verification and Report Build}]
+# From the repository root, install the Phase 2 dependencies.
+python -m venv .venv
+# On Windows: .\.venv\Scripts\Activate.ps1
+# On Linux/macOS: source .venv/bin/activate
+python -m pip install -r phase2/requirements.txt
+
+# Run the Phase 2 verification suite.
+python -m pytest phase2/tests -q
+
+# Rebuild the report with the measured graphs.
+cd report
+pdflatex -interaction=nonstopmode -halt-on-error phase2_report.tex
+pdflatex -interaction=nonstopmode -halt-on-error phase2_report.tex
+\end{lstlisting}
+
+
+\subsection{Artifact Verification and Dashboard Handoff}
+The freeze verification recorded matching hashes for all 67 frozen inputs, correct reserved record IDs, one terminal per original record per case, chronological calibration-before-test processing, and verified purchase constraints. The frozen preflight recorded 131 passing tests. The later dashboard verification recorded 146 passing Phase 2 tests, seven React server-render checks, and a packaged self-test verifying 88 assets plus deterministic research replay. Server rendering excludes browser effects and WebGL.
+
+When the packaged Windows release is available, open \path{phase2/dashboard/dist/TERRA.exe}. The dashboard README explains the source build and launcher. The Crop Explorer and Measurement Lab use provisional sets for development examples. Frozen comparison figures and research evidence are available through Results.
+
+\begin{table}[H]
+\centering
+\caption{Evidence Files for Reproducing the Report}
+\label{tab:evidence}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Evidence} & \textbf{Path or filename}\\
+\midrule
+Dataset and split & \path{phase2/data/Crop_recommendation.csv}, \path{phase2/data/splits/foundation.json}\\
+Protocol and freeze & \path{phase2/RESEARCH_PROTOCOL.md}, \path{phase2/configs/final.yaml}, \path{phase2/results/final/freeze_manifest.json}, \path{phase2/results/final/access_log.jsonl}\\
+Main results & \path{Table_A_robust_classification.csv}, \path{Table_B_conformal_reliability.csv}, \path{Table_C_adaptive_acquisition.csv}, \path{final_ablation_table.csv} in \path{phase2/results/final/}\\
+Paired analysis & \path{H1_paired_classification.csv}, \path{H2_paired_reliability.csv}, \path{H3_paired_acquisition.csv}, \path{STATISTICAL_ENDPOINT_NOTES.md} in the final results directory\\
+Figures and traces & \path{phase2/results/final/figures/}, \path{phase2/results/final/acquisition/}, and vector assets in \path{IEEE_Final_Submission/figures/}\\
+Stage logs and dashboard & \path{phase2/IMPLEMENTATION_STATUS.md}, \path{phase2/RESEARCH_REGISTRY.json}, \path{phase2/dashboard/README.md}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{center}
+\small\textbf{Final freeze SHA-256}\par
+\ttfamily d079b6db88d8a835a477a399928cff0f8342c3d1114e5d034a46ecf78b75045c
+\end{center}
+
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% ------------------------------------------------------------------
+Phase 2 delivers a working pipeline for incomplete-input classification, conformal crop sets, and budgeted soil-measurement decisions. Marginalization materially improved missing-input performance. Explicit noise modeling improved positive matched-noise macro F1 and reduced average matched set size. The proposed A8 policy added value over weather-only prediction at low cost and sacrificed accuracy relative to entropy acquisition. The next research questions are whether these gains transfer to independent field data with measured costs and whether a risk-aware stopping objective improves decisions when a provisional singleton is wrong.
+
+% ------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{base} N. R. Sawant, A. Kumar, S. Pant, and K. Kotecha. An IoT-driven machine learning system for real-time smart crop recommendation and optimization in precision agriculture. \textit{Discover Artificial Intelligence}, 6:194, 2026. \href{https://doi.org/10.1007/s44163-026-00896-y}{doi:10.1007/s44163-026-00896-y}.
+\bibitem{dataset} A. Ingle. \textit{Crop Recommendation Dataset}. \href{https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset}{Kaggle dataset distribution}.
+\bibitem{conformal} A. N. Angelopoulos and S. Bates. \textit{A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification}. \href{https://arxiv.org/abs/2107.07511}{arXiv:2107.07511}, revised 2022.
+\bibitem{temperature} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger. On Calibration of Modern Neural Networks. \textit{ICML}, 2017. \href{https://proceedings.mlr.press/v70/guo17a.html}{PMLR 70:1321--1330}.
+\bibitem{afa} Y. Li and J. Oliva. Active Feature Acquisition with Generative Surrogate Models. \textit{ICML}, 2021. \href{https://proceedings.mlr.press/v139/li21p.html}{PMLR 139:6450--6459}.
+\end{thebibliography}
+
+\end{document}
